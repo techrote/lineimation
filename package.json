@@ -1,11 +1,14 @@
 {
   "name": "lineimation",
-  "version": "0.3.0-recovery",
+  "version": "0.4.0-expedition",
   "private": true,
-  "description": "Dependency-free WebGL2 pseudo-fractal explorer reconstructed from a corrupted visual-animation artifact",
+  "description": "Dependency-free WebGL2 mathematical flight instrument",
   "scripts": {
     "check": "node --check src/curves.js && node --check src/core.js && node --check src/explorer-core.js && node --check src/app.js && node scripts/validate.js",
-    "test": "npm run check && node --test tests/*.test.js"
+    "test": "npm run check && node --test tests/*.test.js",
+    "test:browser": "node scripts/browser-renderer.js",
+    "capture:navigation": "node scripts/capture-navigation.js",
+    "profiles": "node scripts/export-profiles.js"
   },
   "engines": {
     "node": ">=18"

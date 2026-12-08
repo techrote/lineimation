@@ -1,0 +1,518 @@
+{
+  "schema": "lineimation.legacy-expeditions-v1",
+  "sourceBlobSha": "caf3361fc8993580c57b9ac645993af3fe1f83f9",
+  "cases": [
+    {
+      "id": "vault-descent-v1",
+      "navigation": {
+        "version": 2,
+        "simTime": 37.5,
+        "worldClockError": 0,
+        "cameraTime": 37.5,
+        "cameraClockError": 0,
+        "manual": {
+          "x": 0,
+          "y": 0,
+          "zoom": 0
+        },
+        "locked": false,
+        "paused": false,
+        "configuration": {
+          "cameraMode": 0,
+          "params": {
+            "zoomRate": 0.58,
+            "zoomBase": 0.2,
+            "centerX": -0.07,
+            "centerY": 0.03,
+            "panSpeed": 0.05,
+            "orbitRadius": 0.025,
+            "orbitSpeed": 0.15,
+            "cameraLag": 8
+          }
+        },
+        "pose": {
+          "x": 0.08322309937291772,
+          "y": 0.011441544447183791,
+          "logZoom": 2.0091347779566977
+        },
+        "segment": {
+          "configuration": {
+            "cameraMode": 0,
+            "params": {
+              "zoomRate": 0.58,
+              "zoomBase": 0.2,
+              "centerX": -0.07,
+              "centerY": 0.03,
+              "panSpeed": 0.05,
+              "orbitRadius": 0.025,
+              "orbitSpeed": 0.15,
+              "cameraLag": 8
+            }
+          },
+          "phaseTime": 0,
+          "elapsed": 0,
+          "clockError": 0,
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "initial": [
+            [
+              -0.07,
+              0,
+              0,
+              0
+            ],
+            [
+              0.03,
+              0,
+              0,
+              0
+            ],
+            [
+              0.2,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "expedition": {
+          "version": 1,
+          "id": "vault-descent-v1",
+          "duration": 120,
+          "intensity": 0.7,
+          "elapsed": 37.5,
+          "clockError": 0,
+          "status": "running"
+        },
+        "route": {
+          "anchor": [
+            -0.07,
+            0.03,
+            0.2
+          ],
+          "originElapsed": 0,
+          "correctionElapsed": 37.5,
+          "clockError": 0,
+          "initial": [
+            [
+              -0.07,
+              0,
+              0,
+              0
+            ],
+            [
+              0.03,
+              0,
+              0,
+              0
+            ],
+            [
+              0.2,
+              -1.1102230246251565e-16,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "expectedPose": {
+        "x": 0.08322309937291772,
+        "y": 0.011441544447183791,
+        "logZoom": 2.0091347779566977
+      },
+      "advanceSeconds": 14.25,
+      "expectedFuturePose": {
+        "x": 0.08214187625941469,
+        "y": -0.22760347826670121,
+        "logZoom": 3.2505155561714734
+      }
+    },
+    {
+      "id": "ribbon-survey-v1",
+      "navigation": {
+        "version": 2,
+        "simTime": 37.5,
+        "worldClockError": 0,
+        "cameraTime": 37.5,
+        "cameraClockError": 0,
+        "manual": {
+          "x": 0,
+          "y": 0,
+          "zoom": 0
+        },
+        "locked": false,
+        "paused": false,
+        "configuration": {
+          "cameraMode": 0,
+          "params": {
+            "zoomRate": 0.58,
+            "zoomBase": 0.2,
+            "centerX": -0.07,
+            "centerY": 0.03,
+            "panSpeed": 0.05,
+            "orbitRadius": 0.025,
+            "orbitSpeed": 0.15,
+            "cameraLag": 8
+          }
+        },
+        "pose": {
+          "x": 0.21660484763778332,
+          "y": 0.1913301484648966,
+          "logZoom": 1.656393234995869
+        },
+        "segment": {
+          "configuration": {
+            "cameraMode": 0,
+            "params": {
+              "zoomRate": 0.58,
+              "zoomBase": 0.2,
+              "centerX": -0.07,
+              "centerY": 0.03,
+              "panSpeed": 0.05,
+              "orbitRadius": 0.025,
+              "orbitSpeed": 0.15,
+              "cameraLag": 8
+            }
+          },
+          "phaseTime": 0,
+          "elapsed": 0,
+          "clockError": 0,
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "initial": [
+            [
+              -0.07,
+              0,
+              0,
+              0
+            ],
+            [
+              0.03,
+              0,
+              0,
+              0
+            ],
+            [
+              0.2,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "expedition": {
+          "version": 1,
+          "id": "ribbon-survey-v1",
+          "duration": 120,
+          "intensity": 0.7,
+          "elapsed": 37.5,
+          "clockError": 0,
+          "status": "running"
+        },
+        "route": {
+          "anchor": [
+            -0.07,
+            0.03,
+            0.2
+          ],
+          "originElapsed": 0,
+          "correctionElapsed": 37.5,
+          "clockError": 0,
+          "initial": [
+            [
+              -0.07,
+              0,
+              0,
+              0
+            ],
+            [
+              0.03,
+              0,
+              0,
+              0
+            ],
+            [
+              0.2,
+              -1.1102230246251565e-16,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "expectedPose": {
+        "x": 0.21660484763778332,
+        "y": 0.1913301484648966,
+        "logZoom": 1.656393234995869
+      },
+      "advanceSeconds": 14.25,
+      "expectedFuturePose": {
+        "x": -0.12260378692410104,
+        "y": 0.11287693611117919,
+        "logZoom": 2.845541976863758
+      }
+    },
+    {
+      "id": "tidal-return-v1",
+      "navigation": {
+        "version": 2,
+        "simTime": 37.5,
+        "worldClockError": 0,
+        "cameraTime": 37.5,
+        "cameraClockError": 0,
+        "manual": {
+          "x": 0,
+          "y": 0,
+          "zoom": 0
+        },
+        "locked": false,
+        "paused": false,
+        "configuration": {
+          "cameraMode": 0,
+          "params": {
+            "zoomRate": 0.58,
+            "zoomBase": 0.2,
+            "centerX": -0.07,
+            "centerY": 0.03,
+            "panSpeed": 0.05,
+            "orbitRadius": 0.025,
+            "orbitSpeed": 0.15,
+            "cameraLag": 8
+          }
+        },
+        "pose": {
+          "x": 0.08320915419111885,
+          "y": 0.08795320114660199,
+          "logZoom": 1.7805418494527812
+        },
+        "segment": {
+          "configuration": {
+            "cameraMode": 0,
+            "params": {
+              "zoomRate": 0.58,
+              "zoomBase": 0.2,
+              "centerX": -0.07,
+              "centerY": 0.03,
+              "panSpeed": 0.05,
+              "orbitRadius": 0.025,
+              "orbitSpeed": 0.15,
+              "cameraLag": 8
+            }
+          },
+          "phaseTime": 0,
+          "elapsed": 0,
+          "clockError": 0,
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "initial": [
+            [
+              -0.07,
+              0,
+              0,
+              0
+            ],
+            [
+              0.03,
+              0,
+              0,
+              0
+            ],
+            [
+              0.2,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "expedition": {
+          "version": 1,
+          "id": "tidal-return-v1",
+          "duration": 120,
+          "intensity": 0.7,
+          "elapsed": 37.5,
+          "clockError": 0,
+          "status": "running"
+        },
+        "route": {
+          "anchor": [
+            -0.07,
+            0.03,
+            0.2
+          ],
+          "originElapsed": 0,
+          "correctionElapsed": 37.5,
+          "clockError": 0,
+          "initial": [
+            [
+              -0.07,
+              0,
+              0,
+              0
+            ],
+            [
+              0.03,
+              0,
+              0,
+              0
+            ],
+            [
+              0.2,
+              -1.1102230246251565e-16,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "expectedPose": {
+        "x": 0.08320915419111885,
+        "y": 0.08795320114660199,
+        "logZoom": 1.7805418494527812
+      },
+      "advanceSeconds": 14.25,
+      "expectedFuturePose": {
+        "x": 0.08679689163872811,
+        "y": 0.2764032562888207,
+        "logZoom": 6.920088807876929
+      }
+    },
+    {
+      "id": "slow-observatory-v1",
+      "navigation": {
+        "version": 2,
+        "simTime": 37.5,
+        "worldClockError": 0,
+        "cameraTime": 37.5,
+        "cameraClockError": 0,
+        "manual": {
+          "x": 0,
+          "y": 0,
+          "zoom": 0
+        },
+        "locked": false,
+        "paused": false,
+        "configuration": {
+          "cameraMode": 0,
+          "params": {
+            "zoomRate": 0.58,
+            "zoomBase": 0.2,
+            "centerX": -0.07,
+            "centerY": 0.03,
+            "panSpeed": 0.05,
+            "orbitRadius": 0.025,
+            "orbitSpeed": 0.15,
+            "cameraLag": 8
+          }
+        },
+        "pose": {
+          "x": -0.04874508185614633,
+          "y": 0.05188702202730269,
+          "logZoom": 0.609353575452809
+        },
+        "segment": {
+          "configuration": {
+            "cameraMode": 0,
+            "params": {
+              "zoomRate": 0.58,
+              "zoomBase": 0.2,
+              "centerX": -0.07,
+              "centerY": 0.03,
+              "panSpeed": 0.05,
+              "orbitRadius": 0.025,
+              "orbitSpeed": 0.15,
+              "cameraLag": 8
+            }
+          },
+          "phaseTime": 0,
+          "elapsed": 0,
+          "clockError": 0,
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "initial": [
+            [
+              -0.07,
+              0,
+              0,
+              0
+            ],
+            [
+              0.03,
+              0,
+              0,
+              0
+            ],
+            [
+              0.2,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "expedition": {
+          "version": 1,
+          "id": "slow-observatory-v1",
+          "duration": 120,
+          "intensity": 0.7,
+          "elapsed": 37.5,
+          "clockError": 0,
+          "status": "running"
+        },
+        "route": {
+          "anchor": [
+            -0.07,
+            0.03,
+            0.2
+          ],
+          "originElapsed": 0,
+          "correctionElapsed": 37.5,
+          "clockError": 0,
+          "initial": [
+            [
+              -0.07,
+              0,
+              0,
+              0
+            ],
+            [
+              0.03,
+              0,
+              0,
+              0
+            ],
+            [
+              0.2,
+              -1.1102230246251565e-16,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "expectedPose": {
+        "x": -0.04874508185614633,
+        "y": 0.05188702202730269,
+        "logZoom": 0.609353575452809
+      },
+      "advanceSeconds": 14.25,
+      "expectedFuturePose": {
+        "x": -0.02617277804547169,
+        "y": 0.05239955594838973,
+        "logZoom": 1.0520810166464734
+      }
+    }
+  ]
+}

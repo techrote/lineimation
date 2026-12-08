@@ -24,7 +24,10 @@
   }
   function finite(value, fallback = 0) { const n = Number(value); return Number.isFinite(n) ? n : fallback; }
   function clamp(value, low, high) { return Math.max(low, Math.min(high, value)); }
-  function positiveMod(value, modulus) { return ((value % modulus) + modulus) % modulus; }
+  function positiveMod(value, modulus) {
+    const remainder = value % modulus;
+    return remainder < 0 ? remainder + modulus : remainder === 0 ? 0 : remainder;
+  }
   function familyById(id) { return FAMILIES.find(entry => entry.id === id) || null; }
 
   function scaleInfo(mode, logZoom, lacunarity = 2, reference = false, output) {
@@ -50,7 +53,8 @@
   // harmonics of each angle. This never resets an unrelated evolution clock.
   function boundedPhase(time, speed) {
     if (!speed) return 0;
-    return positiveMod(positiveMod(time, TAU / Math.abs(speed)) * speed, TAU);
+    const period = TAU / Math.abs(speed);
+    return positiveMod((Number.isFinite(period) ? positiveMod(time, period) : time) * speed, TAU);
   }
   function phaseInfo(params, time, output) {
     const p = params || {}, t = finite(time), result = output || new Array(4);
@@ -91,7 +95,7 @@ float expeditionMask(float score) {
 float expeditionRidge(float distance, float width) {
   float aa = fwidth(distance);
   float spread = sqrt(width * width + aa * aa * 0.25);
-  return exp(-distance * distance / max(0.000001, spread * spread));
+  return (width / spread) * exp(-distance * distance / max(0.000001, spread * spread));
 }
 
 // Every depth-dependent expression is periodic. Reducing the camera by one
@@ -104,9 +108,9 @@ vec3 expeditionChart(vec2 p, float moving, float architecture) {
   float period = log2(max(1.15, uLacunarity));
   // Soft radial regularization and footprint averaging, never a hard disc.
   float radius = sqrt(radial * radial + pixel * pixel * 0.25);
-  float angle = atan(q.y, q.x);
+  float angle = atan(q.y, abs(q.x) + abs(q.y) < 1e-30 ? 1e-30 : q.x);
   float depth = (log2(radius) - uLogZoom) / period;
-  float resolved = 1.0 / (1.0 + pow(pixel / max(radius * period, 1e-7), 2.0));
+  float resolved = radial * radial / (radial * radial + pow(pixel / period, 2.0));
   return vec3(angle, TAU * depth, resolved);
 }
 
@@ -128,8 +132,10 @@ Field recursiveVault(vec2 p, float moving) {
     q = abs(fract(q * (2.0 + 0.12 * uParameterOrbit * sin(ph.y)) + 0.5) - 0.5) * 2.0;
     float bevel = abs(max(q.x, q.y) - 0.56);
     tracery += weight * expeditionRidge(bevel, 0.055);
-    orbit += weight * (q.x + q.y);
-    weight *= 0.58;
+    vec2 footprint = fwidth(q);
+    float resolved = 1.0 / (1.0 + dot(footprint, footprint) * 4.0);
+    orbit += weight * mix(1.0, q.x + q.y, resolved);
+    weight *= 0.48;
   }
   float score = clamp(0.8 * rib + 0.8 * tracery, 0.0, 1.0);
   float energy = 0.08 + 0.62 * tracery + 0.24 * rib;
@@ -155,7 +161,8 @@ Field inversionFoam(vec2 p, float moving) {
     float circle = abs(radius - (0.54 + 0.025 * sin(ph.y + fi)));
     float shell = expeditionRidge(circle, 0.035 + 0.004 * uPower);
     pore += weight * shell;
-    detail += weight * radius;
+    float footprint = fwidth(radius);
+    detail += weight * mix(0.7, radius, 1.0 / (1.0 + footprint * footprint * 4.0));
     trap = min(trap, circle);
     float k = (1.0 + uFold * 0.09) / max(dot(q, q), 0.07);
     q = q * k - vec2(0.22 + 0.045 * uParameterOrbit * sin(ph.y), 0.17);
@@ -181,7 +188,8 @@ Field filamentAtlas(vec2 p, float moving) {
       sin(q.y * 2.1 + ph.y + fi), sin(q.x * 2.3 - ph.z - fi * 0.7));
     float ridge = abs(sin(q.x * (1.1 + uPower * 0.16)) + 0.58 * sin(q.y * 2.2));
     strands += weight * expeditionRidge(ridge, 0.075 + 0.01 * uParameterOrbit);
-    envelope += weight * cos(q.x + q.y);
+    float footprint = fwidth(q.x + q.y);
+    envelope += weight * cos(q.x + q.y) * exp(-0.5 * footprint * footprint);
     trap = min(trap, ridge);
     weight *= 0.62;
   }
@@ -217,7 +225,9 @@ Field crystalFold(vec2 p, float moving) {
   }
   float distance = length(q) / max(derivative, 1.0);
   float score = exp(-distance * (5.0 + uPower));
-  float facets = 0.5 + 0.5 * cos(log2(1.0 + derivative) * 1.8);
+  float facetPhase = log2(1.0 + derivative) * 1.8;
+  float footprint = fwidth(facetPhase);
+  float facets = 0.5 + 0.5 * cos(facetPhase) * exp(-0.5 * footprint * footprint);
   return Field(expeditionMask(score), 8.0 + 18.0 * orbit + 8.0 * facets,
                trap, 0.06 + 0.52 * orbit + 0.18 * facets);
 }

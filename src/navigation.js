@@ -15,7 +15,7 @@
     panSpeed: [0, 2.5, 0.04], orbitRadius: [0, 1.5, 0.04],
     orbitSpeed: [-3, 3, 0.22], cameraLag: [0.2, 20, 7]
   });
-  const EXPEDITIONS = Object.freeze([
+  const LEGACY_EXPEDITIONS = Object.freeze([
     Object.freeze({ id: 'vault-descent-v1', name: 'Vault descent', duration: 240,
       description: 'A four-minute inward journey with broad lateral arcs and a gentle arrival.',
       scaleAdvice: 'Use a periodic-scale family for the full fourteen-octave journey.' }),
@@ -30,19 +30,28 @@
       scaleAdvice: 'Three octaves at normal strength; the path is intentionally quiet.' })
   ]);
 
+  const EXPEDITIONS = Object.freeze(LEGACY_EXPEDITIONS.map(item => Object.freeze({
+    ...item, id: item.id.replace('-v1', '-v2'), pathVersion: 2, rampSeconds: 6
+  })));
+
   function clamp(value, min, max) { return Math.max(min, Math.min(max, value)); }
   function finite(value, fallback = 0, min = -MAX_VALUE, max = MAX_VALUE) {
     const number = Number(value);
     return Number.isFinite(number) ? clamp(number, min, max) : fallback;
   }
   function seconds(value) { return finite(value, 0, 0, MAX_VALUE); }
-  function copyManual(value = {}) { return { x: finite(value.x), y: finite(value.y), zoom: finite(value.zoom) }; }
+  function record(value) { return value && typeof value === 'object' ? value : {}; }
+  function copyManual(value = {}) {
+    value = record(value); return { x: finite(value.x), y: finite(value.y), zoom: finite(value.zoom) };
+  }
   function copyPose(value = {}, fallback = { x: 0, y: 0, logZoom: 0 }) {
+    value = record(value);
     return { x: finite(value.x, fallback.x), y: finite(value.y, fallback.y),
       logZoom: finite(value.logZoom, fallback.logZoom) };
   }
   function configFrom(state = {}) {
-    const params = {}, input = state.params || {};
+    state = record(state);
+    const params = {}, input = record(state.params);
     for (const [key, bounds] of Object.entries(CAMERA_LIMITS)) {
       params[key] = finite(input[key], bounds[2], bounds[0], bounds[1]);
     }
@@ -54,11 +63,35 @@
   function zeros(position = 0) { return [position, 0, 0, 0]; }
   function stationary(pose) { return [zeros(pose.x), zeros(pose.y), zeros(pose.logZoom)]; }
   function motionPosition(motion) { return { x: motion[0][0], y: motion[1][0], logZoom: motion[2][0] }; }
-  function safeMotion(value, fallback) {
-    if (!Array.isArray(value) || value.length !== 3) return fallback.map(row => row.slice());
-    return value.map((row, i) => Array.from({ length: 4 }, (_, j) => finite(row && row[j], fallback[i][j])));
-  }
   function positiveMod(value, period) { return ((value % period) + period) % period; }
+  function validNumber(value, min, max, label) {
+    if (typeof value !== 'number' || !Number.isFinite(value) || value < min || value > max) {
+      throw new RangeError('Invalid saved navigation ' + label + '.');
+    }
+    return value;
+  }
+  function validConfig(value) {
+    if (!value || typeof value !== 'object' || !value.params || typeof value.params !== 'object') {
+      throw new TypeError('Missing saved navigation configuration.');
+    }
+    validNumber(value.cameraMode, 0, 6, 'camera mode');
+    if (!Number.isInteger(value.cameraMode)) throw new RangeError('Invalid saved navigation camera mode.');
+    for (const [key, bounds] of Object.entries(CAMERA_LIMITS)) validNumber(value.params[key], bounds[0], bounds[1], key);
+    return configFrom(value);
+  }
+  function clockTolerance(value) { return 8 * Number.EPSILON * Math.max(1, Math.abs(value)); }
+  function validClockError(error, value) {
+    if (error === undefined) return 0;
+    return validNumber(error, -clockTolerance(value), clockTolerance(value), 'clock compensation');
+  }
+  function validVector(value, length, label) {
+    if (!Array.isArray(value) || value.length !== length) throw new TypeError('Invalid saved navigation ' + label + '.');
+    return value.map(number => validNumber(number, -MAX_VALUE, MAX_VALUE, label));
+  }
+  function validMotion(value) {
+    if (!Array.isArray(value) || value.length !== 3) throw new TypeError('Invalid saved navigation motion.');
+    return value.map(row => validVector(row, 4, 'motion derivative'));
+  }
 
   class CompensatedClock {
     constructor(value = 0, error = 0) { this.value = seconds(value); this.error = finite(error, 0, -1, 1); }
@@ -177,25 +210,40 @@
     for (let i = coefficients.length - 1; i >= 0; i -= 1) out = jadd(jmul(out, a), zeros(coefficients[i]));
     return out;
   }
-  function routePhase(elapsed, duration) {
+  function routePhase(elapsed, duration, legacy = false) {
     if (elapsed <= 0) return zeros(0);
     if (elapsed >= duration) return zeros(1);
-    // 35s^4 - 84s^5 + 70s^6 - 20s^7 has vanishing first three derivatives
-    // at both endpoints, and no artificial stops at intermediate keyframes.
-    return polynomial([elapsed / duration, 1 / duration, 0, 0], [0, 0, 0, 0, 35, -84, 70, -20]);
+    if (legacy) {
+      // Preserve already-saved v1 route motion exactly.
+      return polynomial([elapsed / duration, 1 / duration, 0, 0], [0, 0, 0, 0, 35, -84, 70, -20]);
+    }
+    const ramp = Math.min(6, duration / 4);
+    const distance = duration - ramp;
+    if (elapsed < ramp) {
+      // Integral of the quintic velocity 10s^3 - 15s^4 + 6s^5.
+      // Position through jerk agrees with the constant-speed middle section.
+      return jscale(polynomial([elapsed / ramp, 1 / ramp, 0, 0],
+        [0, 0, 0, 0, 2.5, -3, 1]), ramp / distance);
+    }
+    if (elapsed > duration - ramp) {
+      return jadd(zeros(1), jscale(polynomial([(duration - elapsed) / ramp, -1 / ramp, 0, 0],
+        [0, 0, 0, 0, 2.5, -3, 1]), -ramp / distance));
+    }
+    return [(elapsed - ramp / 2) / distance, 1 / distance, 0, 0];
   }
   function routeMotion(id, elapsed, duration, intensity) {
-    const u = routePhase(elapsed, duration), a = jscale(u, TAU);
+    const u = routePhase(elapsed, duration, id.endsWith('-v1')), a = jscale(u, TAU);
+    const routeId = id.replace(/-v[12]$/, '');
     let x, y, z;
-    if (id === 'ribbon-survey-v1') {
+    if (routeId === 'ribbon-survey') {
       x = jscale(jsin(jscale(a, 1.5)), 0.42);
       y = jadd(jscale(jsin(a), 0.22), jscale(jsin(jscale(a, 2)), 0.06));
       z = jadd(jscale(u, 8), jscale(jsin(a), 1.2));
-    } else if (id === 'tidal-return-v1') {
+    } else if (routeId === 'tidal-return') {
       x = jscale(jsin(a), 0.28);
       y = jscale(jadd(zeros(1), jscale(jcos(a), -1)), 0.22);
       z = jscale(jadd(zeros(1), jscale(jcos(a), -1)), 6);
-    } else if (id === 'slow-observatory-v1') {
+    } else if (routeId === 'slow-observatory') {
       x = jscale(jsin(jscale(a, 0.5)), 0.07);
       y = jscale(jsin(a), 0.04);
       z = jadd(jscale(u, 3), jscale(jsin(a), 0.2));
@@ -206,10 +254,14 @@
     }
     return [x, y, z].map(row => jscale(row, intensity));
   }
-  function findExpedition(id) { return EXPEDITIONS.find(item => item.id === id) || EXPEDITIONS[0]; }
+  function expeditionById(id) {
+    return EXPEDITIONS.find(item => item.id === id) || LEGACY_EXPEDITIONS.find(item => item.id === id) || null;
+  }
+  function findExpedition(id) { return expeditionById(id) || EXPEDITIONS[0]; }
 
   class ExpeditionTimeline {
     constructor(id = EXPEDITIONS[0].id, options = {}) {
+      options = record(options);
       this.id = findExpedition(id).id;
       this.duration = finite(options.duration, findExpedition(this.id).duration, 30, 3600);
       this.intensity = finite(options.intensity, 1, 0, 2);
@@ -218,6 +270,7 @@
     get elapsed() { return this._clock.value; }
     get progress() { return clamp(this.elapsed / this.duration, 0, 1); }
     start(id = this.id, options = {}) {
+      options = record(options);
       this.id = findExpedition(id).id;
       this.duration = finite(options.duration, findExpedition(this.id).duration, 30, 3600);
       this.intensity = finite(options.intensity, 1, 0, 2);
@@ -232,8 +285,9 @@
     stop() { this.status = 'stopped'; return this; }
     seek(elapsed) {
       this._clock = new CompensatedClock(finite(elapsed, this.elapsed, 0, this.duration));
-      if (this.elapsed >= this.duration) this.status = 'complete';
-      else if (this.status === 'complete') this.status = 'running';
+      if (this.status === 'running' || this.status === 'complete') {
+        this.status = this.elapsed >= this.duration ? 'complete' : 'running';
+      }
       return this.sample();
     }
     sample(elapsed = this.elapsed) { return motionPosition(this.sampleMotion(elapsed)); }
@@ -246,19 +300,25 @@
     }
     restore(snapshot) {
       if (!snapshot || snapshot.version !== 1) throw new RangeError('Unsupported expedition state version.');
-      if (!EXPEDITIONS.some(item => item.id === snapshot.id)) throw new RangeError('Unknown expedition identifier.');
-      this.id = snapshot.id;
-      this.duration = finite(snapshot.duration, findExpedition(this.id).duration, 30, 3600);
-      this.intensity = finite(snapshot.intensity, 1, 0, 2);
-      this._clock = new CompensatedClock(finite(snapshot.elapsed, 0, 0, this.duration), snapshot.clockError);
-      this.status = ['idle', 'running', 'stopped', 'complete'].includes(snapshot.status) ? snapshot.status : 'idle';
-      if (this.elapsed >= this.duration && this.status === 'running') this.status = 'complete';
+      if (!expeditionById(snapshot.id)) throw new RangeError('Unknown expedition identifier.');
+      const duration = validNumber(snapshot.duration, 30, 3600, 'expedition duration');
+      const intensity = validNumber(snapshot.intensity, 0, 2, 'expedition intensity');
+      const elapsed = validNumber(snapshot.elapsed, 0, duration, 'expedition elapsed time');
+      const error = validClockError(snapshot.clockError, elapsed);
+      if (!['idle', 'running', 'stopped', 'complete'].includes(snapshot.status) ||
+          (snapshot.status === 'complete' && elapsed !== duration) ||
+          (snapshot.status === 'running' && elapsed === duration)) {
+        throw new RangeError('Inconsistent saved expedition status.');
+      }
+      this.id = snapshot.id; this.duration = duration; this.intensity = intensity;
+      this._clock = new CompensatedClock(elapsed, error); this.status = snapshot.status;
       return this;
     }
   }
 
   class CameraRig {
     constructor(state = {}, options = {}) {
+      options = record(options);
       this._config = configFrom(state);
       this._worldClock = new CompensatedClock(options.simTime);
       this._cameraClock = new CompensatedClock(options.cameraTime === undefined ? options.simTime : options.cameraTime);
@@ -365,6 +425,7 @@
       this._setRouteCorrection(target); return this.pose();
     }
     configureExpedition(options = {}) {
+      options = record(options);
       const initial = this._motion(), progress = this.expedition.progress;
       this.expedition.duration = finite(options.duration, this.expedition.duration, 30, 3600);
       this.expedition.intensity = finite(options.intensity, this.expedition.intensity, 0, 2);
@@ -393,46 +454,78 @@
     }
     restore(snapshot, state) {
       if (!snapshot || snapshot.version !== VERSION) throw new RangeError('Unsupported navigation state version.');
-      const next = new CameraRig(state || snapshot.configuration, { simTime: snapshot.simTime, cameraTime: snapshot.cameraTime,
-        manual: snapshot.manual, locked: snapshot.locked, paused: snapshot.paused, pose: snapshot.pose });
-      next._worldClock.error = finite(snapshot.worldClockError, 0, -1, 1);
-      next._cameraClock.error = finite(snapshot.cameraClockError, 0, -1, 1);
-      const input = snapshot.segment;
-      if (input && typeof input === 'object') {
-        const offset = Array.from({ length: 3 }, (_, i) => finite(input.offset && input.offset[i]));
-        next._segment = makeSegment(configFrom(input.configuration || next._config), seconds(input.phaseTime), offset,
-          safeMotion(input.initial, next._motion()), seconds(input.elapsed), input.clockError);
+      const configuration = validConfig(snapshot.configuration);
+      if (state !== undefined && !sameConfig(configuration, configFrom(state))) {
+        throw new RangeError('Saved navigation configuration does not match explorer camera settings.');
       }
+      validNumber(snapshot.simTime, 0, MAX_VALUE, 'world time');
+      validNumber(snapshot.cameraTime, 0, MAX_VALUE, 'camera time');
+      const worldError = validClockError(snapshot.worldClockError, snapshot.simTime);
+      const cameraError = validClockError(snapshot.cameraClockError, snapshot.cameraTime);
+      const next = new CameraRig(configuration, { simTime: snapshot.simTime, cameraTime: snapshot.cameraTime,
+        manual: snapshot.manual, locked: snapshot.locked, paused: snapshot.paused, pose: snapshot.pose });
+      next._worldClock.error = worldError; next._cameraClock.error = cameraError;
+      const input = snapshot.segment;
+      if (!input || typeof input !== 'object') throw new TypeError('Missing saved navigation segment.');
+      const segmentConfig = validConfig(input.configuration);
+      const offset = validVector(input.offset, 3, 'path offset');
+      const initial = validMotion(input.initial);
+      validNumber(input.phaseTime, 0, MAX_VALUE, 'path phase time');
+      validNumber(input.elapsed, 0, MAX_VALUE, 'path elapsed time');
+      const segmentError = validClockError(input.clockError, input.elapsed);
+      if (!snapshot.route && (!sameConfig(segmentConfig, configuration) ||
+          Math.abs(Math.min(MAX_VALUE, input.phaseTime + input.elapsed) - snapshot.cameraTime) > clockTolerance(snapshot.cameraTime))) {
+        throw new RangeError('Inconsistent saved navigation segment and camera clock.');
+      }
+      next._segment = makeSegment(segmentConfig, input.phaseTime, offset, initial, input.elapsed, segmentError);
       if (snapshot.expedition) next.expedition.restore(snapshot.expedition);
-      if (snapshot.route && ['running', 'complete'].includes(next.expedition.status)) {
+      const routeActive = ['running', 'complete'].includes(next.expedition.status);
+      if (Boolean(snapshot.route) !== routeActive) throw new RangeError('Inconsistent saved expedition path and status.');
+      if (snapshot.route) {
         const inputRoute = snapshot.route;
-        next._route = { anchor: Array.from({ length: 3 }, (_, i) => finite(inputRoute.anchor && inputRoute.anchor[i])),
-          originElapsed: finite(inputRoute.originElapsed, 0, 0, next.expedition.elapsed),
-          initial: safeMotion(inputRoute.initial, next._motion()), rate: next._config.params.cameraLag * 4,
-          clock: new CompensatedClock(inputRoute.correctionElapsed === undefined
-            ? next.expedition.elapsed - finite(inputRoute.originElapsed) : inputRoute.correctionElapsed, inputRoute.clockError) };
+        const anchor = validVector(inputRoute.anchor, 3, 'expedition anchor');
+        const originElapsed = validNumber(inputRoute.originElapsed, 0, next.expedition.elapsed, 'expedition correction origin');
+        const correctionElapsed = validNumber(inputRoute.correctionElapsed, 0, MAX_VALUE, 'expedition correction time');
+        const expectedElapsed = next.expedition.elapsed - originElapsed;
+        const tolerance = clockTolerance(next.expedition.elapsed);
+        if ((next.expedition.status === 'running' && Math.abs(correctionElapsed - expectedElapsed) > tolerance) ||
+            (next.expedition.status === 'complete' && correctionElapsed < expectedElapsed - tolerance)) {
+          throw new RangeError('Inconsistent saved expedition correction clock.');
+        }
+        next._route = { anchor, originElapsed, initial: validMotion(inputRoute.initial), rate: next._config.params.cameraLag * 4,
+          clock: new CompensatedClock(correctionElapsed, validClockError(inputRoute.clockError, correctionElapsed)) };
         const particular = next.expedition.sampleMotion(next._route.originElapsed);
         for (let i = 0; i < 3; i += 1) particular[i][0] += next._route.anchor[i];
         next._route.coefficients = correction(next._route.initial, particular, next._route.rate);
       }
-      // Validate first: an unknown version or path cannot half-restore the view.
+      // Validate first: unknown versions or inconsistent clocks cannot half-restore the view.
       Object.assign(this, next); return this.pose();
     }
     restoreLegacy(payload, state) {
       if (!payload || payload.version !== 1) throw new RangeError('Unsupported legacy explorer state version.');
-      Object.assign(this, new CameraRig(state || payload.explorer, { simTime: payload.simTime, cameraTime: payload.simTime,
-        manual: payload.manual, locked: payload.cameraLocked, paused: payload.paused, pose: payload.camera }));
-      return this.pose();
+      const restored = new CameraRig(state || payload.explorer, { simTime: payload.simTime, cameraTime: payload.simTime,
+        manual: payload.manual, locked: payload.cameraLocked, paused: payload.paused, pose: payload.camera });
+      if (restored.locked) {
+        // V1 did not store a separate camera clock. Anchor its frozen pose so
+        // unlocking cannot chase the world time accumulated while it was locked.
+        const initial = stationary(motionPosition(restored._motion()));
+        const raw = targetModel(restored._config, restored.cameraTime).map(item => evaluateAxis(item, 0)[0]);
+        restored._segment = makeSegment(restored._config, restored.cameraTime,
+          initial.map((row, i) => row[0] - raw[i]), initial);
+      }
+      Object.assign(this, restored); return this.pose();
     }
   }
 
   class FrameClock {
     constructor(options = {}) {
+      options = record(options);
       this.maxGap = finite(options.maxGap, 2, 0.1, 60); this.lastNow = null;
       this.droppedSeconds = 0; this.discontinuities = 0;
     }
     reset(now) { this.lastNow = Number.isFinite(Number(now)) ? Number(now) : null; }
     tick(now, options = {}) {
+      options = record(options);
       const current = Number(now);
       if (options.hidden || !Number.isFinite(current)) {
         this.lastNow = null; return { dt: 0, rawDt: 0, discontinuity: true };
@@ -447,6 +540,6 @@
     }
   }
 
-  return Object.freeze({ VERSION, MAX_VALUE, CAMERA_LIMITS, EXPEDITIONS, CameraRig,
+  return Object.freeze({ VERSION, MAX_VALUE, CAMERA_LIMITS, EXPEDITIONS, LEGACY_EXPEDITIONS, expeditionById, CameraRig,
     ExpeditionTimeline, FrameClock, targetSample });
 });

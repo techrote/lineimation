@@ -27,6 +27,7 @@
   const finite = (value, fallback = 0) => Number.isFinite(Number(value)) ? Number(value) : fallback;
 
   function normalizeQuality(input = {}) {
+    if (!input || typeof input !== 'object') input = {};
     return {
       mode: input.mode === 'reference' ? 'reference' : 'stable',
       samples: [1,2,4].includes(Number(input.samples)) ? Number(input.samples) : 1,
@@ -38,8 +39,9 @@
   function phase(time, speed, period = TAU) {
     if (!speed || !Number.isFinite(time) || !Number.isFinite(speed)) return 0;
     const timePeriod = period / Math.abs(speed);
-    const t = ((time % timePeriod) + timePeriod) % timePeriod;
-    return ((t * speed) % period + period) % period;
+    const product = Number.isFinite(timePeriod) ? (time % timePeriod) * speed : time * speed;
+    const remainder = product % period;
+    return remainder === 0 ? 0 : remainder < 0 ? remainder + period : remainder;
   }
 
   function phaseSignals(params, time, output) {
@@ -47,7 +49,7 @@
       domain: new Float32Array(4), evolution: new Float32Array(4),
       parameter: new Float32Array(4), material: new Float32Array(4), palette: new Float32Array(3)
     };
-    const p = params, t = finite(time);
+    const p = params || {}, t = finite(time);
     result.domain[0] = phase(t, p.internalRotation);
     result.domain[1] = phase(t, p.evolveSpeed * 0.37);
     result.domain[2] = phase(t, p.writheSpeed);
@@ -95,6 +97,7 @@
     constructor(canvas, options = {}) {
       if (!canvas || typeof canvas.getContext !== 'function') throw new TypeError('Renderer needs a canvas.');
       this.canvas = canvas; this.options = options; this.quality = normalizeQuality(options.quality);
+      this.specializeFamilies = Boolean(options.specializeFamilies);
       this.gl = options.gl || canvas.getContext('webgl2', {
         alpha:false, antialias:false, preserveDrawingBuffer:true, powerPreference:'high-performance'
       });
@@ -162,22 +165,24 @@
       return shader;
     }
 
-    _program() {
-      const q = this.quality, key = q.mode==='reference'?'reference:1:legacy':q.mode+':'+q.samples+':'+q.material;
+    _program(family) {
+      const q = this.quality, specialized = this.specializeFamilies && q.mode !== 'reference';
+      const key = q.mode==='reference'?'reference:1:legacy':q.mode+':'+q.samples+':'+q.material+(specialized?':family'+family:'');
       if (this.programs.has(key)) return this.programs.get(key);
       const gl = this.gl, start = now();
-      let vertex = null, fragment = null, handle = null;
+      let vertex = null, fragment = null, handle = null, failed = false;
       try {
         vertex = this._compile(gl.VERTEX_SHADER, Shaders.VERTEX);
-        fragment = this._compile(gl.FRAGMENT_SHADER, Shaders.buildFragment({ ...q, geometry:Geometry }));
+        fragment = this._compile(gl.FRAGMENT_SHADER, Shaders.buildFragment({ ...q, geometry:q.mode==='reference'?null:Geometry, family:specialized?family:undefined }));
         handle = gl.createProgram(); gl.attachShader(handle,vertex); gl.attachShader(handle,fragment); gl.linkProgram(handle);
         if (!gl.getProgramParameter(handle,gl.LINK_STATUS)) throw new Error('Shader link: '+gl.getProgramInfoLog(handle));
       } catch (error) {
-        if (handle) gl.deleteProgram(handle);
+        failed = true;
         this.options.onError?.(error); throw error;
       } finally {
         if (vertex) { if (handle) gl.detachShader(handle,vertex); gl.deleteShader(vertex); }
         if (fragment) { if (handle) gl.detachShader(handle,fragment); gl.deleteShader(fragment); }
+        if (failed && handle) gl.deleteProgram(handle);
       }
       const uniforms = Object.create(null);
       for (const name of UNIFORM_NAMES) uniforms[name] = gl.getUniformLocation(handle,name);
@@ -191,6 +196,8 @@
       if (this.compileHistory.length>32) this.compileHistory.shift();
       return entry;
     }
+
+    setSpecialization(enabled) { this.specializeFamilies = Boolean(enabled); }
 
     setQuality(quality) {
       this.quality = normalizeQuality({ ...this.quality, ...quality });
@@ -255,12 +262,24 @@
     resetFrameClock() { this.frameTimestamp=null; }
     resetTimings() {
       this.cpuTimes.clear();this.gpuTimes.clear();this.frameTimes.clear();this.completionTimes.clear();this.frameTimestamp=null;
+      // An asynchronous result from the previous window must not enter a new
+      // scene or warmed benchmark merely because it arrives after this reset.
+      if (!this.lost && !this.disposed) {
+        for (const query of this.pendingQueries) this.gl.deleteQuery(query);
+        this.queryCount-=this.pendingQueries.length;this.pendingQueries.length=0;
+      }
     }
 
     _pollQueries() {
       if (!this.timerExtension) return;
       const gl=this.gl, disjoint=gl.getParameter(this.timerExtension.GPU_DISJOINT_EXT);
-      if (disjoint) { this.disjointCount+=1; this.gpuTimes.clear(); }
+      if (disjoint) {
+        this.disjointCount+=1; this.gpuTimes.clear();
+        // A disjoint invalidates every outstanding query, including results
+        // not yet available. Do not admit them on a later non-disjoint frame.
+        for (const query of this.pendingQueries) gl.deleteQuery(query);
+        this.queryCount-=this.pendingQueries.length; this.pendingQueries.length=0;
+      }
       while (this.pendingQueries.length) {
         const query=this.pendingQueries[0];
         if (!gl.getQueryParameter(query,gl.QUERY_RESULT_AVAILABLE)) break;
@@ -281,7 +300,12 @@
     render(state,pose,time,options={}) {
       if (this.disposed||this.lost) return false;
       if (options.quality) this.setQuality(options.quality);
-      const entry=this._program(), start=now(), gl=this.gl, uniforms=entry.uniforms;
+      const maximumFamily=Geometry?Geometry.FAMILIES.length-1:5;
+      const mode=clamp(Math.trunc(finite(state?.fractalMode,0)),0,maximumFamily);
+      if (this.quality.mode === 'reference' && mode >= 6) {
+        throw new RangeError('Reference renderer supports only the six original families. Select Stable for this geometry.');
+      }
+      const entry=this._program(mode), start=now(), gl=this.gl, uniforms=entry.uniforms;
       const input=state?.params||DEFAULT_PARAMS;
       for (const [key,spec] of PARAMETER_ENTRIES) {
         const value=Number(input[key]);
@@ -290,8 +314,7 @@
         if (value!==normalized) this.inputCorrections+=1;
         this.params[key]=normalized;
       }
-      const p=this.params, maximumFamily=Geometry?Geometry.FAMILIES.length-1:5;
-      const mode=clamp(Math.trunc(finite(state?.fractalMode,0)),0,maximumFamily);
+      const p=this.params;
       const safeTime=clamp(finite(time,0),-1e12,1e12), logZoom=clamp(finite(pose?.logZoom,0),-1e12,1e12);
       const x=clamp(finite(pose?.x,0),-1e6,1e6), y=clamp(finite(pose?.y,0),-1e6,1e6);
       if (Geometry) Geometry.scaleInfo(mode,logZoom,p.lacunarity,this.quality.mode==='reference',this.scale);
@@ -333,7 +356,7 @@
       if (!this.lost&&!this.disposed) this._pollQueries();
       const cadence=this.frameTimes.summary();
       return {
-        device:{...this.device},quality:{...this.quality},effectiveSamples:this.quality.mode==='reference'?1:this.quality.samples,
+        device:{...this.device},quality:{...this.quality},specialized:this.specializeFamilies && this.quality.mode!=='reference',effectiveSamples:this.quality.mode==='reference'?1:this.quality.samples,
         width:this.canvas.width,height:this.canvas.height,scale:{...this.scale},frameCount:this.frameCount,
         achievedFPS:cadence.mean>0?1000/cadence.mean:null,frameIntervals:cadence,cpuSubmission:this.cpuTimes.summary(),
         gpuDraw:this.gpuTimes.summary(),synchronousCompletion:this.completionTimes.summary(),

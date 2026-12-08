@@ -237,3 +237,178 @@ test('expedition analytic derivatives agree with independent finite differences'
     close((plus[axis][2] - minus[axis][2]) / (2 * h), at[axis][3], 2e-7);
   }
 });
+
+
+test('null optional records safely normalize without leaking nonfinite values', () => {
+  const rig = new Navigation.CameraRig(null, null);
+  finiteTree(rig.snapshot());
+  rig.restoreLegacy({ version: 1, explorer: null, manual: null, camera: null, simTime: null });
+  finiteTree(rig.snapshot());
+  const timeline = new Navigation.ExpeditionTimeline(undefined, null);
+  timeline.start(undefined, null); finiteTree(timeline.snapshot());
+  assert.equal(new Navigation.FrameClock(null).tick(0, null).dt, 0);
+});
+
+test('stale segments and forged compensated clocks are rejected atomically', () => {
+  const rig = new Navigation.CameraRig(new Explorer.ExplorerState(3)); rig.advance(12.3);
+  const before = rig.snapshot();
+  const mutations = [
+    snapshot => snapshot.worldClockError = 0.5,
+    snapshot => snapshot.cameraClockError = -0.5,
+    snapshot => snapshot.segment.clockError = 0.1,
+    snapshot => snapshot.segment.phaseTime += 1,
+    snapshot => snapshot.segment.configuration.params.zoomRate += 0.1,
+    snapshot => snapshot.segment.initial = [[0, 1, 2, Infinity], [0, 0, 0, 0], [0, 0, 0, 0]],
+    snapshot => snapshot.segment = null,
+    snapshot => snapshot.simTime = Infinity
+  ];
+  for (const mutate of mutations) {
+    const damaged = JSON.parse(JSON.stringify(before)); mutate(damaged);
+    assert.throws(() => rig.restore(damaged)); assert.deepEqual(rig.snapshot(), before);
+  }
+  const other = new Explorer.ExplorerState(3); other.params.zoomRate += 0.1;
+  assert.throws(() => rig.restore(before, other), /does not match/);
+  assert.deepEqual(rig.snapshot(), before);
+});
+
+test('mismatched expedition status and correction clocks are rejected atomically', () => {
+  const rig = new Navigation.CameraRig(new Explorer.ExplorerState(1));
+  rig.startExpedition('ribbon-survey-v1'); rig.advance(12.5);
+  const before = rig.snapshot();
+  const mutations = [
+    snapshot => snapshot.route.correctionElapsed += 1,
+    snapshot => snapshot.route.clockError = 0.5,
+    snapshot => snapshot.route.originElapsed = 100,
+    snapshot => snapshot.route = null,
+    snapshot => snapshot.expedition.status = 'complete',
+    snapshot => snapshot.expedition.clockError = -0.5,
+    snapshot => snapshot.expedition.duration = 1e100
+  ];
+  for (const mutate of mutations) {
+    const damaged = JSON.parse(JSON.stringify(before)); mutate(damaged);
+    assert.throws(() => rig.restore(damaged)); assert.deepEqual(rig.snapshot(), before);
+  }
+});
+
+test('completion after a late route edit settles continuously and remains restorable', () => {
+  const rig = new Navigation.CameraRig(new Explorer.ExplorerState(1));
+  rig.startExpedition('slow-observatory-v1', { duration: 30 });
+  rig.advance(29.99);
+  rig.configureExpedition({ intensity: 0.2 });
+  const before = rig.motion(); rig.advance(0.01);
+  assert.equal(rig.expedition.status, 'complete');
+  assert.ok(Math.abs(rig.pose().logZoom - before[2][0]) < 0.01);
+  const restored = new Navigation.CameraRig();
+  restored.restore(JSON.parse(JSON.stringify(rig.snapshot())));
+  for (const dt of [0.01, 0.5, 10]) {
+    rig.advance(dt); restored.advance(dt); poseClose(rig.pose(), restored.pose(), 1e-12);
+  }
+  rig.stopExpedition(); rig.configureExpedition({ duration: 50 });
+  assert.equal(rig.expedition.status, 'stopped');
+  restored.restore(JSON.parse(JSON.stringify(rig.snapshot())));
+  poseClose(restored.pose(), rig.pose());
+});
+
+test('mixed navigation histories preserve complete state across repeated restore', () => {
+  let seed = 0x71c0ffee;
+  function random() { seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5; return (seed >>> 0) / 4294967296; }
+  const state = new Explorer.ExplorerState(5), rig = new Navigation.CameraRig(state);
+  for (let i = 0; i < 1500; i += 1) {
+    const choice = Math.floor(random() * 10);
+    if (choice < 3) rig.advance(random() * 0.2);
+    else if (choice === 3) rig.setLocked(!rig.locked);
+    else if (choice === 4) { rig.setPaused(!rig.paused); rig.step(1 / 120); }
+    else if (choice === 5) {
+      state.cameraMode = Math.floor(random() * 7); state.params.zoomRate = random() * 5 - 2.5;
+      state.params.cameraLag = 0.2 + random() * 19.8; rig.reconfigure(state);
+    } else if (choice === 6) rig.startExpedition(Navigation.EXPEDITIONS[Math.floor(random() * 4)].id, { duration: 30 + random() * 600 });
+    else if (choice === 7) rig.stopExpedition();
+    else if (choice === 8) { rig.configureExpedition({ intensity: random() * 2 }); rig.seekExpedition(random() * rig.expedition.duration); }
+    else { rig.panPixels(random() * 20 - 10, random() * 20 - 10, 1080, 2.2); rig.zoom(random() * 0.04 - 0.02); }
+    const snapshot = JSON.parse(JSON.stringify(rig.snapshot()));
+    const restored = new Navigation.CameraRig(); restored.restore(snapshot, state);
+    poseClose(restored.pose(), rig.pose(), 1e-11);
+    rig.step(1 / 240); restored.step(1 / 240); poseClose(restored.pose(), rig.pose(), 1e-10);
+    finiteTree(snapshot);
+  }
+});
+
+test('unlocking a migrated legacy lock does not chase accumulated world time', () => {
+  const state = new Explorer.ExplorerState(1);
+  const rig = new Navigation.CameraRig();
+  const savedPose = { x: 0.87, y: -0.23, logZoom: 1.5 };
+  rig.restoreLegacy({ version: 1, explorer: state.snapshot(), simTime: 36000,
+    cameraLocked: true, camera: savedPose, manual: { x: 0.1, y: -0.1, zoom: 0.2 } }, state);
+  poseClose(rig.pose(), savedPose, 1e-11); rig.setLocked(false); rig.advance(1 / 60);
+  assert.ok(Math.abs(rig.pose().logZoom - savedPose.logZoom) < 0.001);
+  assert.ok(Math.abs(rig.pose().x - savedPose.x) < 0.001);
+});
+
+test('canonical v2 routes begin a meaningful journey within ten seconds', () => {
+  assert.equal(Navigation.EXPEDITIONS.length, 4);
+  for (const item of Navigation.EXPEDITIONS) assert.ok(item.id.endsWith('-v2'));
+  const descent = new Navigation.ExpeditionTimeline('vault-descent-v2');
+  const slow = new Navigation.ExpeditionTimeline('slow-observatory-v2');
+  assert.ok(descent.sample(10).logZoom > 0.5, 'four-minute descent should already be visibly travelling');
+  assert.ok(slow.sample(10).logZoom > 0.08, 'slow flight remains meaningful from the beginning');
+  assert.ok(new Navigation.ExpeditionTimeline('vault-descent-v1').sample(10).logZoom < 0.01);
+  assert.equal(Navigation.expeditionById('missing'), null);
+});
+
+test('v2 cruise ramp joins preserve position through jerk', () => {
+  for (const item of Navigation.EXPEDITIONS) {
+    for (const duration of [30, item.duration, 3600]) {
+      const route = new Navigation.ExpeditionTimeline(item.id, { duration });
+      for (const time of [6, duration - 6]) {
+        const left = route.sampleMotion(time - 1e-6), right = route.sampleMotion(time + 1e-6);
+        motionClose(left, right, 1e-5);
+      }
+      for (const time of [0, duration]) {
+        const at = route.sampleMotion(time);
+        for (const axis of at) for (let derivative = 1; derivative < 4; derivative += 1) close(axis[derivative], 0, 1e-12);
+      }
+    }
+  }
+});
+
+test('canonical route speeds remain bounded at the fastest authoring settings', () => {
+  for (const item of Navigation.EXPEDITIONS) {
+    const route = new Navigation.ExpeditionTimeline(item.id, { duration: 30, intensity: 2 });
+    for (let i = 0; i <= 3000; i += 1) {
+      const at = route.sampleMotion(i / 100);
+      assert.ok(Math.abs(at[0][1]) < 0.4); assert.ok(Math.abs(at[1][1]) < 0.4);
+      assert.ok(Math.abs(at[2][1]) < 3.2);
+    }
+  }
+});
+
+test('v1 expedition snapshots preserve their original trajectories after v2 introduction', () => {
+  const fixture = require('../fixtures/legacy-expeditions-v1.json');
+  for (const item of fixture.cases) {
+    assert.ok(Navigation.expeditionById(item.id));
+    const rig = new Navigation.CameraRig(); rig.restore(item.navigation);
+    poseClose(rig.pose(), item.expectedPose, 1e-12);
+    rig.advance(item.advanceSeconds); poseClose(rig.pose(), item.expectedFuturePose, 1e-12);
+  }
+});
+
+test('canonical v2 expeditions match time under irregular frame cadences', () => {
+  for (const item of Navigation.EXPEDITIONS) {
+    const state = new Explorer.ExplorerState(1), direct = new Navigation.CameraRig(state), sampled = new Navigation.CameraRig(state);
+    direct.startExpedition(item.id); sampled.startExpedition(item.id);
+    direct.advance(147.123); runTo(sampled, 147.123, [1 / 144, 0.1, 0.017, 0.032]);
+    poseClose(direct.pose(), sampled.pose(), 2e-11);
+  }
+});
+
+test('v2 ramp derivatives agree with independent finite differences', () => {
+  for (const item of Navigation.EXPEDITIONS) {
+    const route = new Navigation.ExpeditionTimeline(item.id, { duration: 30 }), h = 0.0001;
+    for (const t of [3, 15, 27]) {
+      const minus = route.sampleMotion(t - h), at = route.sampleMotion(t), plus = route.sampleMotion(t + h);
+      for (let axis = 0; axis < 3; axis += 1) for (let derivative = 0; derivative < 3; derivative += 1) {
+        close((plus[axis][derivative] - minus[axis][derivative]) / (2 * h), at[axis][derivative + 1], 2e-6);
+      }
+    }
+  }
+});

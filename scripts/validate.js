@@ -1,49 +1,18 @@
 'use strict';
-const fs = require('node:fs');
-
-const html = fs.readFileSync('index.html', 'utf8');
-const app = fs.readFileSync('src/app.js', 'utf8');
-const core = fs.readFileSync('src/core.js', 'utf8');
-const explorer = fs.readFileSync('src/explorer-core.js', 'utf8');
-const curves = fs.readFileSync('src/curves.js', 'utf8');
-
-const ids = [
-  'canvas','preset','fractalMode','cameraMode','recoveredScene','textureFile',
-  'groupMacros','expertControls','pauseButton','cameraLockButton','saveButton','recenterButton','resetButton','shotButton'
-];
-for (const id of ids) {
-  if (!html.includes('id="' + id + '"')) throw new Error('index.html missing #' + id);
-}
-
-for (const script of ['src/curves.js','src/core.js','src/explorer-core.js','src/app.js']) {
-  if (!html.includes('src="' + script + '"')) throw new Error('index.html missing ' + script);
-}
-
-for (const signal of [
-  'RECOVERED_SCENES','buildLegacySceneAttractor','sceneIdentity'
-]) {
-  if (!core.includes(signal)) throw new Error('recovered embellishment signal missing: ' + signal);
-}
-
-for (const signal of [
-  'GROUP_SPECS','PARAMETER_SPECS','FRACTAL_MODES','CAMERA_MODES','PRESETS',
-  'ExplorerState','cameraSample','silhouetteLock','internalRotation','writheAmount','zoomRate','groupFactors','restore(snapshot)'
-]) {
-  if (!explorer.includes(signal)) throw new Error('explorer signal missing: ' + signal);
-}
-
-for (const signal of [
-  'WebGL2','uSilhouetteLock','dynamicDomain','recursiveBloom','escapeField',
-  'uLogZoom','buildRecoveredTexture','buildControls','requestAnimationFrame',
-  'localStorage','STORAGE_KEY','cameraLocked','LOCK CAMERA','numeric-input','saveState','restoreSavedState'
-]) {
-  if (!app.includes(signal)) throw new Error('renderer signal missing: ' + signal);
-}
-
-for (const signal of [
-  'hilbertIndexToXY','heighwayDragon','sierpinskiArrowhead','mortonEncode','mooreCurve','gosperCurve'
-]) {
-  if (!curves.includes(signal)) throw new Error('curve signal missing: ' + signal);
-}
-
-console.log('static fractal-explorer checks passed');
+const fs=require('node:fs'),crypto=require('node:crypto'),vm=require('node:vm');
+const html=fs.readFileSync('index.html','utf8'),app=fs.readFileSync('src/app.js','utf8');
+const renderer=app+fs.readFileSync('src/shaders.js','utf8')+fs.readFileSync('src/render-pipeline.js','utf8');
+const core=fs.readFileSync('src/core.js','utf8'),explorer=fs.readFileSync('src/explorer-core.js','utf8'),curves=fs.readFileSync('src/curves.js','utf8');
+const ids=['canvas','preset','fractalMode','cameraMode','recoveredScene','textureFile','groupMacros','expertControls','pauseButton','cameraLockButton','saveButton','recenterButton','resetButton','shotButton'];
+for(const id of ids)if(!html.includes('id="'+id+'"'))throw new Error('index.html missing #'+id);
+for(const script of ['src/curves.js','src/core.js','src/explorer-core.js','src/app.js'])if(!html.includes('src="'+script+'"'))throw new Error('index.html missing '+script);
+for(const signal of ['RECOVERED_SCENES','buildLegacySceneAttractor','sceneIdentity'])if(!core.includes(signal))throw new Error('recovered embellishment signal missing: '+signal);
+for(const signal of ['GROUP_SPECS','PARAMETER_SPECS','FRACTAL_MODES','CAMERA_MODES','PRESETS','ExplorerState','cameraSample','silhouetteLock','internalRotation','writheAmount','zoomRate','groupFactors','restore(snapshot)'])if(!explorer.includes(signal))throw new Error('explorer signal missing: '+signal);
+for(const signal of ['WebGL2','uSilhouetteLock','dynamicDomain','recursiveBloom','escapeField','uLogZoom','buildRecoveredTexture','buildControls','requestAnimationFrame','localStorage','STORAGE_KEY','cameraLocked','LOCK CAMERA','numeric-input','saveState','restoreSavedState'])if(!renderer.includes(signal))throw new Error('renderer signal missing: '+signal);
+for(const signal of ['hilbertIndexToXY','heighwayDragon','sierpinskiArrowhead','mortonEncode','mooreCurve','gosperCurve'])if(!curves.includes(signal))throw new Error('curve signal missing: '+signal);
+const digest=crypto.createHash('sha256').update(fs.readFileSync('recovered')).digest('hex');
+if(digest!=='d44d21ce8882336d4208a25d41bc10bfe6c879e72845f22daa4c5b01b6b41c3a')throw new Error('Forensic artifact changed.');
+for(const file of fs.readdirSync('src').filter(file=>file.endsWith('.js')))new vm.Script(fs.readFileSync('src/'+file,'utf8'),{filename:file});
+for(const match of html.matchAll(/<script\s+src="([^"]+)"/g))if(!match[1].startsWith('src/')||!fs.existsSync(match[1]))throw new Error('Runtime script must be a present local file: '+match[1]);
+for(const file of ['0Play.cmd','0Play.sh'])if(!fs.existsSync(file))throw new Error('Missing offline launcher: '+file);
+console.log('static explorer, all-script syntax, offline assets and forensic SHA-256 checks passed');

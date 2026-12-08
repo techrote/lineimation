@@ -1,16 +1,55 @@
 name: CI
 on:
   push:
-    branches: [main]
+    branches: [main, renaissance/infinite-fractal-expedition-001]
   pull_request:
 permissions:
   contents: read
+concurrency:
+  group: lineimation-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm test
+  webgl:
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install development-only browser harness
+        run: npm install --no-save --package-lock=false playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - name: Exact-source offline evaluator
+        run: python3 scripts/package-evaluator.py
+      - name: Compile and measure actual WebGL2 frames
+        env:
+          LINEIMATION_CAPTURE_WIDTH: 384
+          LINEIMATION_BENCH_FRAMES: 24
+        run: node scripts/browser-renderer.js
+      - name: Deterministic camera and expedition sequences
+        if: always()
+        env:
+          LINEIMATION_CAPTURE_WIDTH: 384
+          LINEIMATION_CAPTURE_HEIGHT: 216
+          LINEIMATION_CAPTURE_QUICK: 1
+        run: node scripts/capture-navigation.js artifacts/navigation
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lineimation-evaluator-${{ github.event.pull_request.head.sha || github.sha }}
+          path: artifacts/
+          retention-days: 30

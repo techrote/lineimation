@@ -1,0 +1,374 @@
+{
+  "version": 1,
+  "reference": "Double precision scalar; excludes derivative antialiasing, not a GPU pixel oracle.",
+  "fixtures": [
+    {
+      "mode": 6,
+      "point": [
+        0.13,
+        0.47
+      ],
+      "parameters": {
+        "fold": 1.2,
+        "lacunarity": 2,
+        "iterations": 32
+      },
+      "options": {
+        "time": 37.25,
+        "logZoom": 0.37,
+        "moving": true
+      },
+      "field": {
+        "shape": 0,
+        "smoothIter": 19.2700182769753,
+        "trap": 0.9989409987554873,
+        "energy": 0.08081943658464855
+      }
+    },
+    {
+      "mode": 6,
+      "point": [
+        -0.72,
+        0.31
+      ],
+      "parameters": {
+        "fold": 1.2,
+        "lacunarity": 2,
+        "iterations": 32
+      },
+      "options": {
+        "time": 37.25,
+        "logZoom": 0.37,
+        "moving": true
+      },
+      "field": {
+        "shape": 0,
+        "smoothIter": 14.275577031674368,
+        "trap": 0.8105293965301675,
+        "energy": 0.22439460678436476
+      }
+    },
+    {
+      "mode": 6,
+      "point": [
+        0,
+        0
+      ],
+      "parameters": {
+        "fold": 1.2,
+        "lacunarity": 2,
+        "iterations": 32
+      },
+      "options": {
+        "time": 37.25,
+        "logZoom": 0.37,
+        "moving": true
+      },
+      "field": {
+        "shape": 0,
+        "smoothIter": 16.819414190123698,
+        "trap": 0.9953432454615725,
+        "energy": 0.0829800132971292
+      }
+    },
+    {
+      "mode": 6,
+      "point": [
+        1.82,
+        -0.41
+      ],
+      "parameters": {
+        "fold": 1.2,
+        "lacunarity": 2,
+        "iterations": 32
+      },
+      "options": {
+        "time": 37.25,
+        "logZoom": 0.37,
+        "moving": true
+      },
+      "field": {
+        "shape": 0,
+        "smoothIter": 12.860820409023141,
+        "trap": 0.9514514565819979,
+        "energy": 0.11762502594706425
+      }
+    },
+    {
+      "mode": 7,
+      "point": [
+        0.13,
+        0.47
+      ],
+      "parameters": {
+        "fold": 1.2,
+        "lacunarity": 2,
+        "iterations": 32
+      },
+      "options": {
+        "time": 37.25,
+        "logZoom": 0.37,
+        "moving": true
+      },
+      "field": {
+        "shape": 0,
+        "smoothIter": 17.596587083187178,
+        "trap": 0.05843308174793904,
+        "energy": 0.14626233419885543
+      }
+    },
+    {
+      "mode": 7,
+      "point": [
+        -0.72,
+        0.31
+      ],
+      "parameters": {
+        "fold": 1.2,
+        "lacunarity": 2,
+        "iterations": 32
+      },
+      "options": {
+        "time": 37.25,
+        "logZoom": 0.37,
+        "moving": true
+      },
+      "field": {
+        "shape": 0,
+        "smoothIter": 22.34506575264333,
+        "trap": 0.24123694891879388,
+        "energy": 0.08000000000000902
+      }
+    },
+    {
+      "mode": 7,
+      "point": [
+        0,
+        0
+      ],
+      "parameters": {
+        "fold": 1.2,
+        "lacunarity": 2,
+        "iterations": 32
+      },
+      "options": {
+        "time": 37.25,
+        "logZoom": 0.37,
+        "moving": true
+      },
+      "field": {
+        "shape": 0,
+        "smoothIter": 8.57392863508054,
+        "trap": 0.17723388458756928,
+        "energy": 0.08000000633160384
+      }
+    },
+    {
+      "mode": 7,
+      "point": [
+        1.82,
+        -0.41
+      ],
+      "parameters": {
+        "fold": 1.2,
+        "lacunarity": 2,
+        "iterations": 32
+      },
+      "options": {
+        "time": 37.25,
+        "logZoom": 0.37,
+        "moving": true
+      },
+      "field": {
+        "shape": 0,
+        "smoothIter": 11.728639205597801,
+        "trap": 0.012671831049639648,
+        "energy": 0.08491297293549323
+      }
+    },
+    {
+      "mode": 8,
+      "point": [
+        0.13,
+        0.47
+      ],
+      "parameters": {
+        "fold": 1.2,
+        "lacunarity": 2,
+        "iterations": 32
+      },
+      "options": {
+        "time": 37.25,
+        "logZoom": 0.37,
+        "moving": true
+      },
+      "field": {
+        "shape": 0,
+        "smoothIter": 21.659065015013514,
+        "trap": 0.08990567117222514,
+        "energy": 0.10739980724664408
+      }
+    },
+    {
+      "mode": 8,
+      "point": [
+        -0.72,
+        0.31
+      ],
+      "parameters": {
+        "fold": 1.2,
+        "lacunarity": 2,
+        "iterations": 32
+      },
+      "options": {
+        "time": 37.25,
+        "logZoom": 0.37,
+        "moving": true
+      },
+      "field": {
+        "shape": 0,
+        "smoothIter": 24.567769985564198,
+        "trap": 0.039287780029227615,
+        "energy": 0.06750138001375243
+      }
+    },
+    {
+      "mode": 8,
+      "point": [
+        0,
+        0
+      ],
+      "parameters": {
+        "fold": 1.2,
+        "lacunarity": 2,
+        "iterations": 32
+      },
+      "options": {
+        "time": 37.25,
+        "logZoom": 0.37,
+        "moving": true
+      },
+      "field": {
+        "shape": 0,
+        "smoothIter": 23.209477249818963,
+        "trap": 0.1017099422030392,
+        "energy": 0.06400400709633339
+      }
+    },
+    {
+      "mode": 8,
+      "point": [
+        1.82,
+        -0.41
+      ],
+      "parameters": {
+        "fold": 1.2,
+        "lacunarity": 2,
+        "iterations": 32
+      },
+      "options": {
+        "time": 37.25,
+        "logZoom": 0.37,
+        "moving": true
+      },
+      "field": {
+        "shape": 0,
+        "smoothIter": 12.400756879810958,
+        "trap": 0.0585331395974234,
+        "energy": 0.062004672519952224
+      }
+    },
+    {
+      "mode": 9,
+      "point": [
+        0.13,
+        0.47
+      ],
+      "parameters": {
+        "fold": 1.2,
+        "lacunarity": 2,
+        "iterations": 32
+      },
+      "options": {
+        "time": 37.25,
+        "logZoom": 0.37,
+        "moving": true
+      },
+      "field": {
+        "shape": 1,
+        "smoothIter": 21.496176104988695,
+        "trap": 0.0288468465408721,
+        "energy": 0.4263165380255178
+      }
+    },
+    {
+      "mode": 9,
+      "point": [
+        -0.72,
+        0.31
+      ],
+      "parameters": {
+        "fold": 1.2,
+        "lacunarity": 2,
+        "iterations": 32
+      },
+      "options": {
+        "time": 37.25,
+        "logZoom": 0.37,
+        "moving": true
+      },
+      "field": {
+        "shape": 1,
+        "smoothIter": 21.506151247368507,
+        "trap": 0.015111444073904353,
+        "energy": 0.39909182570397644
+      }
+    },
+    {
+      "mode": 9,
+      "point": [
+        0,
+        0
+      ],
+      "parameters": {
+        "fold": 1.2,
+        "lacunarity": 2,
+        "iterations": 32
+      },
+      "options": {
+        "time": 37.25,
+        "logZoom": 0.37,
+        "moving": true
+      },
+      "field": {
+        "shape": 1,
+        "smoothIter": 28.078445754685823,
+        "trap": 0.009379344658401869,
+        "energy": 0.5889614949518077
+      }
+    },
+    {
+      "mode": 9,
+      "point": [
+        1.82,
+        -0.41
+      ],
+      "parameters": {
+        "fold": 1.2,
+        "lacunarity": 2,
+        "iterations": 32
+      },
+      "options": {
+        "time": 37.25,
+        "logZoom": 0.37,
+        "moving": true
+      },
+      "field": {
+        "shape": 0,
+        "smoothIter": 16.104326845994045,
+        "trap": 0.0451027496117038,
+        "energy": 0.24302616646488673
+      }
+    }
+  ]
+}

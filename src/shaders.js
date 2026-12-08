@@ -371,7 +371,9 @@ uniform vec3 uPaletteTime;`);
   color *= 0.58 + 0.42 * max(0.0, dot(normal, normalize(vec3(-0.4, 0.5, 1.0))));
   color *= 1.0 - 0.14 * smoothstep(0.2, 0.95, length(uv));
   color = grade(color);
-  color = max(color, vec3(0.0)) / (vec3(0.72) + max(color, vec3(0.0)));`);
+  color = max(color, vec3(0.0)) / (vec3(0.72) + max(color, vec3(0.0)));
+  // At a locked zero-coverage boundary, even the background is time independent.
+  color = mix(vec3(0.008, 0.012, 0.019), color, clamp(silhouette, 0.0, 1.0));`);
       }
     }
 
@@ -406,6 +408,9 @@ void main() {
   fragColor = vec4(color, 1.0);
 }
 `;
+    if (Number.isInteger(options.family) && options.family >= 0 && options.family <= 9) {
+      source = replaceOnce(source, 'uniform int uFractalMode;', 'const int uFractalMode = ' + options.family + ';');
+    }
     return source;
   }
 

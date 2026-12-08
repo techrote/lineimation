@@ -1,0 +1,60 @@
+{
+  "runtime": "functions V8 with minimal node:test/assert shims",
+  "results": [
+    {
+      "name": "family IDs preserve the six original indices and declare geometric limits",
+      "pass": true
+    },
+    {
+      "name": "new family parameter domains agree with the instrument controls",
+      "pass": true
+    },
+    {
+      "name": "bounded navigation never wraps; unchanged reference is explicitly identified",
+      "pass": true
+    },
+    {
+      "name": "log charts reindex exactly and remain continuous at scale seams",
+      "pass": true
+    },
+    {
+      "name": "angular seams and unresolved centers remain finite and continuous",
+      "pass": true
+    },
+    {
+      "name": "static masks stay exactly fixed while the interiors really evolve",
+      "pass": true
+    },
+    {
+      "name": "phase reduction keeps slow evolution smooth in long histories and rejects nonfinite input",
+      "pass": true
+    },
+    {
+      "name": "extreme controls and coordinates yield finite fields within bounded work",
+      "pass": true
+    },
+    {
+      "name": "iteration limits cannot be exceeded by the shared expert slider",
+      "pass": true
+    },
+    {
+      "name": "versioned reference fixtures retain their documented scalar results",
+      "pass": true
+    }
+  ],
+  "assertions": 2580,
+  "recordedAt": "2026-12-08 23:19:40 UTC",
+  "sourceBlobs": {
+    "src/geometry.js": "b41ffb6006ce34c85d9f97d97b648ec8b346319e",
+    "tests/geometry-reference.js": "33ccafeaf5e20847cb240c98bd248e93389728ab",
+    "tests/geometry.test.js": "dee15d9b6a219bb71ec741f4645002a88890d1d4",
+    "tests/fixtures/geometry-reference-v1.json": "76e0a84bb2019ae5a5f4560f4918624d7213b09c"
+  },
+  "baselineExplorerBlob": "40d83fb31df95a1b46b3c1ff40db3cfca67a7e75",
+  "staticMaskPointPairs": 1700,
+  "limitations": [
+    "No derivative antialiasing in scalar reference",
+    "V8 adapters are not a fresh Node/npm invocation",
+    "No GPU shader compilation or visual acceptance inferred from scalar tests"
+  ]
+}

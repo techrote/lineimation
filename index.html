@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>LINEIMATION // pseudo-fractal explorer</title>
+  <title>LINEIMATION // infinite fractal expedition</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <div><strong>LINEIMATION</strong><span>evolving pseudo-fractal flight instrument</span></div>
+    <div class="brand"><strong>LINEIMATION</strong><span>mathematical flight instrument</span><small class="disposition">EXPERIMENTAL</small></div>
     <div class="statusline">
       <span id="fpsReadout">-- fps</span>
       <span id="zoomReadout">zoom 2^0.00</span>
@@ -23,13 +23,16 @@
         <pre id="fatal" class="fatal hidden"></pre>
       </div>
       <div class="transport">
-        <button id="pauseButton">PAUSE</button>
+        <button id="pauseButton" class="primary">PAUSE</button>
+        <button id="stepButton" title="Advance exactly one simulation step while paused">STEP</button>
         <button id="cameraLockButton">LOCK CAMERA</button>
         <button id="saveButton">SAVE</button>
         <button id="recenterButton">RECENTER</button>
+        <button id="frameFamilyButton" title="Reset camera depth and position while retaining geometry controls and world time; ends the active route">FRAME FAMILY</button>
         <button id="resetButton">RESET PRESET</button>
         <button id="shotButton">PNG</button>
-        <span id="status">initialising WebGL2</span>
+        <button id="fullscreenButton" title="Toggle fullscreen (F)">FULLSCREEN</button>
+        <span id="status" role="status">initialising WebGL2</span>
       </div>
     </section>
 
@@ -39,7 +42,39 @@
         <label>Preset<select id="preset"></select></label>
         <label>Fractal family<select id="fractalMode"></select></label>
         <label>Camera<select id="cameraMode"></select></label>
-        <p class="microcopy">Drag to steer the focal point. Mouse wheel adds manual logarithmic zoom. The automatic zoom parameter may run continuously inward or outward.</p>
+        <p class="microcopy">Drag to steer · Wheel to change depth · H for an unobstructed view.</p>
+        <p id="presetDescription" class="microcopy"></p>
+        <p id="familyInfo" class="family-info">Each family declares its mathematical scale and precision limits.</p>
+        <p id="silhouetteReadout" class="state-readout">Silhouette lock is independent of camera lock.</p>
+      </section>
+
+      <section class="expedition-section">
+        <h2>Authored expeditions <span class="optional">OPTIONAL</span></h2>
+        <label>Route<select id="expeditionSelect" aria-label="Expedition route"></select></label>
+        <div class="input-pair">
+          <label>Duration · seconds<input id="expeditionDuration" class="numeric-input" type="number" min="30" max="3600" step="1" value="300"></label>
+          <label>Path strength<input id="expeditionStrength" class="numeric-input" type="number" min="0" max="2" step="0.05" value="1"></label>
+        </div>
+        <div class="button-pair"><button id="expeditionStartButton">START ROUTE</button><button id="expeditionStopButton">STOP ROUTE</button></div>
+        <label class="seek-row">Position · s<input id="expeditionSeek" type="range" min="0" max="300" step="0.01" value="0"><input id="expeditionSeekNumber" class="numeric-input" aria-label="Exact expedition position in seconds" type="number" min="0" max="300" step="0.01" value="0"></label>
+        <p id="expeditionReadout" class="microcopy" role="status">Choose a route and start it explicitly. Your preset remains selected.</p>
+      </section>
+
+      <section>
+        <h2>Render &amp; motion</h2>
+        <label>Renderer<select id="renderMode"><option value="stable">Stable · continuous fields</option><option value="reference">Reference · original shader</option></select></label>
+        <label>Material<select id="materialMode"><option value="luminous">Luminous relief</option><option value="legacy">Original grading</option></select></label>
+        <label>Pixel samples<select id="renderSamples"><option value="1">1 · native</option><option value="2">2 · antialiasing</option><option value="4">4 · antialiasing</option></select></label>
+        <label>Render scale<input id="scaleRange" type="range" min="0.25" max="1" step="0.01" value="1"><input id="scaleNumber" class="numeric-input" aria-label="Exact render scale" type="number" min="0.25" max="1" step="0.01" value="1"></label>
+        <button id="reducedMotionButton" aria-pressed="false">CALM MOTION</button>
+        <p class="microcopy">Quality is explicit. Resolution and geometry do not change automatically. Reference uses the original one-sample material and scale behaviour.</p>
+        <details class="diagnostic-details"><summary>Live timing &amp; device</summary><pre id="diagnosticsReadout">Waiting for rendered frames.</pre></details>
+      </section>
+
+      <section>
+        <h2>Profiles</h2>
+        <div class="button-pair"><button id="exportProfileButton">EXPORT JSON</button><label class="file-label">IMPORT JSON<input id="importProfileFile" type="file" accept=".json,application/json"></label></div>
+        <p class="microcopy">SAVE restores on this browser. Export a full profile to carry your controls, camera and expedition to another machine. Local detail images are not embedded.</p>
       </section>
 
       <section>
@@ -71,7 +106,13 @@
 
   <script src="src/curves.js"></script>
   <script src="src/core.js"></script>
+  <script src="src/geometry.js"></script>
+  <script src="src/collection.js"></script>
   <script src="src/explorer-core.js"></script>
+  <script src="src/navigation.js"></script>
+  <script src="src/shaders.js"></script>
+  <script src="src/render-pipeline.js"></script>
+  <script src="src/session.js"></script>
   <script src="src/app.js"></script>
 </body>
 </html>

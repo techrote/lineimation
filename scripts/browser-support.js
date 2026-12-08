@@ -68,8 +68,8 @@ async function withBrowser(callback) {
   if(!['chromium','firefox'].includes(kind))throw new Error('Choose LINEIMATION_BROWSER=chromium or firefox.');
   const display=await localDisplay();let browser;
   try{
-    browser=await playwright[kind].launch({executablePath:process.env.LINEIMATION_BROWSER_PATH||undefined,headless:!(process.env.LINEIMATION_HEADED==='1'||process.env.LINEIMATION_XORG==='1'),env:{...process.env,...display.env},
-      ...(kind==='firefox'?{firefoxUserPrefs:{'webgl.force-enabled':true,'webgl.disabled':false,'gfx.webrender.software':true,'webgl.out-of-process':false}}:{args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']})});
+    browser=await playwright[kind].launch({executablePath:process.env.LINEIMATION_BROWSER_PATH||undefined,headless:!(process.env.LINEIMATION_HEADED==='1'||process.env.LINEIMATION_XORG==='1'),env:{...process.env,...display.env,LP_NUM_THREADS:process.env.LP_NUM_THREADS||'2',NO_AT_BRIDGE:'1'},
+      ...(kind==='firefox'?{firefoxUserPrefs:{'webgl.force-enabled':true,'webgl.disabled':false,'gfx.webrender.software':true,'webgl.out-of-process':false,'dom.ipc.processCount':1,'dom.ipc.processCount.webIsolated':1,'dom.ipc.processPrelaunch.enabled':false}}:{args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']})});
     return await callback(browser,{kind,version:browser.version(),playwright:require('playwright/package.json').version,softwareRequested:true});
   }finally{if(browser)await browser.close();await display.close();}
 }

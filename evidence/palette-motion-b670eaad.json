@@ -1,0 +1,339 @@
+{
+  "schema": 1,
+  "sourceCommit": "b670eaaddafa8e8172b92a01c8b0d402e6f50c41",
+  "decision": "Retain explicit four-sample quality; both analytical filters remain rejected.",
+  "artifact": {
+    "runId": 48206613877,
+    "artifactId": 16239271337,
+    "zipSha256": "9aab01b83bc34c4f70963a1213a5b9d95a1bef62f86a9dad713778356eadbf1c",
+    "reportPath": "experiments/palette-filter-results.json",
+    "reportSha256": "25dffee62f05677165ecba7b6c1480bc7a9d231bbc55214c87773de0d800ad72",
+    "url": "https://github.com/techrote/lineimation/actions/runs/48206613877/artifacts/16239271337"
+  },
+  "browser": {
+    "kind": "chromium",
+    "version": "151.0.7922.34",
+    "playwright": "1.62.1",
+    "softwareRequested": true
+  },
+  "device": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "Google Inc. (Google)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "shadingLanguage": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+    "fragmentHighp": 23,
+    "gpuTimer": true
+  },
+  "runtimeSourceHashes": {
+    "src/curves.js": "fa125c475e2505b5278d307422911e43144da9443883fa11930d242b10319859",
+    "src/core.js": "3a557dd7de9d414419f636b06d4df79bd3fd8302e88f36679d79257acc81e01a",
+    "src/geometry.js": "1b0dc3d38ecc4f1517eb195ab0900ad826ad49d19316c8379fca5ab93cd7ebb2",
+    "src/collection.js": "55f90c56b0a658389c4e1f24c0f12142926dc59d73bd232ce42a43bf4a90d6e6",
+    "src/explorer-core.js": "0e72cd70f140ff327f50388d18289e1a279e1967307fc168ce562fd851a3de4b",
+    "src/navigation.js": "56fa8c78c6cc7f216f2c0dfcc097431701f55e328ca7ce2217e84b5679c99d87",
+    "src/shaders.js": "3f31597004573c76e2cb37ed00a7cc5fe69611a9f2948ae4ecf888fc82fe2935",
+    "src/render-pipeline.js": "59f7a04c7533863284829370c3e2e7374a005459a3b3a08fdb7d66a2457a7044",
+    "src/session.js": "eb59e059447a48e9b961c11f6370a8835b7dfee96c92cc96674151c5082fd3fa"
+  },
+  "patchSha256": "9e21ef39effb5b69707f5e555f5832ea3c1d0aeabb4eeb8c7bba3000f5c14b68",
+  "compatibility": {
+    "pass": true,
+    "cases": [
+      {
+        "mode": "reference",
+        "samples": 1,
+        "unchanged": true
+      },
+      {
+        "mode": "reference",
+        "samples": 2,
+        "unchanged": true
+      },
+      {
+        "mode": "reference",
+        "samples": 4,
+        "unchanged": true
+      },
+      {
+        "mode": "stable",
+        "samples": 1,
+        "unchanged": true
+      },
+      {
+        "mode": "stable",
+        "samples": 2,
+        "unchanged": true
+      },
+      {
+        "mode": "stable",
+        "samples": 4,
+        "unchanged": true
+      }
+    ]
+  },
+  "trajectoryIdenticalAcrossVariants": true,
+  "sequences": [
+    {
+      "variant": "unfiltered-1x",
+      "preset": "mineral-cathedral-v1",
+      "quality": {
+        "mode": "stable",
+        "material": "luminous",
+        "samples": 1,
+        "resolutionScale": 1
+      },
+      "width": 640,
+      "height": 360,
+      "frameCount": 24,
+      "firstCameraTime": 0,
+      "lastCameraTime": 0.38333333333333336,
+      "worldTime": 12,
+      "firstPose": {
+        "x": 0.1732847772887527,
+        "y": 0.123542238957778,
+        "logZoom": -0.7
+      },
+      "lastPose": {
+        "x": 0.1732847772887527,
+        "y": 0.123542238957778,
+        "logZoom": -0.6953999999999999
+      },
+      "motion": "Camera-only inward travel at 0.012 octaves/second; world held at 12 seconds.",
+      "adjacentImageDifference": {
+        "count": 23,
+        "p50": 0.6832045717592593,
+        "p95": 0.6868272569444445,
+        "p99": 0.6885243055555555,
+        "min": 0.6749016203703704,
+        "max": 0.6928370949074074,
+        "mean": 0.6828277224235105
+      },
+      "completedFullReadbackMs": {
+        "count": 24,
+        "p50": 61.40000000002328,
+        "p95": 62.5,
+        "p99": 63.5,
+        "min": 60.5,
+        "max": 138.40000000002328,
+        "mean": 64.64166666666763
+      },
+      "firstDrawFullReadbackMs": 138.40000000002328,
+      "maxAdjacentMeanEncodedLuminanceChange": 8.778609749288124e-05,
+      "glErrors": [],
+      "savedImages": [
+        "palette-motion-unfiltered-1x-00.png",
+        "palette-motion-unfiltered-1x-06.png",
+        "palette-motion-unfiltered-1x-12.png",
+        "palette-motion-unfiltered-1x-18.png",
+        "palette-motion-unfiltered-1x-23.png"
+      ]
+    },
+    {
+      "variant": "filtered-1x",
+      "preset": "mineral-cathedral-v1",
+      "quality": {
+        "mode": "stable",
+        "material": "luminous",
+        "samples": 1,
+        "resolutionScale": 1
+      },
+      "width": 640,
+      "height": 360,
+      "frameCount": 24,
+      "firstCameraTime": 0,
+      "lastCameraTime": 0.38333333333333336,
+      "worldTime": 12,
+      "firstPose": {
+        "x": 0.1732847772887527,
+        "y": 0.123542238957778,
+        "logZoom": -0.7
+      },
+      "lastPose": {
+        "x": 0.1732847772887527,
+        "y": 0.123542238957778,
+        "logZoom": -0.6953999999999999
+      },
+      "motion": "Camera-only inward travel at 0.012 octaves/second; world held at 12 seconds.",
+      "adjacentImageDifference": {
+        "count": 23,
+        "p50": 0.6873871527777777,
+        "p95": 0.6914091435185186,
+        "p99": 0.6924059606481482,
+        "min": 0.6790393518518518,
+        "max": 0.6973828125,
+        "mean": 0.686842101952496
+      },
+      "completedFullReadbackMs": {
+        "count": 24,
+        "p50": 61.70000000001164,
+        "p95": 63.20000000001164,
+        "p99": 65.89999999996508,
+        "min": 60.70000000001164,
+        "max": 138.19999999995343,
+        "mean": 65.09166666666958
+      },
+      "firstDrawFullReadbackMs": 138.19999999995343,
+      "maxAdjacentMeanEncodedLuminanceChange": 8.539713030980556e-05,
+      "glErrors": [],
+      "savedImages": [
+        "palette-motion-filtered-1x-00.png",
+        "palette-motion-filtered-1x-06.png",
+        "palette-motion-filtered-1x-12.png",
+        "palette-motion-filtered-1x-18.png",
+        "palette-motion-filtered-1x-23.png"
+      ]
+    },
+    {
+      "variant": "unfiltered-4x",
+      "preset": "mineral-cathedral-v1",
+      "quality": {
+        "mode": "stable",
+        "material": "luminous",
+        "samples": 4,
+        "resolutionScale": 1
+      },
+      "width": 640,
+      "height": 360,
+      "frameCount": 24,
+      "firstCameraTime": 0,
+      "lastCameraTime": 0.38333333333333336,
+      "worldTime": 12,
+      "firstPose": {
+        "x": 0.1732847772887527,
+        "y": 0.123542238957778,
+        "logZoom": -0.7
+      },
+      "lastPose": {
+        "x": 0.1732847772887527,
+        "y": 0.123542238957778,
+        "logZoom": -0.6953999999999999
+      },
+      "motion": "Camera-only inward travel at 0.012 octaves/second; world held at 12 seconds.",
+      "adjacentImageDifference": {
+        "count": 23,
+        "p50": 0.41627893518518516,
+        "p95": 0.41879774305555556,
+        "p99": 0.4188541666666667,
+        "min": 0.41096498842592594,
+        "max": 0.42127025462962964,
+        "mean": 0.41599228814412237
+      },
+      "completedFullReadbackMs": {
+        "count": 24,
+        "p50": 225.80000000004657,
+        "p95": 241.59999999997672,
+        "p99": 245.40000000002328,
+        "min": 223.29999999998836,
+        "max": 497.4000000000233,
+        "mean": 238.78749999999854
+      },
+      "firstDrawFullReadbackMs": 497.4000000000233,
+      "maxAdjacentMeanEncodedLuminanceChange": 6.976955678278385e-05,
+      "glErrors": [],
+      "savedImages": [
+        "palette-motion-unfiltered-4x-00.png",
+        "palette-motion-unfiltered-4x-06.png",
+        "palette-motion-unfiltered-4x-12.png",
+        "palette-motion-unfiltered-4x-18.png",
+        "palette-motion-unfiltered-4x-23.png"
+      ]
+    }
+  ],
+  "stillComparisons": [
+    {
+      "preset": "mineral-cathedral-v1",
+      "width": 1280,
+      "height": 720,
+      "comparison": {
+        "unfiltered1xTo4x": {
+          "meanAbsoluteError": 1.3554372829861112,
+          "maxChannelError": 125,
+          "changedPixels": 254431
+        },
+        "filtered1xTo4x": {
+          "meanAbsoluteError": 1.3484892216435185,
+          "maxChannelError": 114,
+          "changedPixels": 254022
+        },
+        "filteredToUnfiltered1x": {
+          "meanAbsoluteError": 0.08490162037037037,
+          "maxChannelError": 27,
+          "changedPixels": 103170
+        }
+      },
+      "filteredMaskDifference": {
+        "meanAbsoluteError": 0,
+        "maxChannelError": 0,
+        "changedPixels": 0
+      }
+    },
+    {
+      "preset": "vault-of-tides-v1",
+      "width": 1280,
+      "height": 720,
+      "comparison": {
+        "unfiltered1xTo4x": {
+          "meanAbsoluteError": 3.985075954861111,
+          "maxChannelError": 114,
+          "changedPixels": 760345
+        },
+        "filtered1xTo4x": {
+          "meanAbsoluteError": 3.9849960214120372,
+          "maxChannelError": 114,
+          "changedPixels": 760307
+        },
+        "filteredToUnfiltered1x": {
+          "meanAbsoluteError": 0.015777994791666666,
+          "maxChannelError": 10,
+          "changedPixels": 40891
+        }
+      },
+      "filteredMaskDifference": {
+        "meanAbsoluteError": 0,
+        "maxChannelError": 0,
+        "changedPixels": 0
+      }
+    },
+    {
+      "preset": "filament-canopy-v1",
+      "width": 1280,
+      "height": 720,
+      "comparison": {
+        "unfiltered1xTo4x": {
+          "meanAbsoluteError": 0.5292151331018519,
+          "maxChannelError": 118,
+          "changedPixels": 313436
+        },
+        "filtered1xTo4x": {
+          "meanAbsoluteError": 0.5286089409722222,
+          "maxChannelError": 118,
+          "changedPixels": 312435
+        },
+        "filteredToUnfiltered1x": {
+          "meanAbsoluteError": 0.006029369212962963,
+          "maxChannelError": 8,
+          "changedPixels": 14556
+        }
+      },
+      "filteredMaskDifference": {
+        "meanAbsoluteError": 0,
+        "maxChannelError": 0,
+        "changedPixels": 0
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "fourSamplesVersusOne": {
+    "medianAdjacentDifferenceReduction": 0.3906965023473682,
+    "medianFullReadbackWallRatio": 3.6775244299667906,
+    "p95FullReadbackWallRatio": 3.8655999999996276
+  },
+  "caveats": [
+    "Adjacent-frame image difference measures change, not temporal ground-truth error.",
+    "This is a short camera-only sample-count study: 24 frames over 23/60 seconds with world evolution held fixed.",
+    "Timing includes full-frame readback and first-frame compilation/driver work; it is not pure GPU time or display FPS.",
+    "Fixed four-sample quadrature is not exact integration.",
+    "Hosted software browser results do not qualify physical owner GPU performance."
+  ]
+}

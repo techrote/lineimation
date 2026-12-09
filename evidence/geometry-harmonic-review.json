@@ -1,0 +1,405 @@
+{
+  "schema": 1,
+  "purpose": "Scalar continuity and structural response for integer-harmonic vault; not a rendered image or performance measurement.",
+  "baselineCommit": "9f874000e52c5a436bf1df167cc1a5ec01573099",
+  "candidateGeometryBlob": "c399e690fb1109b1ed2b0be1bd1c9a3312f8af95",
+  "formula": "k=clamp(Power+2,3,9); n=floor(k); w=fract(k)^2*(3-2*fract(k)); ribs blend sin(n*a) and sin((n+1)*a); coffers/signal blend cos(2*n*a) and cos(2*(n+1)*a).",
+  "handoffs": [
+    {
+      "power": 2,
+      "point": [
+        0.13,
+        0.47
+      ],
+      "epsilon": 0.000001,
+      "options": {
+        "time": 37,
+        "logZoom": 0.37
+      },
+      "maxScalarComponentDifference": 4.398366115765384e-8
+    },
+    {
+      "power": 2,
+      "point": [
+        -0.72,
+        0.31
+      ],
+      "epsilon": 0.000001,
+      "options": {
+        "time": 37,
+        "logZoom": 0.37
+      },
+      "maxScalarComponentDifference": 4.878957671206052e-8
+    },
+    {
+      "power": 2,
+      "point": [
+        0.19,
+        -0.8
+      ],
+      "epsilon": 0.000001,
+      "options": {
+        "time": 37,
+        "logZoom": 0.37
+      },
+      "maxScalarComponentDifference": 1.9748022980770052e-7
+    },
+    {
+      "power": 2,
+      "point": [
+        -0.8,
+        0
+      ],
+      "epsilon": 0.000001,
+      "options": {
+        "time": 37,
+        "logZoom": 0.37
+      },
+      "maxScalarComponentDifference": 8.940715812144617e-8
+    },
+    {
+      "power": 3,
+      "point": [
+        0.13,
+        0.47
+      ],
+      "epsilon": 0.000001,
+      "options": {
+        "time": 37,
+        "logZoom": 0.37
+      },
+      "maxScalarComponentDifference": 5.616628939719703e-9
+    },
+    {
+      "power": 3,
+      "point": [
+        -0.72,
+        0.31
+      ],
+      "epsilon": 0.000001,
+      "options": {
+        "time": 37,
+        "logZoom": 0.37
+      },
+      "maxScalarComponentDifference": 5.317603202215082e-8
+    },
+    {
+      "power": 3,
+      "point": [
+        0.19,
+        -0.8
+      ],
+      "epsilon": 0.000001,
+      "options": {
+        "time": 37,
+        "logZoom": 0.37
+      },
+      "maxScalarComponentDifference": 1.6833390859005704e-7
+    },
+    {
+      "power": 3,
+      "point": [
+        -0.8,
+        0
+      ],
+      "epsilon": 0.000001,
+      "options": {
+        "time": 37,
+        "logZoom": 0.37
+      },
+      "maxScalarComponentDifference": 1.2199391896672296e-7
+    },
+    {
+      "power": 4,
+      "point": [
+        0.13,
+        0.47
+      ],
+      "epsilon": 0.000001,
+      "options": {
+        "time": 37,
+        "logZoom": 0.37
+      },
+      "maxScalarComponentDifference": 4.87692197737033e-9
+    },
+    {
+      "power": 4,
+      "point": [
+        -0.72,
+        0.31
+      ],
+      "epsilon": 0.000001,
+      "options": {
+        "time": 37,
+        "logZoom": 0.37
+      },
+      "maxScalarComponentDifference": 4.8790306239610004e-8
+    },
+    {
+      "power": 4,
+      "point": [
+        0.19,
+        -0.8
+      ],
+      "epsilon": 0.000001,
+      "options": {
+        "time": 37,
+        "logZoom": 0.37
+      },
+      "maxScalarComponentDifference": 1.1937463995081998e-7
+    },
+    {
+      "power": 4,
+      "point": [
+        -0.8,
+        0
+      ],
+      "epsilon": 0.000001,
+      "options": {
+        "time": 37,
+        "logZoom": 0.37
+      },
+      "maxScalarComponentDifference": 8.920407346124648e-8
+    },
+    {
+      "power": 5,
+      "point": [
+        0.13,
+        0.47
+      ],
+      "epsilon": 0.000001,
+      "options": {
+        "time": 37,
+        "logZoom": 0.37
+      },
+      "maxScalarComponentDifference": 7.558979930877285e-8
+    },
+    {
+      "power": 5,
+      "point": [
+        -0.72,
+        0.31
+      ],
+      "epsilon": 0.000001,
+      "options": {
+        "time": 37,
+        "logZoom": 0.37
+      },
+      "maxScalarComponentDifference": 4.6733429792666925e-8
+    },
+    {
+      "power": 5,
+      "point": [
+        0.19,
+        -0.8
+      ],
+      "epsilon": 0.000001,
+      "options": {
+        "time": 37,
+        "logZoom": 0.37
+      },
+      "maxScalarComponentDifference": 3.114448077212728e-8
+    },
+    {
+      "power": 5,
+      "point": [
+        -0.8,
+        0
+      ],
+      "epsilon": 0.000001,
+      "options": {
+        "time": 37,
+        "logZoom": 0.37
+      },
+      "maxScalarComponentDifference": 5.433076211147636e-9
+    },
+    {
+      "power": 6,
+      "point": [
+        0.13,
+        0.47
+      ],
+      "epsilon": 0.000001,
+      "options": {
+        "time": 37,
+        "logZoom": 0.37
+      },
+      "maxScalarComponentDifference": 6.120146470167676e-8
+    },
+    {
+      "power": 6,
+      "point": [
+        -0.72,
+        0.31
+      ],
+      "epsilon": 0.000001,
+      "options": {
+        "time": 37,
+        "logZoom": 0.37
+      },
+      "maxScalarComponentDifference": 7.135287962700687e-7
+    },
+    {
+      "power": 6,
+      "point": [
+        0.19,
+        -0.8
+      ],
+      "epsilon": 0.000001,
+      "options": {
+        "time": 37,
+        "logZoom": 0.37
+      },
+      "maxScalarComponentDifference": 5.488259960939601e-7
+    },
+    {
+      "power": 6,
+      "point": [
+        -0.8,
+        0
+      ],
+      "epsilon": 0.000001,
+      "options": {
+        "time": 37,
+        "logZoom": 0.37
+      },
+      "maxScalarComponentDifference": 9.908016451731783e-8
+    },
+    {
+      "power": 7,
+      "point": [
+        0.13,
+        0.47
+      ],
+      "epsilon": 0.000001,
+      "options": {
+        "time": 37,
+        "logZoom": 0.37
+      },
+      "maxScalarComponentDifference": 2.108302865622136e-7
+    },
+    {
+      "power": 7,
+      "point": [
+        -0.72,
+        0.31
+      ],
+      "epsilon": 0.000001,
+      "options": {
+        "time": 37,
+        "logZoom": 0.37
+      },
+      "maxScalarComponentDifference": 3.9528638029473484e-8
+    },
+    {
+      "power": 7,
+      "point": [
+        0.19,
+        -0.8
+      ],
+      "epsilon": 0.000001,
+      "options": {
+        "time": 37,
+        "logZoom": 0.37
+      },
+      "maxScalarComponentDifference": 5.795547686204827e-8
+    },
+    {
+      "power": 7,
+      "point": [
+        -0.8,
+        0
+      ],
+      "epsilon": 0.000001,
+      "options": {
+        "time": 37,
+        "logZoom": 0.37
+      },
+      "maxScalarComponentDifference": 1.850012397719425e-7
+    }
+  ],
+  "angularSeams": [
+    {
+      "power": 1.2,
+      "pointX": -0.8,
+      "epsilonY": 1e-9,
+      "options": {
+        "moving": false,
+        "logZoom": 0.37
+      },
+      "maxScalarComponentDifference": 0.000016148702332685616
+    },
+    {
+      "power": 1.6,
+      "pointX": -0.8,
+      "epsilonY": 1e-9,
+      "options": {
+        "moving": false,
+        "logZoom": 0.37
+      },
+      "maxScalarComponentDifference": 0.00006275184150617008
+    },
+    {
+      "power": 2.4,
+      "pointX": -0.8,
+      "epsilonY": 1e-9,
+      "options": {
+        "moving": false,
+        "logZoom": 0.37
+      },
+      "maxScalarComponentDifference": 0.00009820403249882759
+    },
+    {
+      "power": 4.4,
+      "pointX": -0.8,
+      "epsilonY": 1e-9,
+      "options": {
+        "moving": false,
+        "logZoom": 0.37
+      },
+      "maxScalarComponentDifference": 0.00007307374581166926
+    },
+    {
+      "power": 6.5,
+      "pointX": -0.8,
+      "epsilonY": 1e-9,
+      "options": {
+        "moving": false,
+        "logZoom": 0.37
+      },
+      "maxScalarComponentDifference": 0.00005736007492807005
+    },
+    {
+      "power": 7,
+      "pointX": -0.8,
+      "epsilonY": 1e-9,
+      "options": {
+        "moving": false,
+        "logZoom": 0.37
+      },
+      "maxScalarComponentDifference": 0.00006483967406900604
+    },
+    {
+      "power": 12,
+      "pointX": -0.8,
+      "epsilonY": 1e-9,
+      "options": {
+        "moving": false,
+        "logZoom": 0.37
+      },
+      "maxScalarComponentDifference": 0.00006483967406900604
+    }
+  ],
+  "structuralVariation": {
+    "powers": [
+      1.6,
+      4.4
+    ],
+    "points": 425,
+    "coordinateFormula": "x=-12..12, y=-8..8; point=[x*0.13+0.003,y*0.13+0.007]",
+    "moving": false,
+    "meanAbsoluteCofferSignalChange": 2.1961646008078723,
+    "meanAbsoluteMaskChange": 0.28984525796362454
+  },
+  "limits": "Integer harmonic formulas are mathematically periodic. Float32 shader precision, derivative filtering, temporal image quality and artistic variety remain actual-browser gates."
+}

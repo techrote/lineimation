@@ -79,6 +79,13 @@ The application now has two explicit layers:
 
 The fractal explorer is a behavioral reconstruction rather than a byte-for-byte recovery. In particular, the "infinite" camera is intentionally pseudo-fractal/self-similar rather than an arbitrary-precision scientific Mandelbrot engine. The recursive bloom and folded-IFS families are designed to tolerate long-running logarithmic zoom while maintaining visual continuity.
 
+**Expedition qualification note:** the preceding continuity statement records the
+reconstruction intent. Actual Reference captures expose a discontinuity at the
+original bloom/IFS modulo boundary. Stable now gives those families bounded
+rendered depth; the added recursive vault and filament atlas use explicitly
+periodic logarithmic charts with continuous seams. See [geometry and scale
+semantics](GEOMETRY.md) and the retained browser sequence evidence.
+
 The fixed-silhouette behavior is implemented by evaluating two fields:
 - a static field supplies the silhouette mask;
 - an evolved field supplies moving interior metrics and colour.

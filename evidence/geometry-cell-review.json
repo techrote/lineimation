@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "method": "Double-precision scalar coverage at revised authored poses; no derivative filtering and no claimed browser result.",
+  "actualRenderReviewed": {
+    "sourceCommit": "036656661b84a3100a9b7c433b0cf6590e10aba4",
+    "artifacts": [
+      "gallery/images/inversion-garden-v1-t012.png",
+      "gallery/images/pearl-engine-v1-t012.png"
+    ],
+    "assessment": "Nested structure is visible, but Garden is sparse and dark; Pearl is dominated by an oversized cropped arc. Broader geometry and separately authored wider framing need subsequent browser capture."
+  },
+  "baselineCommit": "841a36dd364c3a7cb39b1cebade2df0e8f8b3a8b",
+  "parentParametersCommit": "6e13130c467ef81e2962078c866d24c2d95a070f",
+  "candidateGeometryBlob": "d265e0dbb1d3269e1780f572393df095c7c38de1",
+  "grid": {
+    "columns": 96,
+    "rows": 54,
+    "resolutionY": 720
+  },
+  "time": 12,
+  "cases": [
+    {
+      "preset": "inversion-garden-v1",
+      "parameters": {
+        "zoomRate": 0,
+        "zoomBase": -0.65,
+        "centerX": 0,
+        "centerY": 0,
+        "panSpeed": 0.08,
+        "orbitRadius": 0.24,
+        "orbitSpeed": 0.075,
+        "cameraLag": 6,
+        "evolveSpeed": 0.35,
+        "internalRotation": 0.12,
+        "writheAmount": 0.16,
+        "writheScale": 3.2,
+        "writheSpeed": 0.22,
+        "sliceSpeed": 0.16,
+        "parameterOrbit": 0.12,
+        "breathe": 0.06,
+        "iterations": 14,
+        "power": 2.2,
+        "bailout": 12,
+        "fold": 0.65,
+        "lacunarity": 2.65,
+        "fractalScale": 1.25,
+        "silhouetteLock": 0,
+        "silhouetteSoftness": 0.045,
+        "shapeThreshold": 0.26,
+        "contourDensity": 22,
+        "contourStrength": 0.16,
+        "glow": 0.8,
+        "recoveredMix": 0,
+        "textureScale": 2.4,
+        "textureFlow": 0.06,
+        "grain": 0,
+        "chromatic": 0.002,
+        "banding": 0,
+        "palettePhase": 0.9,
+        "paletteSpeed": 0.012,
+        "saturation": 1.16,
+        "contrast": 1.1,
+        "exposure": 1,
+        "gamma": 1.05
+      },
+      "pose": {
+        "x": 0.2250334789995177,
+        "y": 0.16808671318171728,
+        "logZoom": -0.65
+      },
+      "scale": {
+        "policy": "bounded",
+        "renderLogZoom": -0.65,
+        "worldPerScreen": 3.4521700307457035,
+        "period": null,
+        "depthLimited": false,
+        "depthLimit": 14
+      },
+      "before": {
+        "coverage": 0.16380135781391203,
+        "occupiedFraction": 0.16435185185185186,
+        "openFraction": 0.8233024691358025,
+        "meanEnergy": 0.13714624156097366
+      },
+      "after": {
+        "coverage": 0.48806477687182354,
+        "occupiedFraction": 0.4895833333333333,
+        "openFraction": 0.4895833333333333,
+        "meanEnergy": 0.30010261530068955
+      }
+    },
+    {
+      "preset": "pearl-engine-v1",
+      "parameters": {
+        "zoomRate": 0.02,
+        "zoomBase": -1.1,
+        "centerX": 0,
+        "centerY": 0,
+        "panSpeed": 0.08,
+        "orbitRadius": 0.045,
+        "orbitSpeed": 0.11,
+        "cameraLag": 6,
+        "evolveSpeed": 0.35,
+        "internalRotation": -0.25,
+        "writheAmount": 0.12,
+        "writheScale": 3.2,
+        "writheSpeed": 0.22,
+        "sliceSpeed": 0.16,
+        "parameterOrbit": 0.12,
+        "breathe": 0.06,
+        "iterations": 14,
+        "power": 4.3,
+        "bailout": 12,
+        "fold": 1.9,
+        "lacunarity": 2.65,
+        "fractalScale": 1.5,
+        "silhouetteLock": 1,
+        "silhouetteSoftness": 0.045,
+        "shapeThreshold": 0.3,
+        "contourDensity": 32,
+        "contourStrength": 0.22,
+        "glow": 0.95,
+        "recoveredMix": 0,
+        "textureScale": 2.4,
+        "textureFlow": 0.06,
+        "grain": 0,
+        "chromatic": 0.002,
+        "banding": 0,
+        "palettePhase": -0.25,
+        "paletteSpeed": 0.012,
+        "saturation": 0.75,
+        "contrast": 1.08,
+        "exposure": 1,
+        "gamma": 1.05
+      },
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "logZoom": -0.4195568105997466
+      },
+      "scale": {
+        "policy": "bounded",
+        "renderLogZoom": -0.4195568105997466,
+        "worldPerScreen": 2.942536547736285,
+        "period": null,
+        "depthLimited": false,
+        "depthLimit": 14
+      },
+      "before": {
+        "coverage": 0.13812073629388294,
+        "occupiedFraction": 0.1388888888888889,
+        "openFraction": 0.8518518518518519,
+        "meanEnergy": 0.13130941293431603
+      },
+      "after": {
+        "coverage": 0.4358280287407655,
+        "occupiedFraction": 0.4390432098765432,
+        "openFraction": 0.5470679012345679,
+        "meanEnergy": 0.28872256528392043
+      }
+    }
+  ]
+}

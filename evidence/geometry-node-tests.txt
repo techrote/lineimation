@@ -1,0 +1,20 @@
+✔ family IDs preserve the six original indices and declare geometric limits (4.883201ms)
+✔ new family parameter domains agree with the instrument controls (0.59203ms)
+✔ bounded navigation never wraps; unchanged reference is explicitly identified (1.129235ms)
+✔ log charts reindex exactly and remain continuous at scale seams (15.477904ms)
+✔ angular seams and unresolved centers remain finite and continuous (2.299989ms)
+✔ vault harmonic organization changes continuously with Power and stays periodic (38.234781ms)
+✔ static masks stay exactly fixed while the interiors really evolve (250.41794ms)
+✔ vault, inversion and filament structures retain broad surfaces as well as open space (63.379593ms)
+✔ phase reduction keeps slow evolution smooth in long histories and rejects nonfinite input (1.044069ms)
+✔ extreme controls and coordinates yield finite fields within bounded work (6.445645ms)
+✔ iteration limits cannot be exceeded by the shared expert slider (1.247484ms)
+✔ versioned reference fixtures retain their documented scalar results (3.823196ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 573.274968

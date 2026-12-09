@@ -5,12 +5,156 @@ on:
   pull_request:
 permissions:
   contents: read
+concurrency:
+  group: lineimation-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}-${{ github.event.pull_request.head.sha || github.sha }}
+  cancel-in-progress: true
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm test
+  webgl:
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install development-only browser harness
+        run: npm install --no-save --package-lock=false playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - name: Matched family specialization experiment
+        run: node scripts/benchmark-specialization.js
+      - name: Matched palette footprint experiment
+        if: always()
+        run: node scripts/experiment-palette-filter.js
+      - name: Curated exploration gallery
+        if: always()
+        env:
+          LINEIMATION_GALLERY_WIDTH: 1280
+          LINEIMATION_GALLERY_HEIGHT: 720
+        run: node scripts/capture-gallery.js
+      - name: Retain gallery before long qualification
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lineimation-gallery-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            artifacts/gallery/
+            artifacts/experiments/
+          retention-days: 30
+      - name: Compile and measure actual WebGL2 frames
+        if: always()
+        env:
+          LINEIMATION_CAPTURE_WIDTH: 384
+          LINEIMATION_BENCH_FRAMES: 120
+        run: node scripts/browser-renderer.js
+      - name: Retain renderer results before long sequences
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lineimation-renderer-${{ github.event.pull_request.head.sha || github.sha }}
+          path: artifacts/renderer/
+          retention-days: 30
+      - name: Deterministic camera and expedition sequences
+        if: always()
+        env:
+          LINEIMATION_CAPTURE_WIDTH: 640
+          LINEIMATION_CAPTURE_HEIGHT: 360
+        run: node scripts/capture-navigation.js artifacts/navigation
+      - name: Dense four-minute offline flight replay
+        if: always()
+        run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          node scripts/capture-flight-replay.js
+      - name: Exact-source offline evaluator with gallery
+        if: always()
+        run: python3 scripts/package-evaluator.py
+      - name: Actual instrument and extracted offline interactions
+        if: always()
+        run: node scripts/browser-app.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lineimation-evaluator-${{ github.event.pull_request.head.sha || github.sha }}
+          path: artifacts/
+          retention-days: 30
+  windows-offline:
+    needs: test
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - name: Preserve exact source line endings
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - run: npm install --no-save --package-lock=false playwright@1.62.1
+      - run: npx playwright install chromium
+      - run: python scripts/package-evaluator.py
+      - name: Actual offline interactions and extracted path with spaces
+        shell: pwsh
+        run: |
+          $evaluationParent = Join-Path $pwd 'artifacts/Windows evaluator with spaces'
+          New-Item -ItemType Directory -Force -Path $evaluationParent | Out-Null
+          Copy-Item -Recurse -Path 'artifacts/extracted/LINEIMATION' -Destination $evaluationParent
+          $env:LINEIMATION_EXTRACTED_ROOT = Join-Path $evaluationParent 'LINEIMATION'
+          node scripts/browser-app.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lineimation-windows-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            artifacts/interactions/
+            artifacts/package-manifest.json
+            artifacts/LINEIMATION-Expedition-*.zip
+          retention-days: 30
+  firefox-webgl:
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      LINEIMATION_BROWSER: firefox
+      LINEIMATION_HEADED: 1
+      LIBGL_ALWAYS_SOFTWARE: 1
+      LINEIMATION_CAPTURE_WIDTH: 384
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --package-lock=false playwright@1.62.1
+      - run: npx playwright install --with-deps firefox
+      - name: Actual Firefox WebGL2 shader and pixel qualification
+        run: xvfb-run -a -s '-screen 0 1280x800x24' node scripts/browser-renderer.js
+      - name: Exact-source Firefox evaluator
+        if: always()
+        run: python3 scripts/package-evaluator.py
+      - name: Actual Firefox offline interactions
+        if: always()
+        run: xvfb-run -a -s '-screen 0 1280x800x24' node scripts/browser-app.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lineimation-firefox-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            artifacts/renderer/
+            artifacts/interactions/
+            artifacts/package-manifest.json
+          retention-days: 30

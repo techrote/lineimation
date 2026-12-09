@@ -1,0 +1,130 @@
+{
+  "schema": "lineimation.browser-trajectories.v1",
+  "description": "Deterministic time-sampled browser renders. Sampling a four-minute path does not claim four minutes of real-time playback or a rendered frame rate.",
+  "width": 960,
+  "height": 540,
+  "quality": {
+    "mode": "stable",
+    "samples": 2,
+    "resolutionScale": 1,
+    "material": "luminous"
+  },
+  "cases": [
+    {
+      "id": "slow-flight",
+      "preset": 1,
+      "cameraMode": 0,
+      "duration": 2,
+      "sampleStep": 0.016666666666666666,
+      "saveEvery": 6,
+      "params": {
+        "zoomRate": 0.01,
+        "evolveSpeed": 0,
+        "internalRotation": 0,
+        "writheSpeed": 0,
+        "sliceSpeed": 0,
+        "paletteSpeed": 0,
+        "textureFlow": 0,
+        "grain": 0,
+        "chromatic": 0,
+        "banding": 0,
+        "recoveredMix": 0
+      }
+    },
+    {
+      "id": "stationary-interior",
+      "preset": 0,
+      "cameraMode": 6,
+      "lockCamera": true,
+      "duration": 8,
+      "sampleStep": 0.25,
+      "saveEvery": 2,
+      "compareMask": true,
+      "expectFixedMask": true,
+      "expectGeometryEvolution": true,
+      "params": {
+        "silhouetteLock": 1,
+        "paletteSpeed": 0,
+        "textureFlow": 0,
+        "grain": 0,
+        "chromatic": 0,
+        "banding": 0,
+        "recoveredMix": 0
+      }
+    },
+    {
+      "id": "periodic-scale-seam",
+      "preset": 1,
+      "family": 6,
+      "cameraMode": 6,
+      "duration": 1,
+      "sampleStep": 0.008333333333333333,
+      "saveEvery": 10,
+      "scaleSeam": {
+        "fractionalSpan": 0.02,
+        "worldTime": 4
+      },
+      "params": {
+        "recoveredMix": 0,
+        "grain": 0,
+        "banding": 0,
+        "chromatic": 0
+      }
+    },
+    {
+      "id": "vault-descent",
+      "preset": 8,
+      "family": 6,
+      "expedition": "vault-descent-v2",
+      "duration": 240,
+      "sampleStep": 1,
+      "saveEvery": 10
+    },
+    {
+      "id": "ribbon-survey",
+      "preset": 10,
+      "family": 8,
+      "expedition": "ribbon-survey-v2",
+      "duration": 300,
+      "sampleStep": 1,
+      "saveEvery": 10
+    },
+    {
+      "id": "tidal-return",
+      "preset": 11,
+      "family": 8,
+      "expedition": "tidal-return-v2",
+      "duration": 360,
+      "sampleStep": 1,
+      "saveEvery": 10
+    },
+    {
+      "id": "slow-observatory",
+      "preset": 19,
+      "family": 6,
+      "expedition": "slow-observatory-v2",
+      "duration": 300,
+      "sampleStep": 1,
+      "saveEvery": 10
+    },
+    {
+      "id": "stillwater-observatory",
+      "preset": 18,
+      "cameraMode": 6,
+      "lockCamera": true,
+      "duration": 20,
+      "sampleStep": 0.5,
+      "saveEvery": 1,
+      "compareMask": true,
+      "expectFixedMask": true
+    },
+    {
+      "id": "long-quiet-flight",
+      "preset": 19,
+      "duration": 4,
+      "sampleStep": 0.016666666666666666,
+      "saveEvery": 1,
+      "forceDense": true
+    }
+  ]
+}

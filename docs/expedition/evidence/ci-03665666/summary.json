@@ -1,0 +1,342 @@
+{
+  "sourceCommit": "036656661b84a3100a9b7c433b0cf6590e10aba4",
+  "run": "https://github.com/techrote/lineimation/actions/runs/48192222328",
+  "artifact": "https://github.com/techrote/lineimation/actions/runs/48192222328/artifacts/16233177583",
+  "device": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "Google Inc. (Google)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "shadingLanguage": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+    "fragmentHighp": 23,
+    "gpuTimer": true
+  },
+  "rendererCases": {
+    "pass": 41,
+    "fail": 0,
+    "unsupported": 0
+  },
+  "benchmarks": [
+    {
+      "role": "matched-reference",
+      "mode": 0,
+      "width": 1920,
+      "height": 1080,
+      "quality": {
+        "mode": "reference",
+        "samples": 1,
+        "resolutionScale": 1,
+        "material": "legacy"
+      },
+      "completedSubmitAndReadbackMs": {
+        "count": 120,
+        "p50": 689.1000000000349,
+        "p95": 699.7000000000116,
+        "p99": 711.3000000000466,
+        "min": 680.4000000000233,
+        "max": 746.7999999999884,
+        "mean": 690.7208333333339
+      },
+      "achievedCompletedFPS": 1.4386036598560665,
+      "gpuQueryStatus": "available",
+      "cpuSubmission": {
+        "count": 120,
+        "p50": 0.09999999997671694,
+        "p95": 0.20000000001164153,
+        "p99": 0.20000000001164153,
+        "mean": 0.09333333333634072,
+        "max": 0.20000000001164153
+      },
+      "gpuDraw": {
+        "count": 120,
+        "p50": 688.06102,
+        "p95": 698.901542,
+        "p99": 744.58877,
+        "mean": 689.7405748666671,
+        "max": 745.073276
+      }
+    },
+    {
+      "role": "matched-candidate",
+      "mode": 0,
+      "width": 1920,
+      "height": 1080,
+      "quality": {
+        "mode": "stable",
+        "samples": 1,
+        "resolutionScale": 1,
+        "material": "legacy"
+      },
+      "completedSubmitAndReadbackMs": {
+        "count": 120,
+        "p50": 1063.8000000000466,
+        "p95": 1073.5999999999767,
+        "p99": 1074.1000000000931,
+        "min": 1051.899999999965,
+        "max": 1075.2000000000698,
+        "mean": 1064.1066666666743
+      },
+      "achievedCompletedFPS": 0.9359120462891091,
+      "gpuQueryStatus": "available",
+      "cpuSubmission": {
+        "count": 120,
+        "p50": 0.09999999997671694,
+        "p95": 0.20000000001164153,
+        "p99": 0.2000000000698492,
+        "mean": 0.10583333333343034,
+        "max": 0.2000000000698492
+      },
+      "gpuDraw": {
+        "count": 120,
+        "p50": 1062.738628,
+        "p95": 1072.27465,
+        "p99": 1073.869615,
+        "mean": 1063.1242725416666,
+        "max": 1074.133063
+      }
+    },
+    {
+      "role": "new-family",
+      "mode": 6,
+      "width": 1920,
+      "height": 1080,
+      "quality": {
+        "mode": "stable",
+        "samples": 1,
+        "resolutionScale": 1,
+        "material": "luminous"
+      },
+      "completedSubmitAndReadbackMs": {
+        "count": 120,
+        "p50": 1031.3000000000466,
+        "p95": 1043,
+        "p99": 1044.7000000000698,
+        "min": 1015.5999999999767,
+        "max": 1073.6999999999534,
+        "mean": 1031.8875
+      },
+      "achievedCompletedFPS": 0.96508735662573,
+      "gpuQueryStatus": "available",
+      "cpuSubmission": {
+        "count": 120,
+        "p50": 0.09999999997671694,
+        "p95": 0.2000000000698492,
+        "p99": 0.2000000000698492,
+        "mean": 0.09333333333294529,
+        "max": 0.2000000000698492
+      },
+      "gpuDraw": {
+        "count": 120,
+        "p50": 1030.294805,
+        "p95": 1042.045093,
+        "p99": 1061.643103,
+        "mean": 1030.9142346166668,
+        "max": 1072.455453
+      }
+    },
+    {
+      "role": "new-family",
+      "mode": 8,
+      "width": 1920,
+      "height": 1080,
+      "quality": {
+        "mode": "stable",
+        "samples": 1,
+        "resolutionScale": 1,
+        "material": "luminous"
+      },
+      "completedSubmitAndReadbackMs": {
+        "count": 120,
+        "p50": 954.8000000000466,
+        "p95": 963.4000000000233,
+        "p99": 964.7999999999302,
+        "min": 942.2999999999302,
+        "max": 974.4000000000233,
+        "mean": 954.9799999999959
+      },
+      "achievedCompletedFPS": 1.042383853036141,
+      "gpuQueryStatus": "available",
+      "cpuSubmission": {
+        "count": 120,
+        "p50": 0.09999999997671694,
+        "p95": 0.19999999995343387,
+        "p99": 0.2000000000698492,
+        "mean": 0.08583333332984087,
+        "max": 0.2000000000698492
+      },
+      "gpuDraw": {
+        "count": 120,
+        "p50": 953.833886,
+        "p95": 962.482065,
+        "p99": 966.760369,
+        "mean": 954.02478795,
+        "max": 973.229342
+      }
+    }
+  ],
+  "rafBenchmarks": [
+    {
+      "rendererMode": "reference",
+      "frames": 48,
+      "width": 640,
+      "height": 360,
+      "quality": {
+        "mode": "reference",
+        "samples": 1,
+        "resolutionScale": 1,
+        "material": "legacy"
+      },
+      "completedFrameIntervalsMs": {
+        "count": 47,
+        "p50": 77.70000000006985,
+        "p95": 79.69999999995343,
+        "p99": 80.29999999993015,
+        "min": 76.09999999997672,
+        "max": 80.29999999993015,
+        "mean": 77.8936170212766
+      },
+      "achievedCompletedFPS": 12.838022398251844
+    },
+    {
+      "rendererMode": "stable",
+      "frames": 48,
+      "width": 640,
+      "height": 360,
+      "quality": {
+        "mode": "stable",
+        "samples": 1,
+        "resolutionScale": 1,
+        "material": "legacy"
+      },
+      "completedFrameIntervalsMs": {
+        "count": 47,
+        "p50": 120.90000000002328,
+        "p95": 123.40000000002328,
+        "p99": 123.90000000002328,
+        "min": 117.09999999997672,
+        "max": 127.5,
+        "mean": 120.81276595744829
+      },
+      "achievedCompletedFPS": 8.277270966151143
+    }
+  ],
+  "matchedImageError": {
+    "meanAbsoluteError": 0.004921071244855967,
+    "maxChannelError": 26,
+    "changedPixels": 12051,
+    "fractionOver4": 0.0005637538580246914
+  },
+  "disposedResources": {
+    "textures": 0,
+    "programs": 0,
+    "timerQueries": 0,
+    "pendingQueries": 0,
+    "timingCapacity": 600,
+    "textureUploads": 33,
+    "textureAllocations": 3,
+    "retainedTextureBytes": 0
+  },
+  "navigation": {
+    "cases": 9,
+    "renderedFrames": 1761,
+    "retainedImages": 457
+  },
+  "interactionCases": [
+    {
+      "name": "offline-file-startup-and-complete-control-inventory",
+      "status": "pass"
+    },
+    {
+      "name": "exact-numeric-entry-bounds-escape-and-slider-synchronization",
+      "status": "pass"
+    },
+    {
+      "name": "proportional-macro-edit-retains-baselines-and-visible-values",
+      "status": "pass"
+    },
+    {
+      "name": "camera-lock-evolves-world-and-allows-real-pointer-wheel-steering",
+      "status": "pass"
+    },
+    {
+      "name": "pause-and-single-step-have-exact-independent-clock-semantics",
+      "status": "pass"
+    },
+    {
+      "name": "preset-selection-remains-fixed-through-long-world-history",
+      "status": "pass"
+    },
+    {
+      "name": "route-selection-is-inert-start-seek-and-stop-are-explicit",
+      "status": "pass"
+    },
+    {
+      "name": "calm-motion-slows-active-route-without-a-pose-jump",
+      "status": "pass"
+    },
+    {
+      "name": "frame-family-retains-world-controls-lock-and-pause",
+      "status": "pass"
+    },
+    {
+      "name": "keyboard-save-commits-focused-exact-number-and-reloads-full-state",
+      "status": "pass"
+    },
+    {
+      "name": "invalid-profile-import-is-atomic-and-reports-the-error",
+      "status": "pass"
+    },
+    {
+      "name": "portable-profile-export-and-import-round-trip",
+      "status": "pass"
+    },
+    {
+      "name": "local-image-load-reload-omission-and-recovered-cache-bound",
+      "status": "pass"
+    },
+    {
+      "name": "repeated-preset-and-quality-switching-retains-bounded-resources",
+      "status": "pass"
+    },
+    {
+      "name": "resize-does-not-displace-camera-or-world-time",
+      "status": "pass"
+    },
+    {
+      "name": "png-export-is-an-actual-rendered-download",
+      "status": "pass"
+    },
+    {
+      "name": "fullscreen-entry-and-exit-through-user-control",
+      "status": "pass"
+    },
+    {
+      "name": "actual-background-tab-visibility-observation",
+      "status": "unsupported"
+    },
+    {
+      "name": "stale-saved-state-falls-back-with-visible-status",
+      "status": "pass"
+    },
+    {
+      "name": "original-v1-save-migrates-through-real-browser-startup",
+      "status": "pass"
+    },
+    {
+      "name": "source-matched-extracted-evaluator-starts-offline",
+      "status": "pass"
+    }
+  ],
+  "gallery": {
+    "width": 1280,
+    "height": 720,
+    "frames": 18,
+    "complete": true
+  },
+  "rawReportSha256": {
+    "renderer/renderer-results.json": "ccb80fb4c94d3a37134fd407b018866f6f80030a59e68a81155edf0206f2ed8d",
+    "navigation/navigation-report.json": "3315700b40f69f9431b38d987943f9f251b2fa8c984274a365536554cf871d2b",
+    "interactions/interaction-results.json": "1d165a87cff3095af85e86329db2808019b75e35d512c84f603b71ec38c0f0d0",
+    "gallery/manifest.json": "670cc3ad1f1c72328efad12c0ec01202ac09a7198be2d4fec2cdc974ac5bf65c"
+  },
+  "assessment": "Functional gates passed. Stable legacy rendering was 54.4% slower than exact Reference at matched native resolution and sample count on this software device. No performance improvement or physical hardware claim. Family-specific compilation is under investigation. Vault and filament composition improved; inversion framing and occupancy need refinement."
+}

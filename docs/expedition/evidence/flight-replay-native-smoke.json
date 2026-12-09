@@ -1,0 +1,52 @@
+{
+  "schema": "lineimation.flight-replay-native-smoke.v1",
+  "recordedAt": "2026-12-09T01:36:36.625Z",
+  "scope": "Native PNG-pipe encoder protocol smoke and actual capture-script missing-encoder negative control. No browser rendering run of the new capture script is claimed.",
+  "captureScriptSha256": "b72486252228bc05d1434ec752e69aa657c5d3180678354651a3df35002f63cc",
+  "node": "v24.22.3",
+  "platform": "linux",
+  "syntax": {
+    "command": "node --check scripts/capture-flight-replay.js",
+    "result": "pass"
+  },
+  "nativeEncoder": {
+    "result": "pass",
+    "ffmpegVersion": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "inputSourceCommit": "f0f90a0e15fc71092c271de714f98f629fe34e75",
+    "inputImages": [
+      "frame-00000.png",
+      "frame-00001.png"
+    ],
+    "inputDimensions": [
+      640,
+      360
+    ],
+    "source": "Existing actual Long Quiet Flight PNGs; retimed to 24 input frames/s solely to check encoder transport.",
+    "configuration": "image2pipe PNG; one awaited write at a time; H.264 libx264 veryfast CRF18 threads2 yuv420p; fps_mode passthrough; faststart; 24px label header; no interpolation",
+    "probe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 640,
+          "height": 384,
+          "r_frame_rate": "24/1",
+          "duration": "0.083333",
+          "nb_read_frames": "2"
+        }
+      ]
+    },
+    "bytes": 51529,
+    "sha256": "dba0a9a2d545e44e1587103c276d24cb44d8a86ec0c81f0a544a3fab6b768c21"
+  },
+  "missingEncoder": {
+    "result": "pass",
+    "processExitCode": 1,
+    "status": "unsupported",
+    "complete": false,
+    "renderedFrames": 0,
+    "error": "Error: Development ffmpeg/ffprobe unavailable; no replay captured. spawnSync /definitely-unavailable-lineimation-ffmpeg ENOENT"
+  },
+  "limitation": "The 5761-frame production-shader replay remains to be executed and qualified in exact-source browser CI."
+}

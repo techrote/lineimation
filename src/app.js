@@ -2,908 +2,507 @@
   'use strict';
 
   const Explorer = window.LineimationExplorer;
+  const Geometry = window.LineimationGeometry;
+  const Navigation = window.LineimationNavigation;
+  const Rendering = window.LineimationRenderer;
+  const Session = window.LineimationSession;
   const Recovered = window.LineimationCore;
   const canvas = document.getElementById('canvas');
   const fatal = document.getElementById('fatal');
-  const gl = canvas.getContext('webgl2', {
-    alpha: false,
-    antialias: false,
-    preserveDrawingBuffer: true,
-    powerPreference: 'high-performance'
-  });
-
-  if (!gl) {
-    fatal.textContent = 'WebGL2 is required for LINEIMATION fractal exploration.';
-    fatal.classList.remove('hidden');
-    return;
-  }
-
-  const VERTEX = `#version 300 es
-precision highp float;
-void main() {
-  vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2));
-  gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0);
-}`;
-
-  const FRAGMENT = `#version 300 es
-precision highp float;
-precision highp int;
-
-out vec4 fragColor;
-
-uniform vec2 uResolution;
-uniform float uTime;
-uniform vec2 uCenter;
-uniform float uLogZoom;
-uniform int uFractalMode;
-uniform int uIterations;
-
-uniform float uPower;
-uniform float uBailout;
-uniform float uFold;
-uniform float uLacunarity;
-uniform float uFractalScale;
-uniform float uSilhouetteLock;
-uniform float uSilhouetteSoftness;
-uniform float uShapeThreshold;
-
-uniform float uEvolveSpeed;
-uniform float uInternalRotation;
-uniform float uWritheAmount;
-uniform float uWritheScale;
-uniform float uWritheSpeed;
-uniform float uSliceSpeed;
-uniform float uParameterOrbit;
-uniform float uBreathe;
-
-uniform float uContourDensity;
-uniform float uContourStrength;
-uniform float uGlow;
-uniform float uRecoveredMix;
-uniform float uTextureScale;
-uniform float uTextureFlow;
-uniform float uGrain;
-uniform float uChromatic;
-uniform float uBanding;
-
-uniform float uPalettePhase;
-uniform float uPaletteSpeed;
-uniform float uSaturation;
-uniform float uContrast;
-uniform float uExposure;
-uniform float uGamma;
-
-uniform sampler2D uDetail;
-
-const float PI = 3.141592653589793;
-const float TAU = 6.283185307179586;
-
-struct Field {
-  float shape;
-  float smoothIter;
-  float trap;
-  float energy;
-};
-
-mat2 rot(float a) {
-  float c = cos(a), s = sin(a);
-  return mat2(c, -s, s, c);
-}
-
-float hash21(vec2 p) {
-  p = fract(p * vec2(123.34, 345.45));
-  p += dot(p, p + 34.345);
-  return fract(p.x * p.y);
-}
-
-vec2 cpowv(vec2 z, float p) {
-  float r = max(length(z), 1e-8);
-  float a = atan(z.y, z.x);
-  float rp = pow(r, p);
-  return rp * vec2(cos(a * p), sin(a * p));
-}
-
-vec2 dynamicDomain(vec2 p, float t, float moving) {
-  if (moving < 0.5) return p;
-  float local = t * uEvolveSpeed;
-  float angle = t * uInternalRotation + 0.18 * sin(local * 0.37);
-  p = rot(angle) * p;
-  float w = uWritheAmount;
-  float s = max(0.05, uWritheScale);
-  p += w * 0.11 * vec2(
-    sin(p.y * s + t * uWritheSpeed + sin(p.x * s * 0.37)),
-    cos(p.x * s * 0.91 - t * uWritheSpeed * 0.83 + sin(p.y * s * 0.29))
-  );
-  p *= 1.0 + 0.075 * uBreathe * sin(local + length(p) * 2.0);
-  return p;
-}
-
-Field recursiveBloom(vec2 p, float t, float moving) {
-  vec2 q = dynamicDomain(p * uFractalScale, t, moving);
-  float trap = 1e9;
-  float energy = 0.0;
-  float scaleAcc = 1.0;
-  float slice = moving * t * uSliceSpeed;
-  int count = min(uIterations, 72);
-
-  for (int i = 0; i < 72; ++i) {
-    if (i >= count) break;
-    float fi = float(i);
-    float a = 0.37 + uFold * 0.11 + moving * 0.08 * sin(slice + fi * 0.31);
-    q = rot(a) * q;
-    q = abs(q);
-    q -= vec2(
-      0.54 + 0.12 * sin(fi * 0.73 + slice),
-      0.43 + 0.10 * cos(fi * 0.61 - slice * 0.7)
-    );
-    q *= max(1.05, uLacunarity);
-    float ring = abs(length(q) - (0.38 + 0.12 * sin(fi * 0.47 + slice)));
-    trap = min(trap, ring / max(scaleAcc, 1e-5));
-    energy += exp(-5.5 * ring) / (1.0 + fi * 0.16);
-    scaleAcc *= max(1.05, uLacunarity);
-    if (scaleAcc > 1e7) break;
-  }
-
-  float shape = exp(-trap * 9.0);
-  shape = smoothstep(uShapeThreshold - uSilhouetteSoftness,
-                     uShapeThreshold + uSilhouetteSoftness,
-                     shape);
-  return Field(shape, energy * 7.0, trap, energy);
-}
-
-Field foldedIFS(vec2 p, float t, float moving) {
-  vec2 q = dynamicDomain(p * uFractalScale, t, moving);
-  float trap = 1e9;
-  float energy = 0.0;
-  float local = moving * t * uEvolveSpeed;
-  int count = min(uIterations, 72);
-
-  for (int i = 0; i < 72; ++i) {
-    if (i >= count) break;
-    float fi = float(i);
-    q = abs(q);
-    q -= vec2(0.52, 0.39) + 0.09 * vec2(sin(local + fi), cos(local * 0.7 - fi * 0.83));
-    q = rot(0.82 + uFold * 0.23 + moving * 0.12 * sin(local + fi * 0.4)) * q;
-    q *= max(1.05, uLacunarity);
-    float d = min(abs(q.x), abs(q.y));
-    trap = min(trap, d / (1.0 + fi));
-    energy += exp(-3.0 * length(q - round(q)));
-  }
-
-  float shape = exp(-trap * 16.0);
-  shape = smoothstep(uShapeThreshold - uSilhouetteSoftness,
-                     uShapeThreshold + uSilhouetteSoftness,
-                     shape);
-  return Field(shape, energy * 0.6, trap, energy);
-}
-
-Field escapeField(vec2 p, float t, float moving, int mode) {
-  vec2 pp = dynamicDomain(p * uFractalScale, t, moving);
-  float local = moving * t * uEvolveSpeed;
-  vec2 orbit = uParameterOrbit * vec2(cos(local * 0.71), sin(local * 0.83));
-  vec2 z = vec2(0.0);
-  vec2 c = pp;
-  if (mode == 1) {
-    z = pp;
-    c = vec2(-0.72, 0.27) + orbit * 0.22 + vec2(
-      0.08 * sin(t * uSliceSpeed),
-      0.07 * cos(t * uSliceSpeed * 0.73)
-    );
-  }
-
-  float trap = 1e9;
-  float r2 = 0.0;
-  int n = 0;
-  for (int i = 0; i < 128; ++i) {
-    if (i >= uIterations) break;
-    vec2 a = z;
-    if (mode == 3) a.y = -a.y;
-    if (mode == 4) a = abs(a);
-    if (mode == 1 || mode == 2 || mode == 3 || mode == 4) {
-      z = cpowv(a, uPower) + c;
-    }
-    trap = min(trap, abs(z.x * z.y) + 0.11 * abs(z.x + z.y));
-    r2 = dot(z, z);
-    n = i + 1;
-    if (r2 > uBailout * uBailout) break;
-  }
-
-  float escaped = r2 > uBailout * uBailout ? 1.0 : 0.0;
-  float rr = max(sqrt(max(r2, 1e-10)), 1.000001);
-  float smoothN = float(n);
-  if (escaped > 0.5) {
-    smoothN = float(n) + 1.0 - log2(max(log2(rr), 1e-6));
-  }
-
-  float iterFrac = float(n) / max(1.0, float(uIterations));
-  float shape = smoothstep(
-    uShapeThreshold - uSilhouetteSoftness,
-    uShapeThreshold + uSilhouetteSoftness,
-    iterFrac
-  );
-  float energy = exp(-trap * 6.0);
-  return Field(shape, smoothN, trap, energy);
-}
-
-Field sampleField(vec2 p, float t, float moving) {
-  if (uFractalMode == 0) return recursiveBloom(p, t, moving);
-  if (uFractalMode == 5) return foldedIFS(p, t, moving);
-  return escapeField(p, t, moving, uFractalMode);
-}
-
-vec3 palette(float x) {
-  vec3 a = vec3(0.48, 0.50, 0.55);
-  vec3 b = vec3(0.46, 0.42, 0.38);
-  vec3 c = vec3(1.00, 0.83, 0.61);
-  vec3 d = vec3(0.06, 0.20, 0.39) + vec3(uPalettePhase * 0.11, uPalettePhase * 0.07, -uPalettePhase * 0.08);
-  return a + b * cos(TAU * (c * x + d));
-}
-
-vec3 grade(vec3 color) {
-  float luma = dot(color, vec3(0.2126, 0.7152, 0.0722));
-  color = vec3(luma) + (color - vec3(luma)) * uSaturation;
-  color = (color - 0.5) * uContrast + 0.5;
-  color *= uExposure;
-  color = pow(max(color, vec3(0.0)), vec3(1.0 / max(0.05, uGamma)));
-  return color;
-}
-
-void main() {
-  vec2 frag = gl_FragCoord.xy;
-  vec2 uv = (frag - 0.5 * uResolution) / max(1.0, uResolution.y);
-
-  float logZoom = uLogZoom;
-  float zoom;
-  if (uFractalMode == 0 || uFractalMode == 5) {
-    float period = max(0.22, log2(max(1.16, uLacunarity)));
-    float localLog = mod(logZoom, period);
-    if (localLog < 0.0) localLog += period;
-    zoom = exp2(localLog);
-  } else {
-    zoom = exp2(clamp(logZoom, -22.0, 22.0));
-  }
-
-  vec2 p = uCenter + uv * 2.2 / max(1e-7, zoom);
-
-  Field base = sampleField(p, 0.0, 0.0);
-  Field moving = sampleField(p, uTime, 1.0);
-  float silhouette = mix(moving.shape, base.shape, uSilhouetteLock);
-
-  float iterSignal = moving.smoothIter * 0.031 + moving.energy * 0.15;
-  float contourPhase = fract(iterSignal * max(0.0, uContourDensity));
-  float contour = 1.0 - smoothstep(0.08, 0.34, abs(contourPhase - 0.5) * 2.0);
-  contour *= uContourStrength;
-
-  vec2 texUv = fract(
-    p * uTextureScale +
-    vec2(uTime * uTextureFlow * 0.019, -uTime * uTextureFlow * 0.013) +
-    0.025 * uWritheAmount * vec2(sin(moving.smoothIter), cos(moving.smoothIter))
-  );
-  vec3 recovered = texture(uDetail, texUv).rgb;
-
-  float phase = iterSignal + uPalettePhase + uTime * uPaletteSpeed * 0.035;
-  vec3 color = palette(phase);
-  color += uGlow * moving.energy * vec3(0.32, 0.18, 0.42);
-  color = mix(color, recovered, clamp(uRecoveredMix * (0.35 + moving.energy), 0.0, 0.92));
-
-  float bands = 0.5 + 0.5 * sin((p.y * 34.0 + moving.smoothIter * 0.19) + uTime * 0.17);
-  color *= mix(1.0, 0.58 + 0.72 * bands, clamp(uBanding, 0.0, 1.5));
-
-  float edge = abs(base.shape - moving.shape);
-  color += contour * vec3(0.22, 0.28, 0.34);
-  color += edge * (1.0 - uSilhouetteLock) * vec3(0.4, 0.2, 0.3);
-
-  float grain = hash21(frag + floor(uTime * 60.0));
-  color += (grain - 0.5) * uGrain * 0.09;
-
-  float interior = mix(0.16 + moving.energy * 0.4, 1.0, silhouette);
-  color *= interior;
-
-  if (uChromatic > 0.0001) {
-    float split = uChromatic * (0.5 + moving.energy);
-    color.r += split * sin(moving.smoothIter * 0.7 + uTime);
-    color.b += split * cos(moving.smoothIter * 0.6 - uTime * 0.8);
-  }
-
-  color = grade(color);
-  fragColor = vec4(clamp(color, 0.0, 8.0), 1.0);
-}`;
-
-  function compile(type, source) {
-    const shader = gl.createShader(type);
-    gl.shaderSource(shader, source);
-    gl.compileShader(shader);
-    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-      const log = gl.getShaderInfoLog(shader) || 'unknown shader error';
-      gl.deleteShader(shader);
-      throw new Error(log);
-    }
-    return shader;
-  }
-
-  function createProgram() {
-    const program = gl.createProgram();
-    gl.attachShader(program, compile(gl.VERTEX_SHADER, VERTEX));
-    gl.attachShader(program, compile(gl.FRAGMENT_SHADER, FRAGMENT));
-    gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-      throw new Error(gl.getProgramInfoLog(program) || 'program link failed');
-    }
-    return program;
-  }
-
-  let program;
-  try {
-    program = createProgram();
-  } catch (error) {
-    fatal.textContent = 'Shader compilation failed:\n\n' + error.message;
-    fatal.classList.remove('hidden');
-    return;
-  }
-
-  const uniformNames = [
-    'uResolution','uTime','uCenter','uLogZoom','uFractalMode','uIterations',
-    'uPower','uBailout','uFold','uLacunarity','uFractalScale','uSilhouetteLock','uSilhouetteSoftness','uShapeThreshold',
-    'uEvolveSpeed','uInternalRotation','uWritheAmount','uWritheScale','uWritheSpeed','uSliceSpeed','uParameterOrbit','uBreathe',
-    'uContourDensity','uContourStrength','uGlow','uRecoveredMix','uTextureScale','uTextureFlow','uGrain','uChromatic','uBanding',
-    'uPalettePhase','uPaletteSpeed','uSaturation','uContrast','uExposure','uGamma','uDetail'
-  ];
-  const uniforms = Object.fromEntries(uniformNames.map(name => [name, gl.getUniformLocation(program, name)]));
-
-  const state = new Explorer.ExplorerState(0);
+  const STORAGE_KEY = Session.STORAGE_KEY;
+  const testMode = new URLSearchParams(location.search).get('test') === '1';
+  const DEFAULT_PRESET = 8;
+  const clock = new Navigation.FrameClock();
+  const playbackDraw = Object.freeze({ diagnostics: false });
+  let state = new Explorer.ExplorerState(DEFAULT_PRESET);
+  let rig = new Navigation.CameraRig(state);
+  let authoring = { id: Navigation.EXPEDITIONS[0].id, duration: 240, intensity: 1 };
+  let renderer;
+  let dirty = true;
+  let renderFailed = false;
+  let hiddenUi = false;
+  let customTexture = false;
+  let calmMotion = false;
+  let textureRequest = 0;
+  let dragging = null;
+  let uiTimestamp = -Infinity;
+  let lastStatus = '';
+  const pose = {};
   const parameterBindings = new Map();
   const macroBindings = new Map();
-  const manual = { x: 0, y: 0, zoom: 0 };
-  const STORAGE_KEY = 'lineimation.explorer.state.v1';
-  let paused = false;
-  let cameraLocked = false;
-  let hiddenUi = false;
-  let simTime = 0;
-  let lastNow = performance.now();
-  let smoothCamera = Explorer.cameraSample(state, 0, manual);
-  let dragging = false;
-  let dragX = 0;
-  let dragY = 0;
-  let customTexture = false;
+  const recoveredCache = new Map();
+  const els = {};
+  for (const id of ['preset','fractalMode','cameraMode','recoveredScene','textureFile','restoreRecoveredButton',
+    'groupMacros','expertControls','pauseButton','stepButton','cameraLockButton','saveButton','recenterButton',
+    'resetButton','frameFamilyButton','shotButton','fullscreenButton','fpsReadout','zoomReadout','modeReadout','status',
+    'familyInfo','presetDescription','silhouetteReadout','renderMode','materialMode','renderSamples','scaleRange',
+    'scaleNumber','reducedMotionButton','diagnosticsReadout','exportProfileButton','importProfileFile',
+    'expeditionSelect','expeditionStartButton','expeditionStopButton','expeditionDuration','expeditionStrength',
+    'expeditionSeek','expeditionSeekNumber','expeditionReadout']) els[id] = document.getElementById(id);
 
-  const els = {
-    preset: document.getElementById('preset'),
-    fractal: document.getElementById('fractalMode'),
-    camera: document.getElementById('cameraMode'),
-    recovered: document.getElementById('recoveredScene'),
-    textureFile: document.getElementById('textureFile'),
-    restoreRecovered: document.getElementById('restoreRecoveredButton'),
-    macros: document.getElementById('groupMacros'),
-    experts: document.getElementById('expertControls'),
-    pause: document.getElementById('pauseButton'),
-    cameraLock: document.getElementById('cameraLockButton'),
-    save: document.getElementById('saveButton'),
-    recenter: document.getElementById('recenterButton'),
-    reset: document.getElementById('resetButton'),
-    shot: document.getElementById('shotButton'),
-    fps: document.getElementById('fpsReadout'),
-    zoom: document.getElementById('zoomReadout'),
-    mode: document.getElementById('modeReadout'),
-    status: document.getElementById('status')
-  };
-
-  function resize(force = false) {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const width = Math.max(2, Math.floor(canvas.clientWidth * dpr));
-    const height = Math.max(2, Math.floor(canvas.clientHeight * dpr));
-    if (force || canvas.width !== width || canvas.height !== height) {
-      canvas.width = width;
-      canvas.height = height;
-      gl.viewport(0, 0, width, height);
-    }
+  function status(message) { lastStatus = message; els.status.textContent = message; }
+  function changed() { dirty = true; renderFailed = false; fatal.classList.add('hidden'); }
+  function fail(error) {
+    renderFailed = true;
+    fatal.textContent = 'Renderer stopped:\n\n' + error.message + '\n\nChoose another renderer or family to retry. Your current controls remain available.';
+    fatal.classList.remove('hidden');
+    status(error.message);
+  }
+  try {
+    renderer = new Rendering.Renderer(canvas, {
+      onContextLost() {
+        clock.reset(); dirty = true;
+        fatal.textContent = 'WebGL context lost. Waiting to rebuild the current view…';
+        fatal.classList.remove('hidden');
+        status('WebGL context lost · camera and world clocks held');
+      },
+      onContextRestored() {
+        clock.reset(); renderer.resetFrameClock(); changed();
+        status('WebGL context restored · profile and detail texture retained');
+      },
+      onError: fail
+    });
+  } catch (error) {
+    fatal.textContent = 'WebGL2 is required for LINEIMATION.\n\n' + error.message;
+    fatal.classList.remove('hidden');
+    status('WebGL2 unavailable');
+    return;
   }
 
-  const texture = gl.createTexture();
-  gl.bindTexture(gl.TEXTURE_2D, texture);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
-
-  function uploadPixels(width, height, pixels) {
-    gl.bindTexture(gl.TEXTURE_2D, texture);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, width, height, 0, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+  function addOption(select, label, value) {
+    const option = document.createElement('option');
+    option.value = String(value); option.textContent = label; select.appendChild(option);
   }
+  for (const [label, indices] of [
+    ['Infinite Fractal Expedition', Explorer.PRESETS.map((_,i)=>i).filter(i=>i>=8)],
+    ['Original explorer collection', Explorer.PRESETS.map((_,i)=>i).filter(i=>i<8)]
+  ]) {
+    const group = document.createElement('optgroup'); group.label = label;
+    for (const i of indices) addOption(group, Explorer.PRESETS[i].name, i);
+    els.preset.appendChild(group);
+  }
+  Explorer.FRACTAL_MODES.forEach((label,i)=>addOption(els.fractalMode,label,i));
+  Explorer.CAMERA_MODES.forEach((label,i)=>addOption(els.cameraMode,label,i));
+  Recovered.RECOVERED_SCENES.forEach((scene,i)=>addOption(els.recoveredScene,scene.name,i));
+  Navigation.EXPEDITIONS.forEach(route=>addOption(els.expeditionSelect,route.name,route.id));
 
+  function recoveredPixels(sceneId) {
+    if (recoveredCache.has(sceneId)) return recoveredCache.get(sceneId);
+    const engine = new Recovered.LineimationEngine(256,144,{ringFrames:20,sceneId});
+    engine.setSource(Recovered.makeTestPattern(256,144));
+    const pixels = new Uint8Array(engine.sceneSource || engine.current);
+    recoveredCache.set(sceneId,pixels);
+    while (recoveredCache.size>4) recoveredCache.delete(recoveredCache.keys().next().value);
+    return pixels;
+  }
   function buildRecoveredTexture(sceneId) {
-    const width = 256;
-    const height = 144;
-    const engine = new Recovered.LineimationEngine(width, height, { ringFrames: 20, sceneId });
-    engine.setSource(Recovered.makeTestPattern(width, height));
-    uploadPixels(width, height, engine.sceneSource || engine.current);
-    customTexture = false;
-    els.status.textContent = 'recovered texture scene ' + String(sceneId).padStart(2, '0');
+    textureRequest++;
+    renderer.uploadPixels(256,144,recoveredPixels(sceneId));
+    customTexture = false; changed();
   }
-
   function uploadImage(file) {
     if (!file) return;
-    const url = URL.createObjectURL(file);
-    const image = new Image();
+    if (file.size>32*1024*1024) { status('Detail image exceeds the 32 MiB file limit.'); return; }
+    const request = ++textureRequest, url = URL.createObjectURL(file), image = new Image();
     image.onload = () => {
-      gl.bindTexture(gl.TEXTURE_2D, texture);
-      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
-      gl.generateMipmap(gl.TEXTURE_2D);
-      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-      URL.revokeObjectURL(url);
-      customTexture = true;
-      els.status.textContent = 'detail image · ' + file.name;
+      try {
+        if (request!==textureRequest) return;
+        renderer.uploadImage(image); customTexture = true; changed();
+        status('detail image · ' + file.name);
+      } catch (error) { status('Image was not loaded · ' + error.message); }
+      finally { URL.revokeObjectURL(url); }
     };
-    image.onerror = () => URL.revokeObjectURL(url);
+    image.onerror = () => {
+      URL.revokeObjectURL(url);
+      if (request===textureRequest) status('The selected image could not be decoded.');
+    };
     image.src = url;
   }
 
-  function addOptions(select, labels) {
-    labels.forEach((label, index) => {
-      const option = document.createElement('option');
-      option.value = String(index);
-      option.textContent = label;
-      select.appendChild(option);
-    });
-  }
-
-  Explorer.PRESETS.forEach((preset, index) => {
-    const option = document.createElement('option');
-    option.value = String(index);
-    option.textContent = preset.name;
-    els.preset.appendChild(option);
-  });
-  addOptions(els.fractal, Explorer.FRACTAL_MODES);
-  addOptions(els.camera, Explorer.CAMERA_MODES);
-  for (let i = 0; i < Recovered.RECOVERED_SCENES.length; i += 1) {
-    const option = document.createElement('option');
-    option.value = String(i);
-    option.textContent = Recovered.RECOVERED_SCENES[i].name;
-    els.recovered.appendChild(option);
-  }
-
-  function formatParameter(key, value) {
+  function formatParameter(key,value) {
     const spec = Explorer.PARAMETER_SPECS[key];
-    return spec.integer ? String(Math.round(value)) : Number(value).toFixed(spec.digits);
+    // Preserve typed precision even when it is finer than the slider's step.
+    return spec.integer ? String(Math.round(value)) : String(value);
   }
-
-  function setNumberAttributes(input, spec) {
-    input.type = 'number';
-    input.className = 'numeric-input';
-    input.min = String(spec.min);
-    input.max = String(spec.max);
-    input.step = String(spec.step);
+  function setNumberAttributes(input,spec,label) {
+    input.type = 'number'; input.className = 'numeric-input';
+    input.min = String(spec.min); input.max = String(spec.max); input.step = String(spec.step);
+    input.setAttribute('aria-label',label);
   }
-
   function syncParameterGroup(group) {
-    for (const [key, binding] of parameterBindings) {
-      if (binding.group !== group) continue;
-      const value = state.params[key];
-      binding.range.value = String(value);
-      binding.number.value = formatParameter(key, value);
+    for (const [key,binding] of parameterBindings) {
+      if (binding.group!==group) continue;
+      binding.range.value = String(state.params[key]);
+      binding.number.value = formatParameter(key,state.params[key]);
     }
   }
-
-  function syncAllParameters() {
-    for (const group of Object.keys(Explorer.GROUP_SPECS)) syncParameterGroup(group);
-  }
-
+  function syncAllParameters() { for (const group of Object.keys(Explorer.GROUP_SPECS)) syncParameterGroup(group); }
   function syncMacros() {
-    for (const [group, binding] of macroBindings) {
-      const factor = Number(state.groupFactors[group] ?? 1);
-      binding.range.value = String(factor);
-      binding.number.value = factor.toFixed(2);
+    for (const [group,binding] of macroBindings) {
+      binding.range.value = String(state.groupFactors[group]);
+      binding.number.value = String(state.groupFactors[group]);
     }
   }
-
-  function commitMacro(group, rawValue) {
-    const spec = Explorer.GROUP_SPECS[group];
-    const parsed = Number(rawValue);
-    const value = Number.isFinite(parsed) ? parsed : Number(state.groupFactors[group] ?? 1);
-    state.applyGroupMacro(group, value);
-    syncMacros();
-    syncParameterGroup(group);
-  }
-
-  function commitParameter(key, rawValue) {
-    const parsed = Number(rawValue);
-    if (!Number.isFinite(parsed)) {
-      syncParameterGroup(Explorer.PARAMETER_SPECS[key].group);
-      return;
-    }
-    const group = Explorer.PARAMETER_SPECS[key].group;
-    state.setParameter(key, parsed, true);
-    syncParameterGroup(group);
-    syncMacros();
-  }
-
-  function enterCommits(input, commit) {
-    input.addEventListener('change', commit);
-    input.addEventListener('keydown', event => {
-      if (event.key === 'Enter') {
-        event.preventDefault();
-        commit();
-        input.blur();
-      } else if (event.key === 'Escape') {
-        event.preventDefault();
-        input.blur();
+  function enterCommits(input,commit,restore) {
+    // Escape cancels before blur; blur never commits a half-edited cancelled value.
+    input.addEventListener('blur',()=>{
+      if (input.dataset.cancelled==='1') { delete input.dataset.cancelled; restore(); }
+      else commit(input.value);
+    });
+    input.addEventListener('keydown',event=>{
+      if (event.key==='Enter') { event.preventDefault(); input.blur(); }
+      else if (event.key==='Escape') {
+        event.preventDefault(); input.dataset.cancelled='1'; restore(); input.blur();
       }
     });
   }
-
+  function numeric(raw,fallback) {
+    if (String(raw).trim()==='') return fallback;
+    const value = Number(raw); return Number.isFinite(value) ? value : fallback;
+  }
+  function commitParameter(key,raw) {
+    const group = Explorer.PARAMETER_SPECS[key].group;
+    state.setParameter(key,numeric(raw,state.params[key]),true);
+    if (group==='camera') rig.reconfigure(state);
+    calmMotion = false; syncParameterGroup(group); syncMacros(); syncTransport(); changed();
+  }
+  function commitMacro(group,raw) {
+    state.applyGroupMacro(group,numeric(raw,state.groupFactors[group]));
+    if (group==='camera') rig.reconfigure(state);
+    calmMotion = false; syncParameterGroup(group); syncMacros(); syncTransport(); changed();
+  }
   function buildControls() {
-    for (const [group, groupSpec] of Object.entries(Explorer.GROUP_SPECS)) {
-      const macroRow = document.createElement('label');
-      macroRow.className = 'macro-row';
-      const macroName = document.createElement('span');
-      macroName.textContent = groupSpec.label;
-
-      const macroRange = document.createElement('input');
-      macroRange.type = 'range';
-      macroRange.min = String(groupSpec.min);
-      macroRange.max = String(groupSpec.max);
-      macroRange.step = String(groupSpec.step);
-      macroRange.value = '1';
-
-      const macroNumber = document.createElement('input');
-      setNumberAttributes(macroNumber, groupSpec);
-      macroNumber.value = '1.00';
-
-      macroRange.addEventListener('input', () => commitMacro(group, macroRange.value));
-      enterCommits(macroNumber, () => commitMacro(group, macroNumber.value));
-      macroRange.addEventListener('dblclick', () => commitMacro(group, 1));
-      macroNumber.addEventListener('dblclick', () => commitMacro(group, 1));
-
-      macroRow.append(macroName, macroRange, macroNumber);
-      els.macros.appendChild(macroRow);
-      macroBindings.set(group, { range: macroRange, number: macroNumber });
-
-      const details = document.createElement('details');
-      details.className = 'parameter-group';
-      if (group === 'camera' || group === 'evolution' || group === 'geometry') details.open = true;
-      const summary = document.createElement('summary');
-      summary.textContent = groupSpec.label + ' parameters';
-      details.appendChild(summary);
-      const body = document.createElement('div');
-      body.className = 'parameter-body';
-
-      for (const [key, spec] of Object.entries(Explorer.PARAMETER_SPECS)) {
-        if (spec.group !== group) continue;
-        const row = document.createElement('label');
-        row.className = 'parameter-row';
-        const name = document.createElement('span');
-        name.textContent = spec.label;
-
-        const range = document.createElement('input');
-        range.type = 'range';
-        range.min = String(spec.min);
-        range.max = String(spec.max);
-        range.step = String(spec.step);
-
-        const number = document.createElement('input');
-        setNumberAttributes(number, spec);
-
-        range.addEventListener('input', () => commitParameter(key, range.value));
-        enterCommits(number, () => commitParameter(key, number.value));
-
-        row.append(name, range, number);
-        body.appendChild(row);
-        parameterBindings.set(key, { range, number, group });
+    for (const [group,groupSpec] of Object.entries(Explorer.GROUP_SPECS)) {
+      const row = document.createElement('label'); row.className='macro-row';
+      const name = document.createElement('span'); name.textContent=groupSpec.label;
+      const range=document.createElement('input'); range.type='range';
+      range.min=groupSpec.min; range.max=groupSpec.max; range.step=groupSpec.step;
+      range.dataset.macro=group; range.setAttribute('aria-label',groupSpec.label+' proportional macro');
+      const number=document.createElement('input'); setNumberAttributes(number,groupSpec,groupSpec.label+' macro exact value');
+      number.dataset.macro=group;
+      range.addEventListener('input',()=>commitMacro(group,range.value));
+      enterCommits(number,value=>commitMacro(group,value),syncMacros);
+      range.addEventListener('dblclick',()=>commitMacro(group,1));
+      number.addEventListener('dblclick',()=>commitMacro(group,1));
+      row.append(name,range,number); els.groupMacros.appendChild(row);
+      macroBindings.set(group,{range,number});
+      const details=document.createElement('details'); details.className='parameter-group';
+      details.open=group==='camera'||group==='evolution'||group==='geometry';
+      const summary=document.createElement('summary'); summary.textContent=groupSpec.label+' parameters';
+      const body=document.createElement('div'); body.className='parameter-body';
+      for (const [key,spec] of Object.entries(Explorer.PARAMETER_SPECS)) {
+        if (spec.group!==group) continue;
+        const parameter=document.createElement('label'); parameter.className='parameter-row';
+        const label=document.createElement('span'); label.textContent=spec.label; label.title=spec.label;
+        const slider=document.createElement('input'); slider.type='range'; slider.min=spec.min;
+        slider.max=spec.max; slider.step=spec.step; slider.dataset.parameter=key;
+        slider.setAttribute('aria-label',spec.label);
+        const exact=document.createElement('input'); setNumberAttributes(exact,spec,spec.label+' exact value');
+        exact.dataset.parameter=key;
+        slider.addEventListener('input',()=>commitParameter(key,slider.value));
+        enterCommits(exact,value=>commitParameter(key,value),()=>syncParameterGroup(group));
+        parameter.append(label,slider,exact); body.appendChild(parameter);
+        parameterBindings.set(key,{range:slider,number:exact,group});
       }
-      details.appendChild(body);
-      els.experts.appendChild(details);
+      details.append(summary,body); els.expertControls.appendChild(details);
     }
   }
-
   function syncSelectors() {
-    els.preset.value = String(state.presetIndex);
-    els.fractal.value = String(state.fractalMode);
-    els.camera.value = String(state.cameraMode);
-    els.recovered.value = String(state.recoveredScene);
+    els.preset.value=String(state.presetIndex); els.fractalMode.value=String(state.fractalMode);
+    els.cameraMode.value=String(state.cameraMode); els.recoveredScene.value=String(state.recoveredScene);
+    els.familyInfo.textContent=Geometry.FAMILIES[state.fractalMode].scaleNotes+' Iteration cap: '+Geometry.FAMILIES[state.fractalMode].iterationCap+'.';
+    if (els.presetDescription) els.presetDescription.textContent=Explorer.PRESETS[state.presetIndex].description || 'Original explorer configuration; remains selected until you choose another.';
   }
-
-  function updatePauseButton() {
-    els.pause.textContent = paused ? 'RESUME' : 'PAUSE';
+  function syncQuality() {
+    const q=renderer.quality;
+    els.renderMode.value=q.mode; els.materialMode.value=q.material; els.renderSamples.value=String(q.samples);
+    els.materialMode.disabled=els.renderSamples.disabled=q.mode==='reference';
+    els.scaleRange.value=String(q.resolutionScale); els.scaleNumber.value=String(q.resolutionScale);
   }
-
-  function updateCameraLockButton() {
-    els.cameraLock.textContent = cameraLocked ? 'UNLOCK CAMERA' : 'LOCK CAMERA';
-    els.cameraLock.classList.toggle('active', cameraLocked);
-    els.cameraLock.setAttribute('aria-pressed', String(cameraLocked));
+  function syncAuthoring() {
+    if (![...els.expeditionSelect.options].some(option=>option.value===authoring.id)) addOption(els.expeditionSelect,'Legacy · '+Navigation.expeditionById(authoring.id).name,authoring.id);
+    els.expeditionSelect.value=authoring.id; els.expeditionDuration.value=String(authoring.duration);
+    els.expeditionStrength.value=String(authoring.intensity);
   }
+  function syncTransport() {
+    const cameraLocked=rig.locked;
+    els.pauseButton.textContent=rig.paused?'RESUME':'PAUSE';
+    els.pauseButton.setAttribute('aria-pressed',String(rig.paused));
+    els.cameraLockButton.textContent=cameraLocked?'UNLOCK CAMERA':'LOCK CAMERA';
+    els.cameraLockButton.classList.toggle('active',cameraLocked);
+    els.cameraLockButton.setAttribute('aria-pressed',String(cameraLocked));
+    els.reducedMotionButton.textContent=calmMotion?'CALM MOTION APPLIED':'APPLY CALM MOTION';
+    els.reducedMotionButton.setAttribute('aria-pressed',String(calmMotion));
+  }
+  function syncAll() { syncSelectors(); syncMacros(); syncAllParameters(); syncQuality(); syncAuthoring(); syncTransport(); }
 
   function applyPreset(index) {
-    const preset = state.applyPreset(Number(index));
-    manual.x = 0;
-    manual.y = 0;
-    manual.zoom = 0;
-    simTime = 0;
-    cameraLocked = false;
-    syncSelectors();
-    syncMacros();
-    syncAllParameters();
-    buildRecoveredTexture(state.recoveredScene);
-    smoothCamera = Explorer.cameraSample(state, 0, manual);
-    updateCameraLockButton();
-    els.status.textContent = preset.name;
+    const preset=state.applyPreset(index); rig.reset(state);
+    authoring={id:preset.expeditionId||Navigation.EXPEDITIONS[0].id,duration:240,intensity:1};
+    authoring.duration=Navigation.expeditionById(authoring.id).duration;
+    calmMotion=false;
+    if (state.fractalMode>=6&&renderer.quality.mode==='reference') renderer.setQuality({mode:'stable'});
+    buildRecoveredTexture(state.recoveredScene); clock.reset(); renderer.resetFrameClock();
+    syncAll(); changed(); status(preset.name);
   }
-
+  function frameFamily() {
+    rig=new Navigation.CameraRig(state,{simTime:rig.simTime,cameraTime:0,paused:rig.paused,locked:rig.locked,
+      pose:{x:state.params.centerX,y:state.params.centerY,logZoom:state.params.zoomBase}});
+    clock.reset(); renderer.resetFrameClock(); syncTransport(); changed();
+    status('family framed · geometry and world time retained · route stopped');
+  }
+  function setQuality(update) {
+    const quality=Rendering.normalizeQuality({...renderer.quality,...update});
+    if (quality.mode==='reference'&&state.fractalMode>=6) {
+      syncQuality();
+      throw new RangeError('Reference supports the six original families. Select an original family first.');
+    }
+    renderer.setQuality(quality); renderer.resetFrameClock(); syncQuality(); changed();
+    return {...renderer.quality};
+  }
+  function snapshot() {
+    return Session.snapshot(state,rig,renderer.quality,{calmMotion,customTexture,authoring});
+  }
+  function restoreProfile(payload) {
+    const decoded=Session.decode(payload);
+    // All profile validation completes before replacing controls, clocks or material.
+    const pixels=recoveredPixels(decoded.state.recoveredScene);
+    renderer.uploadPixels(256,144,pixels);
+    state=decoded.state; rig=decoded.rig; authoring=decoded.authoring;
+    renderer.setQuality(decoded.quality); customTexture=false; textureRequest++;
+    calmMotion=decoded.calmMotion; clock.reset(); renderer.resetTimings(); syncAll(); changed();
+    status(decoded.customTextureWasOmitted?'restored profile · local image was not embedded; recovered material restored':'restored full explorer profile');
+    return snapshot();
+  }
   function saveState() {
-    const payload = {
-      version: 1,
-      savedAt: new Date().toISOString(),
-      explorer: state.snapshot(),
-      manual: { ...manual },
-      simTime,
-      cameraLocked,
-      camera: { ...smoothCamera },
-      paused,
-      texture: {
-        kind: customTexture ? 'custom' : 'recovered',
-        recoveredScene: state.recoveredScene
-      }
-    };
+    const active=document.activeElement;
+    if (active instanceof HTMLInputElement && active.type==='number') active.blur();
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-      els.status.textContent = customTexture
-        ? 'saved · custom image is not embedded; recovered texture will restore after reload'
-        : 'saved explorer state';
-    } catch (error) {
-      els.status.textContent = 'save failed · ' + error.message;
-    }
+      localStorage.setItem(STORAGE_KEY,JSON.stringify(snapshot()));
+      status(customTexture?'saved · local image is not embedded; recovered material will restore':'saved controls, camera, clocks and expedition');
+    } catch (error) { status('Save failed · '+error.message); }
   }
-
-  function finiteOr(value, fallback) {
-    const number = Number(value);
-    return Number.isFinite(number) ? number : fallback;
-  }
-
   function restoreSavedState() {
-    let raw;
     try {
-      raw = localStorage.getItem(STORAGE_KEY);
-    } catch {
-      return false;
-    }
-    if (!raw) return false;
-
-    try {
-      const payload = JSON.parse(raw);
-      if (!payload || payload.version !== 1 || !payload.explorer) return false;
-      state.restore(payload.explorer);
-      manual.x = finiteOr(payload.manual && payload.manual.x, 0);
-      manual.y = finiteOr(payload.manual && payload.manual.y, 0);
-      manual.zoom = finiteOr(payload.manual && payload.manual.zoom, 0);
-      simTime = finiteOr(payload.simTime, 0);
-      paused = Boolean(payload.paused);
-      cameraLocked = Boolean(payload.cameraLocked);
-
-      const fallbackCamera = Explorer.cameraSample(state, simTime, manual);
-      smoothCamera = {
-        x: finiteOr(payload.camera && payload.camera.x, fallbackCamera.x),
-        y: finiteOr(payload.camera && payload.camera.y, fallbackCamera.y),
-        logZoom: finiteOr(payload.camera && payload.camera.logZoom, fallbackCamera.logZoom)
-      };
-
-      syncSelectors();
-      syncMacros();
-      syncAllParameters();
-      buildRecoveredTexture(state.recoveredScene);
-      updatePauseButton();
-      updateCameraLockButton();
-      els.status.textContent = payload.texture && payload.texture.kind === 'custom'
-        ? 'restored saved state · custom image was not embedded'
-        : 'restored saved state';
-      return true;
-    } catch (error) {
-      els.status.textContent = 'saved state invalid · ' + error.message;
-      return false;
-    }
+      const raw=localStorage.getItem(STORAGE_KEY);
+      if (!raw) return false;
+      restoreProfile(raw); return true;
+    } catch (error) { status('Saved state was not loaded · '+error.message); return false; }
   }
-
+  function download(name,type,content) {
+    const url=URL.createObjectURL(new Blob([content],{type})),link=document.createElement('a');
+    link.href=url; link.download=name; link.click(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  function togglePause() {
+    rig.setPaused(!rig.paused); clock.reset(); renderer.resetFrameClock(); syncTransport(); changed();
+    status(rig.paused?'paused · camera and world held exactly':'resumed');
+  }
   function toggleCameraLock(force) {
-    cameraLocked = force === undefined ? !cameraLocked : Boolean(force);
-    updateCameraLockButton();
-    els.status.textContent = cameraLocked
-      ? 'camera locked · fractal evolution continues'
-      : 'camera unlocked · automatic path resumed';
+    rig.setLocked(force===undefined?!rig.locked:force); syncTransport(); changed();
+    status(rig.locked?'camera locked · internal evolution continues':'camera unlocked · gentle resume from the held viewpoint');
   }
-
-  function setUniform1f(name, value) {
-    if (uniforms[name] !== null) gl.uniform1f(uniforms[name], value);
+  function applyCalmMotion() {
+    if (calmMotion) return;
+    Session.applyCalmMotion(state); rig.reconfigure(state);
+    authoring.duration=Math.min(3600,authoring.duration/0.15); authoring.intensity*=0.15;
+    if (['running','complete'].includes(rig.expedition.status)) {
+      rig.configureExpedition({duration:Math.min(3600,rig.expedition.duration/0.15),intensity:rig.expedition.intensity*0.15});
+      if (authoring.id===rig.expedition.id) authoring={id:rig.expedition.id,duration:rig.expedition.duration,intensity:rig.expedition.intensity};
+    }
+    syncAuthoring(); calmMotion=true;
+    syncAllParameters(); syncMacros(); syncTransport(); changed();
+    status('Calm motion applied to visible controls · RESET PRESET restores the authored rates');
   }
-
-  function sendUniforms(camera) {
-    const p = state.params;
-    gl.uniform2f(uniforms.uResolution, canvas.width, canvas.height);
-    setUniform1f('uTime', simTime);
-    gl.uniform2f(uniforms.uCenter, camera.x, camera.y);
-    setUniform1f('uLogZoom', camera.logZoom);
-    gl.uniform1i(uniforms.uFractalMode, state.fractalMode);
-    gl.uniform1i(uniforms.uIterations, Math.round(p.iterations));
-    setUniform1f('uPower', p.power);
-    setUniform1f('uBailout', p.bailout);
-    setUniform1f('uFold', p.fold);
-    setUniform1f('uLacunarity', p.lacunarity);
-    setUniform1f('uFractalScale', p.fractalScale);
-    setUniform1f('uSilhouetteLock', p.silhouetteLock);
-    setUniform1f('uSilhouetteSoftness', p.silhouetteSoftness);
-    setUniform1f('uShapeThreshold', p.shapeThreshold);
-    setUniform1f('uEvolveSpeed', p.evolveSpeed);
-    setUniform1f('uInternalRotation', p.internalRotation);
-    setUniform1f('uWritheAmount', p.writheAmount);
-    setUniform1f('uWritheScale', p.writheScale);
-    setUniform1f('uWritheSpeed', p.writheSpeed);
-    setUniform1f('uSliceSpeed', p.sliceSpeed);
-    setUniform1f('uParameterOrbit', p.parameterOrbit);
-    setUniform1f('uBreathe', p.breathe);
-    setUniform1f('uContourDensity', p.contourDensity);
-    setUniform1f('uContourStrength', p.contourStrength);
-    setUniform1f('uGlow', p.glow);
-    setUniform1f('uRecoveredMix', p.recoveredMix);
-    setUniform1f('uTextureScale', p.textureScale);
-    setUniform1f('uTextureFlow', p.textureFlow);
-    setUniform1f('uGrain', p.grain);
-    setUniform1f('uChromatic', p.chromatic);
-    setUniform1f('uBanding', p.banding);
-    setUniform1f('uPalettePhase', p.palettePhase);
-    setUniform1f('uPaletteSpeed', p.paletteSpeed);
-    setUniform1f('uSaturation', p.saturation);
-    setUniform1f('uContrast', p.contrast);
-    setUniform1f('uExposure', p.exposure);
-    setUniform1f('uGamma', p.gamma);
-    gl.uniform1i(uniforms.uDetail, 0);
+  function startExpedition() {
+    rig.startExpedition(authoring.id,{duration:authoring.duration,intensity:authoring.intensity});
+    changed(); status('route started · '+Navigation.expeditionById(authoring.id).name+(rig.paused?' · press RESUME to travel':''));
   }
-
-  function lerp(a, b, t) {
-    return a + (b - a) * t;
+  function updateAuthoring() {
+    calmMotion=false; syncTransport();
+    authoring.duration=Math.max(30,Math.min(3600,numeric(els.expeditionDuration.value,authoring.duration)));
+    authoring.intensity=Math.max(0,Math.min(2,numeric(els.expeditionStrength.value,authoring.intensity)));
+    if (rig.expedition.id===authoring.id&&['running','complete'].includes(rig.expedition.status)) {
+      rig.configureExpedition({duration:authoring.duration,intensity:authoring.intensity});
+    }
+    syncAuthoring(); changed();
   }
-
-  let fpsFrames = 0;
-  let fpsStart = performance.now();
-
+  function seekExpedition(value) {
+    if (!['running','complete'].includes(rig.expedition.status)) return;
+    rig.seekExpedition(numeric(value,rig.expedition.elapsed)); changed();
+  }
+  function fullscreen() {
+    const promise=document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();
+    promise?.catch(error=>status('Fullscreen unavailable · '+error.message));
+  }
+  function resize() {
+    renderer.resize(canvas.clientWidth,canvas.clientHeight,Math.min(window.devicePixelRatio||1,2));
+  }
+  function draw(options={}) {
+    if (options.width!==undefined&&options.height!==undefined) renderer.resize(options.width,options.height,1,1);
+    else resize();
+    renderer.render(state,options.pose||rig.pose(pose),options.time===undefined?rig.simTime:options.time,
+      {debug:options.debug||0,finish:options.finish===true});
+    dirty=false;
+    return options.diagnostics === false ? undefined : renderer.diagnostics();
+  }
+  function updateReadouts(now,force=false) {
+    if (!force&&now-uiTimestamp<250) return; uiTimestamp=now;
+    const current=rig.pose(pose),scale=Geometry.scaleInfo(state.fractalMode,current.logZoom,state.params.lacunarity,renderer.quality.mode==='reference');
+    const d=renderer.diagnostics();
+    els.fpsReadout.textContent=rig.paused?'paused':d.achievedFPS===null?'warming up':d.achievedFPS.toFixed(1)+' RAF draws/s';
+    els.zoomReadout.textContent='depth 2^'+current.logZoom.toFixed(3)+(rig.locked?' · CAMERA LOCKED':'')+(scale.depthLimited?' · DEPTH LIMIT — FRAME FAMILY to return':'');
+    els.modeReadout.textContent=Explorer.FRACTAL_MODES[state.fractalMode]+' · '+Explorer.CAMERA_MODES[state.cameraMode];
+    els.silhouetteReadout.textContent='Boundary lock '+Math.round(state.params.silhouetteLock*100)+'% · '+(rig.locked?'camera held':'camera free')+' · '+scale.policy;
+    const route=Navigation.expeditionById(rig.expedition.id);
+    const t=rig.expedition;
+    for (const element of [els.expeditionSeek,els.expeditionSeekNumber]) {
+      element.max=String(t.duration); element.disabled=!['running','complete'].includes(t.status);
+      if (document.activeElement!==element) element.value=String(Number(t.elapsed.toFixed(2)));
+    }
+    els.expeditionReadout.textContent=t.status==='idle'?'Choose a route and start it explicitly. Your preset remains selected.':
+      route.name+' · '+t.status+' · '+t.elapsed.toFixed(1)+' / '+t.duration+' s'+(rig.locked?' · camera lock holds the route':'')+(rig.paused?' · paused':'');
+    const ms=(window)=>window.count?window.p50.toFixed(2)+' / '+window.p95.toFixed(2)+' / '+window.p99.toFixed(2)+' ms':'no samples';
+    els.diagnosticsReadout.textContent=[
+      d.width+' × '+d.height+' · '+d.effectiveSamples+' sample(s) · scale '+d.quality.resolutionScale,
+      'submission cadence p50/p95/p99: '+ms(d.frameIntervals),
+      'CPU submission p50/p95/p99: '+ms(d.cpuSubmission),
+      'GPU draw p50/p95/p99: '+(d.device.gpuTimer?ms(d.gpuDraw):'timer unavailable'),
+      'compile/link: '+(d.compileHistory.at(-1)?.milliseconds.toFixed(2)||'—')+' ms',
+      'programs '+d.resources.programs+' · textures '+d.resources.textures+' · query objects '+d.resources.timerQueries,
+      'renderer: '+d.device.renderer,
+      'world '+rig.simTime.toFixed(2)+' s · camera '+rig.cameraTime.toFixed(2)+' s',
+      'suspension gaps ignored: '+clock.discontinuities,
+      'scale: '+scale.policy+(scale.period?' · period '+scale.period.toFixed(4)+' octaves':' · limit ±'+scale.depthLimit),
+      'geometry iteration cap: '+Geometry.FAMILIES[state.fractalMode].iterationCap,
+      d.quality.mode==='reference'?'Original shader; original modulo seams and animated grain remain.':'Stable material; explicit sample count and resolution.'
+    ].join('\n');
+  }
   function frame(now) {
-    resize();
-    const dt = Math.min(0.05, Math.max(0.0001, (now - lastNow) / 1000));
-    lastNow = now;
-    if (!paused) simTime += dt;
-
-    if (!cameraLocked) {
-      const desired = Explorer.cameraSample(state, simTime, manual);
-      const response = 1 - Math.exp(-dt * Math.max(0.2, state.params.cameraLag));
-      smoothCamera = {
-        x: lerp(smoothCamera.x, desired.x, response),
-        y: lerp(smoothCamera.y, desired.y, response),
-        logZoom: lerp(smoothCamera.logZoom, desired.logZoom, response)
-      };
+    const step=clock.tick(now,{hidden:document.hidden});
+    if (renderer.lost||renderFailed||document.hidden) clock.reset();
+    else {
+      rig.advance(step.dt);
+      if (!rig.paused||dirty) {
+        try { renderer.markFrame(now); draw(playbackDraw); } catch (error) { fail(error); }
+      }
+      updateReadouts(now);
     }
-
-    gl.useProgram(program);
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, texture);
-    sendUniforms(smoothCamera);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-
-    fpsFrames += 1;
-    if (now - fpsStart >= 600) {
-      const fps = fpsFrames * 1000 / (now - fpsStart);
-      fpsFrames = 0;
-      fpsStart = now;
-      els.fps.textContent = fps.toFixed(1) + ' fps';
-    }
-    els.zoom.textContent = 'zoom 2^' + smoothCamera.logZoom.toFixed(2) + (cameraLocked ? ' · LOCKED' : '');
-    els.mode.textContent = Explorer.FRACTAL_MODES[state.fractalMode] + ' · ' + Explorer.CAMERA_MODES[state.cameraMode];
-    requestAnimationFrame(frame);
+    if (!testMode) requestAnimationFrame(frame);
   }
+  function guarded(fn) { return event=>{try{fn(event);}catch(error){status(error.message);}}; }
 
   buildControls();
-
-  els.preset.addEventListener('change', () => applyPreset(els.preset.value));
-  els.fractal.addEventListener('change', () => {
-    state.fractalMode = Number(els.fractal.value);
-    els.status.textContent = Explorer.FRACTAL_MODES[state.fractalMode];
+  els.preset.addEventListener('change',()=>applyPreset(Number(els.preset.value)));
+  els.fractalMode.addEventListener('change',()=>{
+    state.fractalMode=Number(els.fractalMode.value);
+    if (state.fractalMode>=6&&renderer.quality.mode==='reference') renderer.setQuality({mode:'stable'});
+    syncSelectors(); syncQuality(); changed(); status(Geometry.FAMILIES[state.fractalMode].label);
   });
-  els.camera.addEventListener('change', () => {
-    state.cameraMode = Number(els.camera.value);
-    els.status.textContent = Explorer.CAMERA_MODES[state.cameraMode];
+  els.cameraMode.addEventListener('change',()=>{
+    state.cameraMode=Number(els.cameraMode.value); rig.reconfigure(state); syncSelectors(); changed();
   });
-  els.recovered.addEventListener('change', () => {
-    state.recoveredScene = Number(els.recovered.value);
-    buildRecoveredTexture(state.recoveredScene);
+  els.recoveredScene.addEventListener('change',()=>{
+    state.recoveredScene=Number(els.recoveredScene.value); buildRecoveredTexture(state.recoveredScene); status('recovered material '+state.recoveredScene);
   });
-  els.textureFile.addEventListener('change', event => uploadImage(event.target.files && event.target.files[0]));
-  els.restoreRecovered.addEventListener('click', () => buildRecoveredTexture(state.recoveredScene));
-
-  els.pause.addEventListener('click', () => {
-    paused = !paused;
-    updatePauseButton();
+  els.textureFile.addEventListener('change',event=>{const file=event.target.files?.[0];event.target.value='';uploadImage(file);});
+  els.restoreRecoveredButton.addEventListener('click',()=>{buildRecoveredTexture(state.recoveredScene);status('recovered material restored');});
+  els.pauseButton.addEventListener('click',togglePause);
+  els.stepButton.addEventListener('click',()=>{rig.setPaused(true);rig.step(1/60);clock.reset();syncTransport();changed();status('advanced exactly 1/60 second');});
+  els.cameraLockButton.addEventListener('click',()=>toggleCameraLock());
+  els.saveButton.addEventListener('click',saveState);
+  els.recenterButton.addEventListener('click',()=>{rig.recenter();changed();status('manual steering offsets cleared');});
+  els.resetButton.addEventListener('click',()=>applyPreset(state.presetIndex));
+  els.frameFamilyButton.addEventListener('click',frameFamily);
+  els.shotButton.addEventListener('click',guarded(()=>{
+    draw();
+    const link=document.createElement('a'); link.download='lineimation-'+Explorer.PRESETS[state.presetIndex].id+'.png';
+    link.href=canvas.toDataURL('image/png'); link.click(); status('PNG exported at '+canvas.width+' × '+canvas.height);
+  }));
+  els.fullscreenButton.addEventListener('click',fullscreen);
+  els.renderMode.addEventListener('change',guarded(()=>setQuality({mode:els.renderMode.value})));
+  els.materialMode.addEventListener('change',guarded(()=>setQuality({material:els.materialMode.value})));
+  els.renderSamples.addEventListener('change',guarded(()=>setQuality({samples:Number(els.renderSamples.value)})));
+  els.scaleRange.addEventListener('input',()=>setQuality({resolutionScale:Number(els.scaleRange.value)}));
+  enterCommits(els.scaleNumber,value=>setQuality({resolutionScale:numeric(value,renderer.quality.resolutionScale)}),syncQuality);
+  els.reducedMotionButton.addEventListener('click',applyCalmMotion);
+  els.exportProfileButton.addEventListener('click',()=>download('lineimation-'+Explorer.PRESETS[state.presetIndex].id+'.json','application/json',JSON.stringify(snapshot(),null,2)));
+  els.importProfileFile.addEventListener('change',async event=>{
+    const file=event.target.files?.[0]; if (!file) return;
+    try {
+      if (file.size>Session.MAX_PROFILE_BYTES) throw new RangeError('Profile exceeds 512 KiB.');
+      restoreProfile(await file.text());
+    } catch (error) { status('Profile was not loaded · '+error.message); }
+    finally { event.target.value=''; }
   });
-  els.cameraLock.addEventListener('click', () => toggleCameraLock());
-  els.save.addEventListener('click', saveState);
-  els.recenter.addEventListener('click', () => {
-    manual.x = manual.y = manual.zoom = 0;
-    smoothCamera = Explorer.cameraSample(state, simTime, manual);
+  els.expeditionSelect.addEventListener('change',()=>{
+    const route=Navigation.expeditionById(els.expeditionSelect.value);
+    authoring={id:route.id,duration:route.duration,intensity:1}; calmMotion=false; syncAuthoring(); syncTransport();
+    status('selected route · '+route.name+' · START ROUTE begins it');
   });
-  els.reset.addEventListener('click', () => applyPreset(state.presetIndex));
-  els.shot.addEventListener('click', () => {
-    const link = document.createElement('a');
-    link.download = 'lineimation-fractal-' + Date.now() + '.png';
-    link.href = canvas.toDataURL('image/png');
-    link.click();
+  enterCommits(els.expeditionDuration,updateAuthoring,syncAuthoring);
+  enterCommits(els.expeditionStrength,updateAuthoring,syncAuthoring);
+  els.expeditionStartButton.addEventListener('click',guarded(startExpedition));
+  els.expeditionStopButton.addEventListener('click',()=>{rig.stopExpedition();changed();status('route stopped · gentle return to the selected camera behavior');});
+  els.expeditionSeek.addEventListener('input',()=>seekExpedition(els.expeditionSeek.value));
+  enterCommits(els.expeditionSeekNumber,seekExpedition,()=>{els.expeditionSeekNumber.value=String(rig.expedition.elapsed);});
+  canvas.addEventListener('pointerdown',event=>{
+    dragging={id:event.pointerId,x:event.clientX,y:event.clientY}; canvas.setPointerCapture(event.pointerId);
   });
-
-  canvas.addEventListener('pointerdown', event => {
-    dragging = true;
-    dragX = event.clientX;
-    dragY = event.clientY;
-    canvas.setPointerCapture(event.pointerId);
+  canvas.addEventListener('pointermove',event=>{
+    if (!dragging||dragging.id!==event.pointerId) return;
+    const dx=event.clientX-dragging.x,dy=event.clientY-dragging.y;
+    dragging.x=event.clientX;dragging.y=event.clientY;
+    const current=rig.pose(pose),scale=Geometry.scaleInfo(state.fractalMode,current.logZoom,state.params.lacunarity,renderer.quality.mode==='reference');
+    rig.panPixels(dx,dy,canvas.clientHeight,scale.worldPerScreen); changed();
   });
-  canvas.addEventListener('pointermove', event => {
-    if (!dragging) return;
-    const dx = event.clientX - dragX;
-    const dy = event.clientY - dragY;
-    dragX = event.clientX;
-    dragY = event.clientY;
-    const scale = Math.pow(2, -Math.min(20, Math.max(-20, smoothCamera.logZoom)));
-    const worldX = dx / Math.max(1, canvas.clientHeight) * scale * 2.2;
-    const worldY = dy / Math.max(1, canvas.clientHeight) * scale * 2.2;
-    manual.x -= worldX;
-    manual.y += worldY;
-    if (cameraLocked) {
-      smoothCamera.x -= worldX;
-      smoothCamera.y += worldY;
-    }
-  });
-  canvas.addEventListener('pointerup', event => {
-    dragging = false;
-    canvas.releasePointerCapture?.(event.pointerId);
-  });
-  canvas.addEventListener('pointercancel', () => dragging = false);
-  canvas.addEventListener('wheel', event => {
+  function endDrag(event) {
+    if (dragging?.id!==event.pointerId) return;
+    dragging=null;
+    if (canvas.hasPointerCapture?.(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
+  }
+  canvas.addEventListener('pointerup',endDrag);
+  canvas.addEventListener('pointercancel',endDrag);
+  canvas.addEventListener('lostpointercapture',()=>{dragging=null;});
+  canvas.addEventListener('wheel',event=>{
     event.preventDefault();
-    const delta = -event.deltaY * 0.0025;
-    manual.zoom += delta;
-    if (cameraLocked) smoothCamera.logZoom += delta;
-  }, { passive: false });
-
-  window.addEventListener('keydown', event => {
-    const tag = event.target && event.target.tagName;
-    const editing = tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA';
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') {
-      event.preventDefault();
-      saveState();
-      return;
-    }
-    if (editing) return;
-    if (event.code === 'Space') {
-      event.preventDefault();
-      paused = !paused;
-      updatePauseButton();
-    } else if (event.key.toLowerCase() === 'l') {
-      toggleCameraLock();
-    } else if (event.key.toLowerCase() === 'r') {
-      applyPreset(state.presetIndex);
-    } else if (event.key.toLowerCase() === 'h') {
-      hiddenUi = !hiddenUi;
-      document.body.classList.toggle('uiHidden', hiddenUi);
-    } else if (event.key.toLowerCase() === 'f') {
-      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
-      else document.exitFullscreen?.();
-    }
+    const unit=event.deltaMode===1?16:event.deltaMode===2?canvas.clientHeight:1;
+    rig.zoom(-event.deltaY*unit*.0025);changed();
+  },{passive:false});
+  window.addEventListener('keydown',event=>{
+    const editing=['INPUT','SELECT','TEXTAREA'].includes(event.target?.tagName);
+    if ((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='s') {event.preventDefault();saveState();return;}
+    if (editing||event.repeat||event.ctrlKey||event.metaKey||event.altKey) return;
+    if (event.code==='Space') {event.preventDefault();togglePause();}
+    else if (event.key.toLowerCase()==='l') toggleCameraLock();
+    else if (event.key.toLowerCase()==='r') applyPreset(state.presetIndex);
+    else if (event.key.toLowerCase()==='h') {hiddenUi=!hiddenUi;document.body.classList.toggle('uiHidden',hiddenUi);changed();}
+    else if (event.key.toLowerCase()==='f') fullscreen();
+    else if (event.key==='.') {rig.setPaused(true);rig.step(1/60);syncTransport();changed();}
   });
+  window.addEventListener('resize',()=>{clock.reset();renderer.resetFrameClock();dirty=true;});
+  document.addEventListener('visibilitychange',()=>{clock.reset();renderer.resetFrameClock();dragging=null;dirty=true;});
+  document.addEventListener('fullscreenchange',()=>{clock.reset();dirty=true;});
+  window.addEventListener('pagehide',event=>{clock.reset();if(!event.persisted)renderer.dispose();});
+  window.addEventListener('pageshow',event=>{if(event.persisted){clock.reset();renderer.resetFrameClock();dirty=true;}});
 
-  window.addEventListener('resize', () => resize(true));
-  canvas.addEventListener('webglcontextlost', event => {
-    event.preventDefault();
-    fatal.textContent = 'WebGL context lost. Reload to rebuild the fractal renderer.';
-    fatal.classList.remove('hidden');
-  });
-
-  if (!restoreSavedState()) applyPreset(0);
-  resize(true);
-  gl.useProgram(program);
-  lastNow = performance.now();
-  requestAnimationFrame(frame);
+  const restored=restoreSavedState();
+  if (!restored) {
+    const initialStatus=lastStatus;
+    applyPreset(DEFAULT_PRESET);
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) applyCalmMotion();
+    if (initialStatus) status(initialStatus+' · loaded default expedition');
+  }
+  syncAll(); clock.reset();
+  if (testMode) {
+    window.LineimationTest=Object.freeze({
+      get state(){return state;},get rig(){return rig;},get renderer(){return renderer;},get clock(){return clock;},
+      applyPreset,frameFamily,draw,snapshot,restore:restoreProfile,setParameter:commitParameter,setQuality,
+      advance(delta){rig.advance(delta);dirty=true;return rig.pose();},
+      tick(now){frame(now);return {time:rig.simTime,pose:rig.pose()};},
+      setCameraLock:toggleCameraLock,setPaused(value){rig.setPaused(value);syncTransport();dirty=true;},
+      startExpedition,stopExpedition(){rig.stopExpedition();dirty=true;},save:saveState,
+      recoveredCacheSize(){return recoveredCache.size;}
+    });
+    draw(); updateReadouts(performance.now(),true);
+  } else requestAnimationFrame(frame);
 })();

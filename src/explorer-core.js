@@ -1,8 +1,10 @@
 (function (root, factory) {
-  const api = factory();
+  const api = typeof module === 'object' && module.exports
+    ? factory(require('./geometry.js'), require('./collection.js'))
+    : factory(root.LineimationGeometry, root.LineimationCollection);
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.LineimationExplorer = api;
-})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (Geometry, Collection) {
   'use strict';
 
   const GROUP_SPECS = Object.freeze({
@@ -14,21 +16,21 @@
   });
 
   const PARAMETER_SPECS = Object.freeze({
-    zoomRate: spec('camera', 'Infinite zoom rate', -2.5, 2.5, 0.01, 2, 0),
+    zoomRate: spec('camera', 'Zoom rate · octaves/s', -2.5, 2.5, 0.0001, 4, 0),
     zoomBase: spec('camera', 'Zoom depth', -12, 12, 0.01, 2, 0),
     centerX: spec('camera', 'Center X', -2.5, 2.5, 0.001, 3, 0),
     centerY: spec('camera', 'Center Y', -2.0, 2.0, 0.001, 3, 0),
-    panSpeed: spec('camera', 'Flight speed', 0, 2.5, 0.01, 2, 0),
+    panSpeed: spec('camera', 'Flight speed', 0, 2.5, 0.0001, 4, 0),
     orbitRadius: spec('camera', 'Orbit radius', 0, 1.5, 0.005, 3, 0),
-    orbitSpeed: spec('camera', 'Orbit speed', -3, 3, 0.01, 2, 0),
+    orbitSpeed: spec('camera', 'Orbit speed', -3, 3, 0.001, 3, 0),
     cameraLag: spec('camera', 'Camera smoothing', 0.2, 20, 0.1, 1, 0),
 
-    evolveSpeed: spec('evolution', 'Evolution speed', 0, 4, 0.01, 2, 0),
-    internalRotation: spec('evolution', 'Internal rotation', -5, 5, 0.01, 2, 0),
+    evolveSpeed: spec('evolution', 'Evolution speed', 0, 4, 0.001, 3, 0),
+    internalRotation: spec('evolution', 'Internal rotation', -5, 5, 0.001, 3, 0),
     writheAmount: spec('evolution', 'Writhe amount', 0, 2.5, 0.01, 2, 0),
     writheScale: spec('evolution', 'Writhe scale', 0.1, 12, 0.01, 2, 0),
-    writheSpeed: spec('evolution', 'Writhe speed', 0, 5, 0.01, 2, 0),
-    sliceSpeed: spec('evolution', 'Slice drift', -4, 4, 0.01, 2, 0),
+    writheSpeed: spec('evolution', 'Writhe speed', 0, 5, 0.001, 3, 0),
+    sliceSpeed: spec('evolution', 'Slice drift', -4, 4, 0.001, 3, 0),
     parameterOrbit: spec('evolution', 'Parameter orbit', 0, 1.5, 0.01, 2, 0),
     breathe: spec('evolution', 'Breathing', 0, 1.5, 0.01, 2, 0),
 
@@ -53,21 +55,15 @@
     banding: spec('shader', 'Horizontal banding', 0, 1.5, 0.01, 2, 0),
 
     palettePhase: spec('colour', 'Palette phase', -2, 2, 0.01, 2, 0),
-    paletteSpeed: spec('colour', 'Palette motion', -2, 2, 0.01, 2, 0),
+    paletteSpeed: spec('colour', 'Palette motion', -2, 2, 0.001, 3, 0),
     saturation: spec('colour', 'Saturation', 0, 2.5, 0.01, 2, 1),
     contrast: spec('colour', 'Contrast', 0.4, 2.5, 0.01, 2, 1),
     exposure: spec('colour', 'Exposure', 0.2, 3, 0.01, 2, 1),
     gamma: spec('colour', 'Gamma', 0.5, 2.2, 0.01, 2, 1)
   });
 
-  const FRACTAL_MODES = Object.freeze([
-    'Recursive bloom field',
-    'Julia flow',
-    'Mandelbrot orbit',
-    'Tricorn',
-    'Burning ship',
-    'Folded lattice IFS'
-  ]);
+  const FAMILY_SPECS = Geometry.FAMILIES;
+  const FRACTAL_MODES = Object.freeze(FAMILY_SPECS.map(family => family.label));
 
   const CAMERA_MODES = Object.freeze([
     'Infinite in',
@@ -135,7 +131,8 @@
       iterations: 78, power: 2, bailout: 18, fold: 0.2, lacunarity: 2.0, fractalScale: 1, silhouetteLock: 0.78, silhouetteSoftness: 0.025, shapeThreshold: 0.6,
       contourDensity: 66, contourStrength: 0.54, glow: 1.45, recoveredMix: 0.26, textureScale: 4.7, textureFlow: -0.2, grain: 0.2, chromatic: 0.009, banding: 0.16,
       palettePhase: -0.4, paletteSpeed: 0.09, saturation: 1.38, contrast: 1.16, exposure: 1.12, gamma: 0.95
-    })
+    }),
+    ...Collection.PRESETS
   ]);
 
   function spec(group, label, min, max, step, digits, neutral, integer = false) {
@@ -143,17 +140,27 @@
   }
 
   function preset(name, fractalMode, cameraMode, recoveredScene, params) {
-    return Object.freeze({ name, fractalMode, cameraMode, recoveredScene, params: Object.freeze(params) });
+    const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-v1';
+    return Object.freeze({ id, name, fractalMode, cameraMode, recoveredScene, collection: 'Original collection', params: Object.freeze(params) });
   }
 
   function clamp(value, min, max) {
     return Math.max(min, Math.min(max, value));
   }
 
-  function normalizeParameter(key, value) {
+  function finite(value, fallback = 0) {
+    const n = value === null || value === '' ? NaN : Number(value);
+    return Number.isFinite(n) ? n : fallback;
+  }
+
+  function indexOf(value, max, fallback = 0) {
+    return clamp(Math.trunc(finite(value, fallback)), 0, max);
+  }
+
+  function normalizeParameter(key, value, fallback) {
+    if (!Object.prototype.hasOwnProperty.call(PARAMETER_SPECS, key)) throw new RangeError('Unknown explorer parameter: ' + key);
     const spec = PARAMETER_SPECS[key];
-    if (!spec) throw new RangeError('Unknown explorer parameter: ' + key);
-    let normalized = clamp(Number(value), spec.min, spec.max);
+    let normalized = clamp(finite(value, finite(fallback, spec.neutral)), spec.min, spec.max);
     if (spec.integer) normalized = Math.round(normalized);
     return normalized;
   }
@@ -171,7 +178,7 @@
     }
 
     applyPreset(index) {
-      const id = clamp(Math.trunc(index), 0, PRESETS.length - 1);
+      const id = indexOf(index, PRESETS.length - 1);
       const preset = PRESETS[id];
       this.presetIndex = id;
       this.fractalMode = preset.fractalMode;
@@ -191,7 +198,7 @@
     }
 
     captureGroupBaseline(group) {
-      if (!GROUP_SPECS[group]) throw new RangeError('Unknown explorer group: ' + group);
+      if (!Object.prototype.hasOwnProperty.call(GROUP_SPECS, group)) throw new RangeError('Unknown explorer group: ' + group);
       const baseline = {};
       for (const [key, spec] of Object.entries(PARAMETER_SPECS)) {
         if (spec.group === group) baseline[key] = this.params[key];
@@ -201,7 +208,7 @@
     }
 
     setParameter(key, value, rebase = false) {
-      this.params[key] = normalizeParameter(key, value);
+      this.params[key] = normalizeParameter(key, value, this.params[key]);
       if (rebase) {
         const group = PARAMETER_SPECS[key].group;
         this.captureGroupBaseline(group);
@@ -211,9 +218,9 @@
     }
 
     applyGroupMacro(group, factor) {
+      if (!Object.prototype.hasOwnProperty.call(GROUP_SPECS, group)) throw new RangeError('Unknown explorer group: ' + group);
       const groupSpec = GROUP_SPECS[group];
-      if (!groupSpec) throw new RangeError('Unknown explorer group: ' + group);
-      const amount = clamp(Number(factor), groupSpec.min, groupSpec.max);
+      const amount = clamp(finite(factor, this.groupFactors[group] ?? 1), groupSpec.min, groupSpec.max);
       const baseline = this.groupBaselines[group] || this.captureGroupBaseline(group);
       this.groupFactors[group] = amount;
       for (const [key, base] of Object.entries(baseline)) {
@@ -225,42 +232,42 @@
     }
 
     restore(snapshot) {
-      if (!snapshot || typeof snapshot !== 'object') throw new TypeError('Explorer snapshot must be an object.');
-      this.applyPreset(snapshot.presetIndex ?? 0);
-      this.fractalMode = clamp(Math.trunc(Number(snapshot.fractalMode ?? this.fractalMode)), 0, FRACTAL_MODES.length - 1);
-      this.cameraMode = clamp(Math.trunc(Number(snapshot.cameraMode ?? this.cameraMode)), 0, CAMERA_MODES.length - 1);
-      this.recoveredScene = Math.max(0, Math.trunc(Number(snapshot.recoveredScene ?? this.recoveredScene)));
-
+      if (!snapshot || typeof snapshot !== 'object' || Array.isArray(snapshot)) throw new TypeError('Explorer snapshot must be an object.');
+      if (snapshot.version !== undefined && snapshot.version !== 1 && snapshot.version !== 2) throw new RangeError('Unsupported explorer snapshot version.');
+      let presetIndex = indexOf(snapshot.presetIndex, PRESETS.length - 1);
+      if (snapshot.presetId !== undefined) {
+        presetIndex = PRESETS.findIndex(preset => preset.id === snapshot.presetId);
+        if (presetIndex < 0) throw new RangeError('Unknown preset identifier: ' + snapshot.presetId);
+      }
+      const next = new ExplorerState(presetIndex);
+      next.fractalMode = indexOf(snapshot.fractalMode, FRACTAL_MODES.length - 1, next.fractalMode);
+      if (snapshot.familyId !== undefined) {
+        const family = Geometry.familyById(snapshot.familyId);
+        if (!family) throw new RangeError('Unknown geometry identifier: ' + snapshot.familyId);
+        next.fractalMode = family.index;
+      }
+      next.cameraMode = indexOf(snapshot.cameraMode, CAMERA_MODES.length - 1, next.cameraMode);
+      next.recoveredScene = indexOf(snapshot.recoveredScene, 27, next.recoveredScene);
       if (snapshot.params && typeof snapshot.params === 'object') {
         for (const key of Object.keys(PARAMETER_SPECS)) {
-          if (Object.prototype.hasOwnProperty.call(snapshot.params, key)) {
-            this.params[key] = normalizeParameter(key, snapshot.params[key]);
-          }
+          if (Object.prototype.hasOwnProperty.call(snapshot.params, key)) next.params[key] = normalizeParameter(key, snapshot.params[key], next.params[key]);
         }
       }
-
-      this.groupBaselines = {};
-      if (snapshot.groupBaselines && typeof snapshot.groupBaselines === 'object') {
-        for (const group of Object.keys(GROUP_SPECS)) {
-          const incoming = snapshot.groupBaselines[group];
-          if (!incoming || typeof incoming !== 'object') continue;
-          const baseline = {};
-          for (const [key, spec] of Object.entries(PARAMETER_SPECS)) {
-            if (spec.group !== group || !Object.prototype.hasOwnProperty.call(incoming, key)) continue;
-            baseline[key] = normalizeParameter(key, incoming[key]);
-          }
-          if (Object.keys(baseline).length) this.groupBaselines[group] = baseline;
-        }
-      }
-
       for (const group of Object.keys(GROUP_SPECS)) {
-        if (!this.groupBaselines[group]) this.captureGroupBaseline(group);
         const spec = GROUP_SPECS[group];
-        const factor = snapshot.groupFactors && Object.prototype.hasOwnProperty.call(snapshot.groupFactors, group)
-          ? Number(snapshot.groupFactors[group])
-          : 1;
-        this.groupFactors[group] = clamp(Number.isFinite(factor) ? factor : 1, spec.min, spec.max);
+        const factor = clamp(finite(snapshot.groupFactors && snapshot.groupFactors[group], 1), spec.min, spec.max);
+        next.groupFactors[group] = factor;
+        const incoming = snapshot.groupBaselines && snapshot.groupBaselines[group];
+        const baseline = {};
+        for (const [key, parameter] of Object.entries(PARAMETER_SPECS)) {
+          if (parameter.group !== group) continue;
+          const inferred = parameter.neutral + (next.params[key] - parameter.neutral) / factor;
+          baseline[key] = normalizeParameter(key, incoming && Object.prototype.hasOwnProperty.call(incoming, key) ? incoming[key] : inferred, inferred);
+        }
+        next.groupBaselines[group] = baseline;
       }
+      // Validate a complete candidate before replacing the live state.
+      Object.assign(this, next);
       return this.snapshot();
     }
 
@@ -270,6 +277,9 @@
         groupBaselines[group] = Object.freeze({ ...baseline });
       }
       return Object.freeze({
+        version: 2,
+        presetId: PRESETS[this.presetIndex].id,
+        familyId: FAMILY_SPECS[this.fractalMode].id,
         presetIndex: this.presetIndex,
         fractalMode: this.fractalMode,
         cameraMode: this.cameraMode,
@@ -282,11 +292,12 @@
   }
 
   function cameraSample(state, time, manual = {}) {
-    const p = state.params;
-    const t = Number(time) || 0;
-    const manualX = Number(manual.x) || 0;
-    const manualY = Number(manual.y) || 0;
-    const manualZoom = Number(manual.zoom) || 0;
+    const p = {};
+    for (const key of Object.keys(PARAMETER_SPECS)) p[key] = normalizeParameter(key, state?.params?.[key]);
+    const t = clamp(finite(time), 0, Math.pow(2, 40));
+    const manualX = clamp(finite(manual?.x), -Math.pow(2, 40), Math.pow(2, 40));
+    const manualY = clamp(finite(manual?.y), -Math.pow(2, 40), Math.pow(2, 40));
+    const manualZoom = clamp(finite(manual?.zoom), -Math.pow(2, 40), Math.pow(2, 40));
     let zoomRate = p.zoomRate;
     let x = p.centerX + manualX;
     let y = p.centerY + manualY;
@@ -324,6 +335,7 @@
     GROUP_SPECS,
     PARAMETER_SPECS,
     FRACTAL_MODES,
+    FAMILY_SPECS,
     CAMERA_MODES,
     PRESETS,
     ExplorerState,

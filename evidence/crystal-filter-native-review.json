@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "decision": "Rejected for production; current Crystal Fold geometry and material remain unchanged.",
+  "evidenceKind": "Actual native GLES 3 on surfaceless Mesa llvmpipe (LLVM 19.1.7, 256 bits), not browser WebGL or physical GPU qualification.",
+  "fixture": {
+    "presetId": "mineral-cathedral-v1",
+    "width": 640,
+    "height": 360,
+    "worldTime": 12,
+    "pose": {
+      "x": 0.1732847772887527,
+      "y": 0.123542238957778,
+      "logZoom": -0.7
+    },
+    "parameters": {
+      "zoomRate": 0,
+      "zoomBase": -0.7,
+      "centerX": 0,
+      "centerY": 0,
+      "panSpeed": 0.08,
+      "orbitRadius": 0.18,
+      "orbitSpeed": 0.08,
+      "cameraLag": 6,
+      "evolveSpeed": 0.35,
+      "internalRotation": 0.12,
+      "writheAmount": 0.12,
+      "writheScale": 3.2,
+      "writheSpeed": 0.22,
+      "sliceSpeed": 0.16,
+      "parameterOrbit": 0.12,
+      "breathe": 0.06,
+      "iterations": 20,
+      "power": 2.8,
+      "bailout": 12,
+      "fold": 0.9,
+      "lacunarity": 2.65,
+      "fractalScale": 1.2,
+      "silhouetteLock": 0,
+      "silhouetteSoftness": 0.045,
+      "shapeThreshold": 0.66,
+      "contourDensity": 28,
+      "contourStrength": 0.22,
+      "glow": 0.95,
+      "recoveredMix": 0,
+      "textureScale": 2.4,
+      "textureFlow": 0.06,
+      "grain": 0,
+      "chromatic": 0.002,
+      "banding": 0,
+      "palettePhase": 0.35,
+      "paletteSpeed": 0.012,
+      "saturation": 1.16,
+      "contrast": 1.25,
+      "exposure": 1,
+      "gamma": 1.05
+    }
+  },
+  "baselineShaderSha256": "625d586ab74682353745375e6cb726a0b7325596a7631653881cf0526fbb7ba5",
+  "fourSampleShaderSha256": "c960d65ac7d68edc7e6c52c89de56d1b5009d31f77f21412eb8f00e4261e7b68",
+  "sixteenSampleShaderSha256": "990b56f088b7ca56641094eddf68e44c330f733b4147668cf6c55815aab631e7",
+  "sourceCaveat": "Original native preview did not pin a root commit; exact fragment SHA256s were recorded. Reproduction regenerates from the supplied source checkout and records its hashes.",
+  "method": "materialPixel=sqrt(dot(dFdx(original),dFdx(original))+dot(dFdy(original),dFdy(original))); footprint=min(64, derivative*materialPixel*strength); width=sqrt(0.25+footprint^2/12); orbit += weight*(0.5/width)*exp(-abs(length(q)-1.4)/width). Recurrence q, derivative, distance, score and mask are unchanged.",
+  "comparisonUnits": "Mean absolute RGB channel error in 8-bit encoded output; alpha excluded. Spatial sample references are limited quadrature, not exact integration.",
+  "baseline": {
+    "mean": 44.15858506944444,
+    "maeTo4x": 1.707683738425926,
+    "maeTo16x": 1.610289351851852
+  },
+  "fourSamples": {
+    "mean": 44.15691984953704,
+    "maeTo16x": 0.6851171875
+  },
+  "widenedTrap": [
+    {
+      "strength": 0.015625,
+      "mean": 44.81676359953704,
+      "maeTo4x": 1.8672424768518519,
+      "maeTo16x": 1.7831640625,
+      "shaderSha256": "794e4ac819c455092a377cd263b48fd46d5703ace5d396d42a4b379b306206db"
+    },
+    {
+      "strength": 0.03125,
+      "mean": 44.96376591435185,
+      "maeTo4x": 1.9155034722222222,
+      "maeTo16x": 1.8350969328703703,
+      "shaderSha256": "37cf39e9758e335b3dbb8479c8a1c22ccb7d752888ecf3e14402122d8cb4d31c"
+    },
+    {
+      "strength": 0.0625,
+      "mean": 45.151772280092594,
+      "maeTo4x": 1.981148726851852,
+      "maeTo16x": 1.9060344328703704,
+      "shaderSha256": "e2bff87e5704484bbdb087f174b1b33e6d3a8e7637756b4d311379b261af485d"
+    },
+    {
+      "strength": 0.125,
+      "mean": 45.39540219907408,
+      "maeTo4x": 2.0839048032407406,
+      "shaderSha256": "5c6d943d3c5f304ad17af396875d82ed807abeefeb79915d8a862fc68cf4f8fe"
+    },
+    {
+      "strength": 0.25,
+      "mean": 45.71163773148148,
+      "maeTo4x": 2.270525173611111,
+      "maeTo16x": 2.2109722222222223,
+      "shaderSha256": "1af5300e0f94427e6f6de2f4ddd5184d27f545d3867a2f0e44b819735884bdd3"
+    },
+    {
+      "strength": 0.5,
+      "mean": 46.12388744212963,
+      "maeTo4x": 2.621770833333333,
+      "shaderSha256": "6de93b1dfae980ed465d0900497163ec41b7ccc70b4c3253e84b0e4e81af6f02"
+    },
+    {
+      "strength": 1,
+      "mean": 46.64904079861111,
+      "maeTo4x": 3.1902575231481483,
+      "maeTo16x": 3.1589308449074074,
+      "shaderSha256": "083df9727f5847ad07ff876334271c70c5365da352f012223daaeffc7865cc74"
+    }
+  ],
+  "fixedMeanControls": [
+    {
+      "strength": 0.25,
+      "unresolvedMean": 0.4,
+      "maeTo4x": 5.275478877314815,
+      "shaderSha256": "3eb80e16181bc64acf538893513dd6e7da06c935babc80a4c7e81ee2a9f494bb"
+    },
+    {
+      "strength": 1,
+      "unresolvedMean": 0.4,
+      "maeTo4x": 8.295024594907407,
+      "shaderSha256": "a25dd6d950a8aa2b6155feeaecc017a937f7fab1d1e738bdb6b13124f0f1eccc"
+    }
+  ],
+  "maskComparisons": [
+    {
+      "strength": 0.015625,
+      "maximumChannelDifference": 0,
+      "changedPixels": 0
+    },
+    {
+      "strength": 1,
+      "maximumChannelDifference": 0,
+      "changedPixels": 0
+    }
+  ],
+  "glErrors": 0,
+  "interpretation": "The recurrence growth bound detects unresolved detail but cannot predict the mean after repeated folding. Widening orbit traps smooths detail while biasing colour and brightness. All seven tested strengths worsen both available sampled comparisons. Existing four-sample rendering is substantially more faithful to the sixteen-sample reference. No production filter or quality change is justified."
+}

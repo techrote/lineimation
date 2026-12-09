@@ -1,115 +1,58 @@
-# LINEIMATION
+# LINEIMATION — Infinite Fractal Expedition
 
-LINEIMATION is a dependency-free **WebGL2 pseudo-fractal explorer** reconstructed from a badly corrupted recovered artifact.
+A dependency-free **WebGL2 mathematical flight instrument**. Open `index.html`, or double-click `0Play.cmd` on Windows. No npm install, server, CDN or runtime network is required.
 
-The user clarified the intended behavior after the first recovery passes: this is not primarily a texture-feedback instrument. The core experience is continuous flight through evolving fractal-like structures — logarithmic zoom in or out, orbit/fly-through camera paths, recurrence evolution, domain writhe, apparent rotation, and shader embellishment.
+**Experimental / Draft / HOLD.** This branch is an integrated research candidate under numerical, browser and artistic qualification. It does not claim arbitrary-precision fractals, exact 3D scenes, or physical TITAN RTX performance.
 
-The original `recovered` file remains untouched as forensic evidence.
+## Explore
 
-## What LINEIMATION does now
+The eight original presets remain at their original indices. Twelve additional starting configurations explore recursive vaults, inversion cells, coupled filament membranes and planar crystalline folds. The default is **Vault of Tides**. **Stillwater Observatory** holds the camera while the interior evolves; **Long Quiet Flight** moves inward at 0.008 octaves per second.
 
-- Live WebGL2 fractal/pseudo-fractal rendering with no runtime dependencies.
-- Six geometry families:
-  - Recursive bloom field
-  - Julia flow
-  - Mandelbrot orbit
-  - Tricorn
-  - Burning ship
-  - Folded lattice IFS
-- Seven camera behaviors:
-  - Infinite in
-  - Infinite out
-  - Orbit dive
-  - Flythrough
-  - Lissajous
-  - Breathing observer
-  - Manual
-- Continuous logarithmic zoom, plus drag steering and wheel zoom.
-- **Camera lock** freezes the current camera transform while fractal evolution continues; drag/wheel still make manual locked-camera adjustments.
-- **SAVE** persists the full explorer state to browser storage and restores it on the next launch: fractal/camera modes, every expert parameter, proportional-macro baselines/factors, simulation time and manual camera position/zoom.
-- Every slider has a synchronized keyboard-editable numeric field with the same min/max/step contract.
-- **Silhouette lock**: the boundary can be evaluated from a static field while the interior uses a separately evolved field. This lets internal fractal elements writhe, rotate, fold and change while the outer silhouette remains fixed.
-- Independent recurrence evolution, internal rotation, writhe amplitude/scale/speed, slice drift, parameter orbit and breathing.
-- More than forty expert parameters across five grouped banks:
-  - Camera
-  - Fractal evolution
-  - Geometry
-  - Shader detail
-  - Colour
-- ZaagGenZ-style proportional group macros: a macro scales a bank around its current baseline while preserving internal parameter relationships.
-- Contours, orbit-trap glow, grain, chromatic separation, horizontal banding and animated palette controls.
-- The recovered 28 scene/frame-ring system is retained as an **optional shader texture source**, not the geometry/camera engine.
-- Local image loading can replace the recovered detail texture.
+Choose the family and camera independently. Drag to steer; wheel to change logarithmic depth. A preset remains selected until you choose another. No preset cycling is imposed.
 
-## Presets
+- **PAUSE / Space** holds camera and world clocks exactly.
+- **STEP / .** advances exactly 1/60 second while paused.
+- **LOCK CAMERA / L** holds automatic camera motion while internal evolution continues. Drag/wheel still work.
+- **Silhouette lock** separately controls the static boundary versus evolving interior.
+- **H** hides the controls; **F** toggles fullscreen; **PNG** exports the current render.
+- **SAVE / Ctrl+S** stores the complete supported state and restores it next launch.
+- **EXPORT JSON / IMPORT JSON** transfers controls, macro baselines, manual pose, clocks, quality and expedition state between machines.
+- **APPLY CALM MOTION** writes lower motion and brightness controls and slows an active route. It is an explicit configuration change; reset the preset to restore authored values.
 
-The supplied presets are deliberately different explorations rather than rapidly changing timeline states:
+Every original expert slider has a synchronized exact numeric entry. Enter or blur commits; Escape cancels. Forty mathematical controls and five proportional group macros remain accessible, alongside explicit render-quality controls.
 
-- Fixed silhouette writher
-- Infinite descent
-- Reverse ascent
-- Julia gyroscope
-- Banded bloom horizon
-- Folded tunnel
-- Mandelbrot pilot
-- Burning-ship current
+## Geometry and scale
 
-A preset remains selected until you choose another one.
+| Families | Stable traversal |
+|---|---|
+| Recursive bloom, folded lattice IFS | Continuous bounded depth. The original modulo behavior remains available in Reference. |
+| Julia, Mandelbrot, Tricorn, Burning Ship | Finite-precision escape recurrence with a depth guard; this is not scientific deep zoom. |
+| Recursive vault, Filament atlas | Periodic logarithmic charts. Every scale-dependent expression is periodic: travel remains continuous, while revisiting a repeating structure. |
+| Inversion foam | Nested planar circle inversion with bounded useful depth. |
+| Crystal fold | A planar box/sphere-fold distance approximation, not an exact three-dimensional surface. |
 
-## Run
+Stable finite-depth families clamp their rendered depth to ±14 octaves. The stored camera depth remains independent; the live readout explicitly reports when the render limit is reached. The guard does not guarantee distinguishable pixels at every center. Periodic families report their scale period. The original six-family shader literal is retained byte-for-byte. **Reference** uses its expressions with diagnostic outputs and nonfinite-result guards; its historical modulo seams and animated grain remain. Browser qualification separately compiles the unchanged literal and compares representative pixels.
 
-Open `index.html` directly in a current browser with WebGL2 and hardware acceleration.
+## Optional expeditions
 
-Windows: double-click `0Play.cmd`.
+Choose one of four authored routes and press **START ROUTE**. Routes last four to six minutes by default. Duration, strength and exact timeline position are editable. They retain the selected geometry and preset, stop at their endpoint, and never choose another preset. Camera lock holds route progress; global pause holds both route and world time.
 
-Linux/macOS: run `./0Play.sh` or open `index.html`.
+## Rendering
 
-No server, npm install, CDN or network connection is required at runtime.
+Select Stable or Reference, one/two/four samples, luminous or original grading, and an explicit resolution scale. No automatic quality reduction is hidden in the frame rate. Diagnostics distinguish RAF submission cadence, CPU submission, asynchronous GPU time when available, compile time, resolution and bounded resource counts. The browser qualification harness separately measures frames completed by pixel readback; neither metric establishes physical display presentation.
 
-### Interaction
+The recovered 28-scene/frame-ring subsystem remains optional material. Local images can replace that material. Image files are never silently embedded in browser storage or exported profiles; restored profiles use the selected recovered texture and report the omission.
 
-- Drag the canvas: steer the focal point.
-- Mouse wheel: add manual logarithmic zoom.
-- **LOCK CAMERA** (or L): freeze/unfreeze automatic camera motion without pausing fractal evolution.
-- **SAVE** (or Ctrl/Cmd+S): store the complete explorer state locally; it auto-restores next launch.
-- Type directly into the numeric field beside any slider and press Enter (or leave the field) to commit an exact value.
-- Space: pause/resume.
-- R: reset the current preset.
-- H: hide/show the interface.
-- F: fullscreen.
-- PNG: capture the current view.
+## Development and evidence
 
-Custom detail images are deliberately not embedded into the browser save because arbitrary image files can exceed local-storage limits; if a custom image was active, the saved recovered-texture selection is restored instead and the status bar says so.
-
-## Architecture
-
-The renderer deliberately separates three concepts:
-
-1. **Camera field** — where and at what logarithmic depth the explorer is looking.
-2. **Fractal field** — the actual recurrence/fold structure and its evolving parameters.
-3. **Embellishment field** — recovered frame-ring art or a loaded image used as shader material.
-
-For silhouette-locked motion the shader evaluates the fractal twice:
-
-- a static field supplies the outer mask;
-- a time-evolved field supplies internal orbit metrics, contours, colour and texture coordinates.
-
-The two are mixed by **Silhouette lock**. At 1.0 the overall outline can remain effectively stationary while the internal structure continues to move.
-
-The recursive bloom and folded-IFS modes are designed for long-running self-similar zoom. Exact deep-precision Mandelbrot navigation is not the goal; LINEIMATION is intentionally a **pseudo-fractal flight instrument** rather than a scientific arbitrary-precision explorer.
-
-## Development validation
-
-Node.js 18+ is only required for repository tests:
+Node is development-only; CI uses Node 22:
 
 ```text
 npm test
+npm run profiles
+python3 scripts/package-evaluator.py
 ```
 
-There are no npm dependencies.
+Browser qualification additionally uses development-only Playwright. CI compiles and renders real WebGL2, retains deterministic frames and camera sequences, and packages an evaluator from the exact checked-out source. Software browser results remain separate from Windows 11 / TITAN RTX / Firefox owner qualification.
 
-Tests cover the recovered curve/frame-ring subsystem as well as the explorer parameter model, grouped macros, fixed-silhouette presets, deterministic camera paths and unbounded logarithmic camera state.
-
-## Recovery boundary
-
-`docs/RECOVERY.md` records the forensic evidence and the distinction between recovered material and reconstruction decisions. The original `recovered` artifact is preserved unchanged.
+Start with the [collection and control guide](docs/EXPEDITION-COLLECTION.md) and [owner evaluation](docs/OWNER-EVALUATION.md). The technical contracts cover [navigation](docs/NAVIGATION.md), [geometry](docs/GEOMETRY.md), [rendering](docs/RENDERING.md), [sequences](docs/BROWSER-SEQUENCES.md), [gallery capture](docs/GALLERY-CAPTURE.md), and [source intake](docs/expedition/INTAKE.md). The original [recovery boundary](docs/RECOVERY.md) remains authoritative. The forensic `recovered` artifact is unchanged and checked by SHA-256 in every `npm test`.

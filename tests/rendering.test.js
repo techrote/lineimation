@@ -1,6 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
 const Explorer = require('../src/explorer-core.js');
 const Shaders = require('../src/shaders.js');
 const Renderer = require('../src/render-pipeline.js');
@@ -75,6 +76,13 @@ test('quality normalization is bounded, explicit and rejects unsupported modes',
   assert.equal(Renderer.normalizeQuality({resolutionScale:9}).resolutionScale,1);
   assert.equal(Renderer.normalizeQuality({samples:'4'}).samples,4);
   assert.deepEqual(Renderer.normalizeQuality(null),Renderer.normalizeQuality());
+});
+
+test('original shader literals remain byte-identical to the resolved main source', () => {
+  // Extracted independently from fe5c44c0acca8bd400584eb1e151eeb30512a822:src/app.js.
+  const digest = source => crypto.createHash('sha256').update(source).digest('hex');
+  assert.equal(digest(Shaders.VERTEX),'a3af2b77724813de81b9e97a919a922d9f5943deb6afda0d700c1f4f77ff092b');
+  assert.equal(digest(Shaders.REFERENCE_FRAGMENT),'cfeff1c90b366a8f9b9bd8724807b82e2e6c11a63c7d46b8d08efd00adf33640');
 });
 
 test('bounded timing windows retain the newest samples and honest tail quantiles', () => {

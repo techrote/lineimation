@@ -321,6 +321,10 @@ uniform vec4 uEvolutionPhases;
 uniform vec4 uParameterPhases;
 uniform vec4 uMaterialPhases;
 uniform vec3 uPaletteTime;`);
+      source = replaceOnce(source, 'vec2 cpowv(vec2 z, float p) {', `vec2 cpowv(vec2 z, float p) {
+  // All supported powers are positive. Define 0^p exactly before atan(0,0),
+  // whose result is undefined in GLSL ES on other rendering backends.
+  if (z.x == 0.0 && z.y == 0.0) return vec2(0.0);`);
       source = replaceOnce(source, 'float rp = pow(r, p);', `// Keep the final escape step finite, including high-power inputs.
   if (abs(p - 2.0) < 1e-7) return vec2(z.x * z.x - z.y * z.y, 2.0 * z.x * z.y);
   float rp = exp2(min(60.0, log2(r) * p));`);

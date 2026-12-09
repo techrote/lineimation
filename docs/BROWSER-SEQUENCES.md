@@ -12,7 +12,7 @@ node scripts/capture-navigation.js artifacts/navigation
 
 The default capture is 960×540, stable mode, two samples, full resolution scale and luminous material. For the owner's practical evaluation resolution, set `LINEIMATION_CAPTURE_WIDTH=1920` and `LINEIMATION_CAPTURE_HEIGHT=1080` in the command environment. `LINEIMATION_CHROMIUM_PATH` can select an already installed browser executable.
 
-`LINEIMATION_CAPTURE_QUICK=1` renders every tenth requested time sample. The report records this stride. A sparse smoke capture must not be described as the dense slow-flight qualification.
+`LINEIMATION_CAPTURE_QUICK=1` renders every tenth requested time sample, except the explicitly dense Long Quiet Flight case, which always retains its full 60-sample/second sequence. The report records each case's actual stride. Sparse cases must not be described as dense temporal qualification.
 
 An existing browser harness can avoid launching another browser:
 
@@ -40,12 +40,20 @@ The supplied page must already have loaded `index.html?test=1`. The command-line
 | Ribbon survey | 300-second path, sampled each second | 301 | Full weaving expedition overview |
 | Tidal return | 360-second path, sampled each second | 361 | Continuous outward/inward reversal and endpoint return |
 | Slow observatory | 300-second path, sampled each second | 301 | Long, restrained flight and interior evolution |
+| Stillwater Observatory | Twenty seconds, sampled every half-second | 41 | The actual curated stationary preset with fixed silhouette |
+| Long Quiet Flight | Four seconds at 60 samples/second | 241 | The actual curated slow-flight preset, retaining every image |
 
-There are 1,479 color renders in the full set, plus 33 silhouette renders. The sparse smoke mode requests 155 color renders. PNGs are retained at the configured sampling intervals, with the first and final image always saved. Every evaluated frame retains pose, world time, dimensions and numerical image-difference metrics even when its PNG is not retained.
+There are 1,761 color renders in the full set, plus 74 silhouette renders. The smoke mode requests 401 color renders, including all 241 Long Quiet Flight frames. PNGs are retained at the configured sampling intervals, with the first and final image always saved. Every evaluated frame retains pose, world time, dimensions and numerical image-difference metrics even when its PNG is not retained.
 
 These are time-sampled sequences. They represent four- to six-minute authored paths without requiring capture to run at exactly wall-clock speed. A one-second overview interval cannot establish 60 Hz temporal stability; the dense slow-flight and scale-seam cases cover short, repeatable intervals separately.
 
-The fixture uses the preserved original presets as explicit parameter starting points and directly selects the new periodic families for long routes. These are qualification fixtures. The supervising collection may supply additional polished visual presets or a different fixture through the helper's `fixture` option.
+The original bloom and fixed-silhouette presets remain isolated regression fixtures. The four authored routes use the curated Vault of Tides, Filament Canopy, Pelagic Membrane and Long Quiet Flight configurations respectively; their original ordinary camera behavior remains selected underneath the explicitly started route. Stillwater Observatory and Long Quiet Flight are also captured directly with their authored controls. A different collection can be supplied through the helper's `fixture` option.
+
+## Offline sequence viewer
+
+Open `artifacts/navigation/index.html` to view the actual retained PNGs without a server. It provides a sequence selector, previous/next controls, a frame slider and optional playback. Every frame is labeled with its simulation time, world time, image dimensions and retained sample interval. Sparse ten-second overviews remain visibly labeled as sparse samples.
+
+Playback only schedules existing images. It never interpolates pixels, synthesizes missing frames or uses the requested playback speed as evidence of rendering performance. The full JSON report remains linked beside the viewer, and a failed capture can still expose its successfully retained partial sequence.
 
 ## Output and assertions
 
@@ -55,6 +63,6 @@ The color diagnostics record encoded luminance, mean absolute RGB change, maximu
 
 The stationary-interior case renders `draw.debug=1` separately. With silhouette lock at one and the camera fixed, the combined silhouette must remain byte-identical at every sample. Any changed mask pixel fails the capture and preserves the partial report. Palette motion, texture flow, grain, chromatic shifts, banding and recovered material are disabled in this fixture, so color changes arise from the evolving geometric field. The capture also requires some actual color pixels to change; an accidentally frozen or blank world cannot satisfy the fixed-mask test by doing no work. The helper also fails on WebGL error codes or browser page errors.
 
-`completedDrawMs` measures the test hook's draw call with completion requested. It includes browser submission/completion costs and is not a presented frame interval. Do not convert it into an owner GPU FPS claim. Matched reference/candidate frame-time experiments belong to the separate renderer qualification harness.
+`submitAndFinishCallMs` measures the test hook's draw call with `finish` requested. Return from that call alone does not establish that the browser's backend has completed the frame. `completedReadbackMs` measures through the subsequent full-frame `readPixels`; it includes JavaScript submission, synchronization, allocation and pixel-readback overhead. Neither value is a pure GPU timer or a presented frame interval, and neither should be converted into an owner GPU FPS claim. Earlier capture reports used the overly broad name `completedDrawMs` for the finish-call duration; interpret that legacy field as submission/finish-call wall time only. Matched reference/candidate frame-time experiments belong to the separate renderer qualification harness.
 
 The expected test hook exposes `state`, `rig`, `renderer`, `applyPreset`, `draw`, `snapshot`, `restore`, `advance`, `tick`, `setParameter` and `setQuality`. This capture uses `draw({time, pose, width, height, debug, finish})`, with debug zero for color and one for the combined silhouette. Test-only hooks must remain opt-in.

@@ -30,7 +30,7 @@ motion sequences and timing qualification.
 
 Each PNG has a full, loadable profile and a JSON capture record. Profiles restore
 paused at the exact recorded simulation time and pose. Open the evaluator, choose
-LOAD PROFILE, select the JSON file and press RESUME to continue. Macro baselines,
+IMPORT JSON, select the JSON file and press RESUME to continue. Macro baselines,
 family identities, navigation state, quality settings and optional route authoring
 settings remain in the profile.
 

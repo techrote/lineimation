@@ -7,7 +7,7 @@ const { pathToFileURL } = require('node:url');
 const { execFileSync } = require('node:child_process');
 const { withBrowser, canvasPng } = require('./browser-support.js');
 const root = path.resolve(__dirname, '..');
-const extracted = path.join(root, 'artifacts/extracted/LINEIMATION');
+const extracted = path.resolve(process.env.LINEIMATION_EXTRACTED_ROOT || path.join(root, 'artifacts/extracted/LINEIMATION'));
 const output = path.join(root, 'artifacts/interactions');
 fs.mkdirSync(output, { recursive: true });
 const report = { schema: 1, sourceCommit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(),
@@ -226,6 +226,30 @@ async function qualify() {
       await canvasPng(page,path.join(output,'extracted-startup.png'));
       await page.screenshot({path:path.join(output,'instrument-ui.png')});
       return { protocol:new URL(page.url()).protocol,sourceCommit:manifest.sourceCommit,networkDisabled:true };
+    });
+    await check('ordinary-offline-playback-pause-and-camera-lock', async () => {
+      await page.goto(pathToFileURL(path.join(extracted,'index.html')).href);
+      await page.waitForFunction(()=>document.getElementById('diagnosticsReadout').textContent.includes('world '));
+      assert.equal(await page.evaluate(()=>typeof window.LineimationTest),'undefined');
+      const clockText=()=>page.evaluate(()=>document.getElementById('diagnosticsReadout').textContent.match(/world ([\d.]+) s · camera ([\d.]+) s/)?.slice(1).map(Number));
+      const waitForWorldAfter=before=>page.waitForFunction(before=>{
+        const clocks=document.getElementById('diagnosticsReadout').textContent.match(/world ([\d.]+) s · camera ([\d.]+) s/)?.slice(1).map(Number);
+        return clocks&&clocks[0]>before+0.1;
+      },before,{timeout:20000});
+      await page.click('#cameraLockButton');
+      // Readouts update within production RAF. Observe a post-lock readout before
+      // comparing clocks; fixed waits can sample stale UI on a slow renderer.
+      await page.waitForFunction(()=>document.getElementById('zoomReadout').textContent.includes('CAMERA LOCKED'),null,{timeout:20000});
+      const held=await clockText();await waitForWorldAfter(held[0]);const evolved=await clockText();
+      assert.ok(evolved[0]>held[0]);assert.equal(evolved[1],held[1]);
+      await page.click('#pauseButton');
+      await page.waitForFunction(()=>document.getElementById('fpsReadout').textContent==='paused',null,{timeout:20000});
+      const first=await page.evaluate(()=>document.getElementById('canvas').toDataURL());const paused=await clockText();
+      await page.waitForTimeout(600);const second=await page.evaluate(()=>document.getElementById('canvas').toDataURL());
+      assert.equal(first,second);assert.deepEqual(await clockText(),paused);
+      await page.click('#pauseButton');await waitForWorldAfter(paused[0]);const resumed=await clockText();
+      assert.ok(resumed[0]>paused[0]);assert.equal(resumed[1],paused[1]);
+      return { testHookEnabled:false,automaticPlayback:true,heldClocks:held,evolvedClocks:evolved,pausedClocks:paused,resumedClocks:resumed };
     });
     assert.equal(report.networkRequests.length,0,'Runtime attempted network access.');
     assert.equal(report.pageErrors.length,0,'Browser reported uncaught application errors.');

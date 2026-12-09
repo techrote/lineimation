@@ -28,6 +28,8 @@ No automatic quality reduction occurs. Family iteration caps are declared in the
 
 `LineimationShaders.REFERENCE_FRAGMENT` preserves the original shader literal from main `fe5c44c0acca8bd400584eb1e151eeb30512a822`. Reference instrumentation adds diagnostic outputs and rejects nonfinite field results. The browser harness compiles the exact literal separately and compares representative rendered pixels.
 
+The Node suite independently pins the original literal SHA-256 values: vertex `a3af2b77724813de81b9e97a919a922d9f5943deb6afda0d700c1f4f77ff092b`, fragment `cfeff1c90b366a8f9b9bd8724807b82e2e6c11a63c7d46b8d08efd00adf33640`. Those values were extracted from the resolved original `src/app.js`, not from candidate shader assembly.
+
 ## Time, scale and finite values
 
 Logical camera depth and simulation time remain JavaScript doubles. Independent domain, recurrence, palette, material-flow and chromatic phases are reduced in double precision before bounded float uniforms are uploaded. There is no global time wrap that can reset unrelated terms.
@@ -37,6 +39,8 @@ Subnormal rates are valid. When a tiny rate produces an infinite period, phase p
 Finite stable families use log-depth −14 to +14. Logical navigation history remains retained, and diagnostics report bounded rendered depth. This cap does not guarantee distinct coordinates at every pixel around every focal center. Scale-periodic families reduce by their declared logarithmic period, with geometry itself continuous across the seam. Reference retains the original modulo traversal for bloom and folded lattice.
 
 Every supported parameter is checked against its declared range before WebGL submission. Nonfinite parameters receive safe defaults. Camera centers are bounded to ±1,000,000, and time/log-depth inputs to ±10¹², before field computations. These are defensive limits for malformed/extreme profiles, not arbitrary-precision navigation claims.
+
+Stable complex powers define `0^p = 0` before computing an angle; all supported powers are positive. This avoids relying on `atan(0,0)`, which the [GLSL ES specification](https://registry.khronos.org/OpenGL/specs/es/3.2/GLSL_ES_Specification_3.20.html#angle-and-trigonometry-functions) leaves undefined. Real-browser fixtures exercise the exact origin for all four escape families at powers 1.2, 2, 2.01 and 12. Reference retains the original expression for comparison.
 
 ## Locks and diagnostic views
 

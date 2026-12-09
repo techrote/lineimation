@@ -153,7 +153,7 @@ Field recursiveVault(vec2 p, float moving) {
 Field inversionFoam(vec2 p, float moving) {
   vec2 q = expeditionDomain(p * uFractalScale, moving);
   vec4 ph = uGeometryPhases * moving;
-  float trap = 1.0, pore = 0.0, detail = 0.0, weight = 1.0;
+  float trap = 1.0, pore = 0.0, walls = 0.0, detail = 0.0, weight = 1.0;
   int count = min(uIterations, 14);
   for (int i = 0; i < 14; ++i) {
     if (i >= count) break;
@@ -165,6 +165,9 @@ Field inversionFoam(vec2 p, float moving) {
     float circle = abs(radius - (0.54 + 0.025 * sin(ph.y + fi)));
     float shell = expeditionRidge(circle, 0.035 + 0.004 * uPower);
     pore += weight * shell;
+    // Nested inversions need resolved cell bodies as well as thin shell traps.
+    // The broader wall uses the same recurrence, so detail stays attached to it.
+    walls += weight * expeditionRidge(circle, 0.13 + 0.009 * uPower);
     float footprint = fwidth(radius);
     detail += weight * mix(0.7, radius, 1.0 / (1.0 + footprint * footprint * 4.0));
     trap = min(trap, circle);
@@ -172,8 +175,9 @@ Field inversionFoam(vec2 p, float moving) {
     q = q * k - vec2(0.22 + 0.045 * uParameterOrbit * sin(ph.y), 0.17);
     weight *= 0.6;
   }
-  float score = clamp(pore * 0.78, 0.0, 1.0);
-  return Field(expeditionMask(score), detail * 10.0 + pore * 5.0, trap, 0.08 + pore * 0.42);
+  float score = clamp(walls * 0.76 + pore * 0.16, 0.0, 1.0);
+  return Field(expeditionMask(score), detail * 8.0 + pore * 6.0 + walls * 3.0,
+               trap, 0.1 + walls * 0.35 + pore * 0.25);
 }
 
 Field filamentAtlas(vec2 p, float moving) {

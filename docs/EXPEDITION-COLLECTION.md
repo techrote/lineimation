@@ -20,7 +20,7 @@ selected while you edit, steer, pause or run an optional route.
 | Inversion Garden | Inversion foam | Lissajous | A bounded cellular landscape; use lateral steering to inspect the circle-inversion cells. |
 | Pearl Engine | Inversion foam | Breathing observer | An oscillating viewpoint and nested cells; vary the boundary lock to distinguish silhouette and interior motion. |
 | Mineral Cathedral | Crystal fold | Lissajous | A bounded planar box/sphere-fold approximation; examine its central structure and outer boundary. |
-| Obsidian Circuit | Crystal fold | Orbit | A closer crystal-fold composition with a separate palette and fold regime. |
+| Amber Circuit | Crystal fold | Orbit | A closer crystal-fold composition with a separate palette and fold regime. |
 | Tricorn Estuary | Tricorn | Lissajous | The original conjugated recurrence with a slower composed camera and material state. |
 | Julia Glasshouse | Julia flow | Orbit | A fully locked static boundary with internal recurrence motion. |
 | Stillwater Observatory | Filament atlas | Manual / stationary | A fixed viewpoint and fully locked boundary while the interior evolves. |

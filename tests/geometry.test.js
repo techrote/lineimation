@@ -90,14 +90,16 @@ test('static masks stay exactly fixed while the interiors really evolve', () => 
   }
 });
 
-test('vault and filament structures retain broad surfaces as well as open space', () => {
+test('vault, inversion and filament structures retain broad surfaces as well as open space', () => {
   // Regression for the first actual WebGL gallery: both charts were mostly
   // empty thin wires. This scalar coverage gate checks structure, not beauty
   // or the derivative-filtered rendered image, which remain browser gates.
-  for (const mode of [6, 8]) {
+  for (const mode of [6, 7, 8]) {
     const params = {
-      fold: mode === 6 ? 1.45 : 0.7, lacunarity: mode === 6 ? 2.8 : 2.25,
-      power: 2.4, iterations: 12, shapeThreshold: mode === 6 ? 0.38 : 0.34
+      fold: mode === 6 ? 1.45 : mode === 7 ? 0.65 : 0.7,
+      lacunarity: mode === 6 ? 2.8 : 2.25,
+      power: 2.4, iterations: mode === 7 ? 14 : 12,
+      shapeThreshold: mode === 6 ? 0.38 : mode === 7 ? 0.26 : 0.34
     };
     let occupied = 0, open = 0;
     for (let y = 0; y < 24; y++) for (let x = 0; x < 40; x++) {

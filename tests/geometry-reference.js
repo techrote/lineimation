@@ -73,19 +73,21 @@ function vault(point, p, ph, moving, logZoom, resolutionY) {
 }
 function foam(point, p, ph, moving) {
   let q = domain(point.map(x => x * p.fractalScale), p, ph, moving);
-  let trap = 1, pore = 0, detail = 0, weight = 1;
+  let trap = 1, pore = 0, walls = 0, detail = 0, weight = 1;
   for (let i = 0; i < Math.min(p.iterations, 14); i++) {
     q = q.map(x => Math.abs(fract(x * 0.5 + 0.5) * 2 - 1));
     q = rot(q, 0.22 * p.fold + 0.045 * Math.sin(ph[2] + i));
     const radius = length(q), circle = Math.abs(radius - (0.54 + 0.025 * Math.sin(ph[1] + i)));
     pore += weight * ridge(circle, 0.035 + 0.004 * p.power);
+    walls += weight * ridge(circle, 0.13 + 0.009 * p.power);
     detail += weight * radius;
     trap = Math.min(trap, circle);
     const k = (1 + p.fold * 0.09) / Math.max(q[0] * q[0] + q[1] * q[1], 0.07);
     q = [q[0] * k - 0.22 - 0.045 * p.parameterOrbit * Math.sin(ph[1]), q[1] * k - 0.17];
     weight *= 0.6;
   }
-  return { shape: mask(clamp(pore * 0.78, 0, 1), p), smoothIter: detail * 10 + pore * 5, trap, energy: 0.08 + pore * 0.42 };
+  return { shape: mask(clamp(walls * 0.76 + pore * 0.16, 0, 1), p),
+    smoothIter: detail * 8 + pore * 6 + walls * 3, trap, energy: 0.1 + walls * 0.35 + pore * 0.25 };
 }
 function filaments(point, p, ph, moving, logZoom, resolutionY) {
   const [angle, depth, resolved] = chart(point, p, ph, moving, 0, logZoom, resolutionY);

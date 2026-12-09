@@ -14,17 +14,19 @@ tree=subprocess.check_output(["git","rev-parse","HEAD^{tree}"],cwd=ROOT,text=Tru
 dirty=subprocess.check_output(["git","status","--porcelain","--untracked-files=no"],cwd=ROOT,text=True).strip()
 if dirty: raise SystemExit("Evaluator must be packaged from a clean tracked source tree.")
 subprocess.run(["node","scripts/export-profiles.js","artifacts/generated-profiles"],cwd=ROOT,check=True)
-files=[ROOT/name for name in ["index.html","style.css","0Play.cmd","0Play.sh","README.md","recovered"]]
-files+=sorted((ROOT/"src").glob("*.js"))+sorted((ROOT/"docs").glob("*.md"))
-mapping={str(file.relative_to(ROOT)):file for file in files}
+root_files={"index.html","style.css","0Play.cmd","0Play.sh","README.md","recovered","package.json"}
+tracked=subprocess.check_output(["git","ls-files","-z"],cwd=ROOT,text=True).split("\0")
+source_directories=("src/","docs/","scripts/","tests/","fixtures/","evidence/")
+files=[ROOT/name for name in tracked if name and (name in root_files or name.startswith(source_directories))]
+mapping={file.relative_to(ROOT).as_posix():file for file in files}
 mapping.update({"profiles/"+file.name:file for file in (OUT/"generated-profiles").glob("*.json")})
 gallery=OUT/"gallery"
 if (gallery/"manifest.json").exists():
  gallery_manifest=json.loads((gallery/"manifest.json").read_text())
  if gallery_manifest.get("complete") and gallery_manifest.get("source",{}).get("commit")==head:
-  mapping.update({"gallery/"+str(file.relative_to(gallery)):file for file in gallery.rglob("*") if file.is_file()})
+  mapping.update({"gallery/"+file.relative_to(gallery).as_posix():file for file in gallery.rglob("*") if file.is_file()})
  else: print("Gallery is incomplete or from another source; evaluator contains runtime and starting profiles only.")
-elif (ROOT/"gallery").exists(): mapping.update({str(file.relative_to(ROOT)):file for file in (ROOT/"gallery").rglob("*") if file.is_file()})
+elif (ROOT/"gallery").exists(): mapping.update({file.relative_to(ROOT).as_posix():file for file in (ROOT/"gallery").rglob("*") if file.is_file()})
 manifest={"schema":1,"sourceCommit":head,"sourceTree":tree,"disposition":"Experimental / Draft / HOLD","runtimeDependencies":[],"files":{name:hashlib.sha256(file.read_bytes()).hexdigest() for name,file in sorted(mapping.items())}}
 if manifest["files"]["recovered"]!="d44d21ce8882336d4208a25d41bc10bfe6c879e72845f22daa4c5b01b6b41c3a":raise SystemExit("Forensic artifact hash mismatch.")
 target=OUT/("LINEIMATION-Expedition-"+head[:12]+".zip")

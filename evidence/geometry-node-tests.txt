@@ -1,14 +1,14 @@
-✔ family IDs preserve the six original indices and declare geometric limits (1.847842ms)
-✔ new family parameter domains agree with the instrument controls (0.412889ms)
-✔ bounded navigation never wraps; unchanged reference is explicitly identified (0.547144ms)
-✔ log charts reindex exactly and remain continuous at scale seams (8.828894ms)
-✔ angular seams and unresolved centers remain finite and continuous (1.291306ms)
-✔ static masks stay exactly fixed while the interiors really evolve (97.278136ms)
-✔ vault and filament structures retain broad surfaces as well as open space (29.9079ms)
-✔ phase reduction keeps slow evolution smooth in long histories and rejects nonfinite input (0.542877ms)
-✔ extreme controls and coordinates yield finite fields within bounded work (3.277392ms)
-✔ iteration limits cannot be exceeded by the shared expert slider (5.806787ms)
-✔ versioned reference fixtures retain their documented scalar results (1.256797ms)
+✔ family IDs preserve the six original indices and declare geometric limits (3.908053ms)
+✔ new family parameter domains agree with the instrument controls (0.539631ms)
+✔ bounded navigation never wraps; unchanged reference is explicitly identified (0.934398ms)
+✔ log charts reindex exactly and remain continuous at scale seams (23.968401ms)
+✔ angular seams and unresolved centers remain finite and continuous (2.362677ms)
+✔ static masks stay exactly fixed while the interiors really evolve (210.435732ms)
+✔ vault, inversion and filament structures retain broad surfaces as well as open space (85.122111ms)
+✔ phase reduction keeps slow evolution smooth in long histories and rejects nonfinite input (0.837046ms)
+✔ extreme controls and coordinates yield finite fields within bounded work (5.5154ms)
+✔ iteration limits cannot be exceeded by the shared expert slider (1.375778ms)
+✔ versioned reference fixtures retain their documented scalar results (2.738506ms)
 ℹ tests 11
 ℹ suites 0
 ℹ pass 11
@@ -16,4 +16,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 281.612314
+ℹ duration_ms 603.338501

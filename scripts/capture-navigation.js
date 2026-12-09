@@ -153,11 +153,12 @@ async function captureNavigation(page, options = {}) {
           }
           const started = performance.now();
           await api.draw({ time: worldTime, pose, width, height, debug: 0, finish: true });
-          const completedDrawMs = performance.now() - started;
+          const submitAndFinishCallMs = performance.now() - started;
           const canvas = document.getElementById('canvas'), gl = canvas.getContext('webgl2');
           if (gl.isContextLost()) throw new Error('Context lost during navigation capture.');
           const pixels = new Uint8Array(canvas.width * canvas.height * 4);
           gl.readPixels(0, 0, canvas.width, canvas.height, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+          const completedReadbackMs = performance.now() - started;
           const previous = capture.previousColor, count = pixels.length / 4;
           let difference = 0, changed = 0, maximum = 0, luma = 0;
           for (let i = 0; i < pixels.length; i += 4) {
@@ -184,7 +185,7 @@ async function captureNavigation(page, options = {}) {
           const glErrors = [];
           for (let i = 0; i < 16; i += 1) { const error = gl.getError(); if (error === gl.NO_ERROR) break; glErrors.push(error); }
           return { index: sample.index, time: sample.time, worldTime, pose, width: canvas.width, height: canvas.height,
-            completedDrawMs, meanEncodedLuminance: luma / (count * 255),
+            submitAndFinishCallMs, completedReadbackMs, meanEncodedLuminance: luma / (count * 255),
             colorDifference: previous ? { meanAbsolute: difference / (count * 3 * 255), maximumChannel: maximum / 255,
               changedPixelFraction: changed / count } : null,
             maskChangedPixels, glErrors, png };

@@ -327,6 +327,29 @@ async function qualify() {
         guards, roundtrip, note: 'Odd dimensions place one fragment exactly at the chart origin.' };
     }));
 
+    await check('escape-families-zero-origin-and-fractional-powers-stay-finite', async () => page.evaluate(() => {
+      const q = qualification, canvas = document.getElementById('canvas'), cases = [];
+      const width = canvas.width, height = canvas.height;
+      canvas.width = 321; canvas.height = 181; q.renderer.gl.viewport(0, 0, 321, 181);
+      try {
+        for (const mode of [1, 2, 3, 4]) {
+          const fixture = q.fixtures[mode], snapshot = fixture.state.snapshot();
+          try {
+            for (const key of ['evolveSpeed','internalRotation','writheAmount','sliceSpeed','parameterOrbit','breathe']) fixture.state.setParameter(key, 0);
+            for (const power of [1.2, 2, 2.01, 12]) {
+              fixture.state.setParameter('power', power);
+              const signal = q.stats(q.frame(mode, 0, { debug: 4, pose: { x: 0, y: 0, logZoom: 0 } }));
+              cases.push({ mode, power, maximumInvalidSignal: signal.max, glError: q.renderer.gl.getError() });
+            }
+          } finally { fixture.state.restore(snapshot); }
+        }
+      } finally {
+        canvas.width = width; canvas.height = height; q.renderer.gl.viewport(0, 0, width, height);
+      }
+      return { pass: cases.every(item => item.maximumInvalidSignal === 0 && item.glError === 0), cases,
+        interpretation: 'Escape recurrences begin at exactly zero. Positive fractional powers must not depend on undefined atan(0,0) behavior.' };
+    }));
+
     for (const mode of [6, 8]) {
       await check('family-' + mode + '-slow-flight-continuity', async () => {
         const result = await page.evaluate(mode => {

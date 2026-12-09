@@ -18,7 +18,7 @@ const replacement = `// Gaussian approximation to a pixel box footprint, varianc
   // Each cosine harmonic is averaged analytically; resolved bands keep contrast.
   vec2 paletteGradient = vec2(dFdx(x), dFdy(x));
   vec3 paletteOmega = TAU * c;
-  vec3 paletteAttenuation = exp(-paletteOmega * paletteOmega * dot(paletteGradient, paletteGradient) / 24.0);
+  vec3 paletteAttenuation = exp(-min(vec3(80.0), paletteOmega * paletteOmega * dot(paletteGradient, paletteGradient) / 24.0));
   return a + b * paletteAttenuation * cos(TAU * (c * x + d) + uPaletteTime);`;
 const report = {
   schema: 1, sourceCommit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim(),
@@ -92,7 +92,7 @@ async function experiment() {
       }
       function create(variant) {
         window.__experimentalPaletteFilter = variant.filtered;
-        return new LineimationRenderer.Renderer(canvas, { specializeFamilies: false,
+        return new LineimationRenderer.Renderer(canvas, { specializeFamilies: true,
           quality: { mode: 'stable', material: 'luminous', samples: variant.samples, resolutionScale: 1 } });
       }
       window.paletteStudy = { canvas, fixture, difference, statistics, create, stillPixels: {}, mask: null };

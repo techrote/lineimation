@@ -67,7 +67,9 @@ Context loss suspends submission. Restoration rebuilds programs lazily and uploa
 - **Frame intervals / achieved FPS:** timestamps explicitly supplied for rendered frames; not a requested frame cap.
 - **CPU submission wall time:** parameter preparation, driver calls and submission; may include driver blocking. It is not CPU utilization or GPU duration.
 - **GPU draw time:** `EXT_disjoint_timer_query_webgl2` when supported, collected only after availability. Disjoints discard all outstanding queries, including unavailable results. Unsupported timing remains absent.
-- **Synchronous completion wall time:** recorded only for explicit `gl.finish()` qualification. It combines submission and completion waiting; it is not achieved RAF FPS.
+- **Submission plus finish-call wall time:** `submitAndFinishCall` records the CPU interval through `gl.finish()`. The first hosted Chromium/SwiftShader run returned implausibly small values without available GPU timer results. This metric is not evidence that the rendering backend completed its work.
+- **Readback-completed frame wall time:** the qualification harness demands an RGBA pixel from every draw, records its coordinate/value/checksum and checks GL errors. The measured interval includes submission, the finish call and synchronous pixel readback. It establishes that a rendered result became available; it is not a pure GPU duration.
+- **Completed RAF cadence:** one draw and pixel readback per actual `requestAnimationFrame` callback, with elapsed completion-to-completion time and p50/p95/p99 intervals. This conservative throughput includes readback overhead. It does not measure physical display presentation.
 - **Compilation/link wall time:** program construction. Some drivers defer work until first draw, so cold first-frame cost remains separate.
 
 `resetTimings()` discards outstanding asynchronous GPU queries as well as histograms, preventing warmup/previous-scene results from contaminating a new measurement window.
@@ -80,7 +82,9 @@ The timing contract follows the [Khronos WebGL2 disjoint timer extension specifi
 
 `scripts/browser-renderer.js` is a development-only Playwright harness using production modules in a real WebGL2 context. It writes `renderer-results.json`, family PNGs, sequence captures and exact configurations. It checks all ten families, reference/literal parity, specialization parity, visible silhouette lock, exact chart origins, scale seams, slow-flight trajectories, extreme finite inputs, spatial sample variants, resource bounds, context recovery and an invalid-shader negative control. Reports persist even on failure.
 
-Optional `LINEIMATION_BENCH_FRAMES` measurements use 1920×1080. The matched comparison uses identical original-bloom geometry, camera/time samples, one sample, original grading and zero grain/texture/contours. Image error accompanies p50/p95/p99 completion times. New-family timings are listed separately; these renderer measurements do not stand in for whole-application performance.
+Optional `LINEIMATION_BENCH_FRAMES` measurements use 1920×1080. The matched comparison uses identical original-bloom geometry, camera/time samples, one sample, original grading and zero grain/texture/contours. Image error accompanies p50/p95/p99 readback-completed wall times. New-family timings are listed separately. The same run also measures 48 completed RAF frames at 640×360 by default; `LINEIMATION_CADENCE_FRAMES` and `LINEIMATION_CADENCE_WIDTH` explicitly select other budgets/resolutions. GPU queries receive bounded event-loop drainage, and unavailable results remain labelled unavailable. These renderer measurements do not stand in for whole-application or physical-hardware performance.
+
+The archived first report, schema 1 at source `0d2e4afc16af`, used a field called `synchronousSubmitAndFinishMs`. Those values measured the finish call and must not be used as completed GPU performance. Schema 2 replaces that interpretation with the pixel-verified measurements above while preserving the original report as evidence of the rejected measurement method.
 
 ```sh
 LINEIMATION_RENDERER_OUTPUT=artifacts/renderer \

@@ -90,6 +90,27 @@ test('static masks stay exactly fixed while the interiors really evolve', () => 
   }
 });
 
+test('vault and filament structures retain broad surfaces as well as open space', () => {
+  // Regression for the first actual WebGL gallery: both charts were mostly
+  // empty thin wires. This scalar coverage gate checks structure, not beauty
+  // or the derivative-filtered rendered image, which remain browser gates.
+  for (const mode of [6, 8]) {
+    const params = {
+      fold: mode === 6 ? 1.45 : 0.7, lacunarity: mode === 6 ? 2.8 : 2.25,
+      power: 2.4, iterations: 12, shapeThreshold: mode === 6 ? 0.38 : 0.34
+    };
+    let occupied = 0, open = 0;
+    for (let y = 0; y < 24; y++) for (let x = 0; x < 40; x++) {
+      const point = [(x / 40 - 0.5) * 3.8, (y / 24 - 0.5) * 2.2];
+      const field = Reference.sample(mode, point, params, { logZoom: 0.2, time: 12 });
+      occupied += field.shape > 0.5;
+      open += field.shape < 0.05;
+    }
+    assert.ok(occupied > 960 * 0.25 && occupied < 960 * 0.8, 'mode ' + mode + ' resolved structure coverage');
+    assert.ok(open > 960 * 0.15, 'mode ' + mode + ' retains meaningful open space');
+  }
+});
+
 test('phase reduction keeps slow evolution smooth in long histories and rejects nonfinite input', () => {
   const p = { internalRotation: 0.002, evolveSpeed: 0.005, sliceSpeed: -0.003, writheSpeed: 0.004 };
   const rates = [0.0002, 0.0005, -0.0003, 0.0004];

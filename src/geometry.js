@@ -121,8 +121,11 @@ Field recursiveVault(vec2 p, float moving) {
   float angular = angle + 0.14 * uParameterOrbit * sin(depth + ph.z);
   float ribs = min(abs(sin(4.0 * angular)), abs(sin(depth * 0.5)));
   float rib = expeditionRidge(ribs, 0.035 + 0.008 * uPower);
+  // A broad structural body and a narrow bevel share the same boundary
+  // coordinate. Their combination keeps resolved surfaces between the veins.
+  float buttress = expeditionRidge(ribs, 0.22 + 0.014 * uPower);
   vec2 q = vec2(cos(8.0 * angular), cos(depth));
-  float tracery = 0.0, weight = 0.48, orbit = 0.0;
+  float tracery = 0.0, coffers = 0.0, weight = 0.48, orbit = 0.0;
   int count = min(uIterations, 12);
   for (int i = 0; i < 12; ++i) {
     if (i >= count) break;
@@ -132,14 +135,15 @@ Field recursiveVault(vec2 p, float moving) {
     q = abs(fract(q * (2.0 + 0.12 * uParameterOrbit * sin(ph.y)) + 0.5) - 0.5) * 2.0;
     float bevel = abs(max(q.x, q.y) - 0.56);
     tracery += weight * expeditionRidge(bevel, 0.055);
+    coffers += weight * expeditionRidge(bevel, 0.17 + 0.018 * uFold);
     vec2 footprint = fwidth(q);
     float resolved = 1.0 / (1.0 + dot(footprint, footprint) * 4.0);
     orbit += weight * mix(1.0, q.x + q.y, resolved);
     weight *= 0.48;
   }
-  float score = clamp(0.8 * rib + 0.8 * tracery, 0.0, 1.0);
-  float energy = 0.08 + 0.62 * tracery + 0.24 * rib;
-  float signal = 12.0 + 5.0 * cos(depth) + 5.0 * orbit + 3.0 * cos(8.0 * angular);
+  float score = clamp(0.7 * buttress + 0.72 * coffers + 0.12 * tracery, 0.0, 1.0);
+  float energy = 0.1 + 0.38 * coffers + 0.3 * buttress + 0.3 * tracery + 0.14 * rib;
+  float signal = 10.0 + 5.0 * cos(depth) + 5.0 * orbit + 5.0 * coffers + 3.0 * cos(8.0 * angular);
   score = mix(0.4, score, chart.z);
   energy = mix(0.3, energy, chart.z);
   signal = mix(15.0, signal, chart.z);
@@ -178,7 +182,7 @@ Field filamentAtlas(vec2 p, float moving) {
   float angle = chart.x, depth = chart.y;
   vec2 q = vec2(sin(3.0 * angle + 0.65 * sin(depth + ph.z)),
                 cos(depth + 0.65 * sin(2.0 * angle - ph.y)));
-  float strands = 0.0, envelope = 0.0, weight = 0.58, trap = 1.0;
+  float strands = 0.0, membrane = 0.0, envelope = 0.0, weight = 0.58, trap = 1.0;
   int count = min(uIterations, 12);
   for (int i = 0; i < 12; ++i) {
     if (i >= count) break;
@@ -188,14 +192,15 @@ Field filamentAtlas(vec2 p, float moving) {
       sin(q.y * 2.1 + ph.y + fi), sin(q.x * 2.3 - ph.z - fi * 0.7));
     float ridge = abs(sin(q.x * (1.1 + uPower * 0.16)) + 0.58 * sin(q.y * 2.2));
     strands += weight * expeditionRidge(ridge, 0.075 + 0.01 * uParameterOrbit);
+    membrane += weight * expeditionRidge(ridge, 0.28 + 0.025 * uFold);
     float footprint = fwidth(q.x + q.y);
     envelope += weight * cos(q.x + q.y) * exp(-0.5 * footprint * footprint);
     trap = min(trap, ridge);
     weight *= 0.62;
   }
-  float score = clamp(strands * 1.25, 0.0, 1.0);
-  float signal = 17.0 + 7.0 * envelope + 3.0 * sin(depth + 2.0 * angle);
-  float energy = 0.06 + 0.72 * strands;
+  float score = clamp(membrane * 1.02 + strands * 0.35, 0.0, 1.0);
+  float signal = 13.0 + 7.0 * envelope + 4.5 * membrane + 3.0 * sin(depth + 2.0 * angle);
+  float energy = 0.08 + 0.52 * membrane + 0.42 * strands;
   score = mix(0.38, score, chart.z);
   signal = mix(17.0, signal, chart.z);
   energy = mix(0.3, energy, chart.z);

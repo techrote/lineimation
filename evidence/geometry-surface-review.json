@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "method": "Double-precision scalar mask coverage; no derivative filtering and no claimed rendered visual quality.",
+  "actualRenderReviewed": {
+    "sourceCommit": "0d2e4afc16af9495606fc680080a567a2b62c29a",
+    "artifacts": [
+      "renderer/family-06.png",
+      "renderer/family-08.png",
+      "navigation sequences"
+    ],
+    "assessment": "Rejected as sparse thin outlines. Geometry revision awaits actual browser gallery qualification."
+  },
+  "baselineCommit": "736cd6ca298553d29e40fd74d29c004b3a44467c",
+  "candidateGeometryBlob": "f1f3f77c7db6faaa045389fd45ea3f31d7f7d288",
+  "grid": {
+    "columns": 80,
+    "rows": 48,
+    "xSpan": 3.8,
+    "ySpan": 2.2,
+    "originFormula": "[(x / columns - 0.5) * xSpan, (y / rows - 0.5) * ySpan]"
+  },
+  "options": {
+    "logZoom": 0.2,
+    "time": 12
+  },
+  "cases": [
+    {
+      "mode": 6,
+      "parameters": {
+        "fold": 1.45,
+        "lacunarity": 2.8,
+        "power": 2.4,
+        "iterations": 12,
+        "shapeThreshold": 0.38
+      },
+      "before": {
+        "occupiedFraction": 0.10286458333333333,
+        "openFraction": 0.8760416666666667,
+        "meanCoverage": 0.10217066916785987,
+        "meanEnergy": 0.15751038736173864
+      },
+      "after": {
+        "occupiedFraction": 0.5036458333333333,
+        "openFraction": 0.45807291666666666,
+        "meanCoverage": 0.5038485319622915,
+        "meanEnergy": 0.3511919209150749
+      }
+    },
+    {
+      "mode": 8,
+      "parameters": {
+        "fold": 0.7,
+        "lacunarity": 2.25,
+        "power": 2.4,
+        "iterations": 12,
+        "shapeThreshold": 0.34
+      },
+      "before": {
+        "occupiedFraction": 0.08984375,
+        "openFraction": 0.8950520833333333,
+        "meanCoverage": 0.09017927962989478,
+        "meanEnergy": 0.11519040281281133
+      },
+      "after": {
+        "occupiedFraction": 0.46432291666666664,
+        "openFraction": 0.48880208333333336,
+        "meanCoverage": 0.4639764072516576,
+        "meanEnergy": 0.28505077276435126
+      }
+    }
+  ]
+}

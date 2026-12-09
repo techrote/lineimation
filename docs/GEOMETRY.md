@@ -33,11 +33,11 @@ This is unlimited **periodic scale travel**, not unlimited novel structure. One 
 
 ## Four structural mechanisms
 
-**Recursive vault** combines rounded square radial bands, architectural ribs and recursively reflected coffers. Its weighted recurrence adds tracery beneath the larger skeleton. Fold changes radial squareness and coffer angles; recursive scale controls the ratio between vaults; parameter orbit adds bounded twist.
+**Recursive vault** combines rounded square radial bands, broad architectural buttresses and recursively reflected coffer surfaces. Narrow bevels and tracery share the same recurrence coordinates as those larger bodies. Fold changes radial squareness and coffer angles; recursive scale controls the ratio between vaults; parameter orbit adds bounded twist.
 
 **Inversion foam** repeatedly reflects a point into a tiled cell, then inverts its radius. Round shell traps at successive levels create nested porous structures. Reflection makes cell edges continuous before inversion. A 0.07 denominator floor prevents singular coordinate expansion.
 
-**Filament atlas** applies coupled harmonic warps and rotational recurrence to the periodic chart. Harmonic ridges form branching strands whose geometry changes at successive recurrence levels. Fold controls rotation and expansion, and power controls ridge frequency. Recovered texture contributes no geometry.
+**Filament atlas** applies coupled harmonic warps and rotational recurrence to the periodic chart. Wide harmonic ridges form branching membrane bodies, with narrow strands sharing their center lines. Geometry changes at successive recurrence levels. Fold controls rotation and expansion, and power controls ridge frequency. Recovered texture contributes no geometry.
 
 **Crystal fold** combines planar box folds, bounded radial inversions and negative affine expansion. A derivative estimate and orbit traps expose fractured boundaries and facets. This is a planar Mandelbox-style rendering approximation. Its distance is not an exact Euclidean distance and does not support physical collision or volume claims.
 
@@ -88,3 +88,9 @@ Nine geometry tests passed under Node before the execution environment became un
 After the environment reconnected, the exact published source blobs were restored locally and all ten geometry tests passed under Node. Each local file's Git blob hash matched the remotely preserved object. The V8 report remains separate evidence of the recovery path.
 
 Real WebGL2 compilation, rendered-mask comparisons, long sequences and visual inspection remain separate required gates. Scalar tests do not establish attractive output, temporal image stability, TITAN RTX/Firefox performance or owner artistic acceptance.
+
+## First actual-render review and structural revision
+
+The first exact-source CI gallery (`0d2e4afc16af9495606fc680080a567a2b62c29a`) compiled and rendered the new fields, but independent inspection rejected the vault and filament compositions as predominantly black, sparse outlines. Passing compilation and continuity checks did not establish a successful visual experience. The foam appeared as repeated isolated rings; the crystal showed a promising but small and low-contrast bounded face. Their authored gallery configurations require separate inspection.
+
+The next geometry revision adds resolved buttress/coffer surfaces to the vault and membrane bodies beneath filament veins. It keeps the existing chart, recurrence, narrow detail, static-mask rule and iteration limits. It does not increase ambient light to conceal absent geometry. The same scalar sample grid and parameters changed vault coverage from 10.2% to 50.4% and filament coverage from 9.0% to 46.4%, while preserving substantial open space. These numbers exclude derivative filtering and measure occupancy only; the subsequent source-matched browser gallery must judge the actual composition, motion, filtering and material. The reference fixture revision is recorded explicitly as `resolved-structure-2026-12-08`.

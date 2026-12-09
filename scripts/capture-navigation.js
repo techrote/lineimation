@@ -9,6 +9,42 @@ const { pathToFileURL } = require('node:url');
 const { execFileSync } = require('node:child_process');
 const defaultFixture = require('../fixtures/browser-trajectories.json');
 
+function writeSequenceViewer(outputDirectory, report) {
+  const data = { status: report.status, failure: report.failure || null, sourceCommit: report.sourceCommit,
+    width: report.width, height: report.height, quality: report.quality,
+    cases: report.cases.map(entry => ({ id: entry.id, sampleStride: entry.sampleStride,
+      frames: entry.frames.filter(frame => frame.image).map(frame => ({ image: frame.image, index: frame.index,
+        time: frame.time, worldTime: frame.worldTime, width: frame.width, height: frame.height })) })) };
+  const encoded = JSON.stringify(data).replaceAll('<', '\\u003c');
+  const html = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LINEIMATION — captured navigation sequences</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080d16;color:#d5e5ec;font:15px system-ui,sans-serif}main{max-width:1400px;margin:auto;padding:22px}h1{font-size:23px;letter-spacing:.08em}p{line-height:1.5;color:#a6bac7}.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 0}button,select,input{font:inherit}button,select{padding:8px 12px;border:1px solid #415a6b;border-radius:4px;background:#102332;color:#d5e5ec}label{display:flex;gap:9px;align-items:center}#seek{flex:1;min-width:200px}figure{margin:0;background:#03060b;min-height:180px;display:grid;place-items:center}img{max-width:100%;max-height:70vh;object-fit:contain}#meta{font-variant-numeric:tabular-nums;padding:12px 0;color:#9edbd9}a{color:#87d0d9}#failure{color:#ffc69b}small{overflow-wrap:anywhere}
+</style></head><body><main>
+<h1>LINEIMATION · CAPTURED JOURNEYS</h1>
+<p>These are actual retained canvas frames at deterministic simulation times. Playback changes their timing only; it does not create or interpolate images. This viewer does not establish real-time rendering FPS.</p>
+<div class="controls"><label>Sequence <select id="sequence"></select></label><button id="previous">Previous frame</button><button id="play">Play</button><button id="next">Next frame</button><label>Playback <select id="speed"><option value="1">1× simulation time</option><option value="4" selected>4× simulation time</option><option value="16">16× simulation time</option></select></label></div>
+<div class="controls"><label for="seek">Retained frame</label><input id="seek" type="range" min="0" max="0" value="0" step="1"></div>
+<figure><img id="frame" alt="Actual captured fractal frame"></figure><div id="meta"></div><p id="failure"></p>
+<p><a href="navigation-report.json">Full numerical and device report</a></p><small id="source"></small>
+</main><script>
+'use strict';const data=${encoded};
+const sequence=document.getElementById('sequence'),seek=document.getElementById('seek'),frame=document.getElementById('frame'),meta=document.getElementById('meta'),play=document.getElementById('play'),speed=document.getElementById('speed');
+let selected=0,index=0,timer=null,playing=false;
+data.cases.forEach((item,i)=>{const option=document.createElement('option');option.value=i;option.textContent=item.id+' · '+item.frames.length+' retained frames';sequence.appendChild(option);});
+document.getElementById('source').textContent='Capture status: '+data.status+' · Source commit: '+(data.sourceCommit||'unavailable')+' · Quality: '+JSON.stringify(data.quality);
+document.getElementById('failure').textContent=data.failure||'';
+function stop(){playing=false;clearTimeout(timer);timer=null;play.textContent='Play';}
+function show(){const item=data.cases[selected],frames=item?item.frames:[];seek.max=Math.max(0,frames.length-1);index=Math.max(0,Math.min(index,frames.length-1));seek.value=Math.max(0,index);const sample=frames[index];if(!sample){frame.removeAttribute('src');meta.textContent='No retained frames in this case.';return;}frame.src=sample.image;frame.alt=item.id+' at simulation time '+sample.time.toFixed(3)+' seconds';const previous=frames[Math.max(0,index-1)],gap=index?sample.time-previous.time:frames.length>1?frames[1].time-sample.time:0;meta.textContent='Frame '+(index+1)+' / '+frames.length+' · route time '+sample.time.toFixed(3)+' s · world time '+sample.worldTime.toFixed(3)+' s · '+sample.width+' × '+sample.height+' · retained sample interval '+gap.toFixed(6)+' s'+(gap>0?' ('+(1/gap).toFixed(3)+' samples/s; not measured FPS)':'');}
+function schedule(){if(!playing)return;const frames=data.cases[selected]?.frames||[];if(index>=frames.length-1){stop();return;}const gap=frames[index+1].time-frames[index].time;timer=setTimeout(()=>{index++;show();schedule();},Math.max(8,gap*1000/Number(speed.value)));}
+sequence.addEventListener('change',()=>{stop();selected=Number(sequence.value);index=0;show();});seek.addEventListener('input',()=>{stop();index=Number(seek.value);show();});
+document.getElementById('previous').addEventListener('click',()=>{stop();index--;show();});document.getElementById('next').addEventListener('click',()=>{stop();index++;show();});
+play.addEventListener('click',()=>{if(playing){stop();return;}const frames=data.cases[selected]?.frames||[];if(frames.length<2)return;if(index>=frames.length-1)index=0;playing=true;play.textContent='Pause';show();schedule();});speed.addEventListener('change',()=>{if(playing){clearTimeout(timer);schedule();}});show();
+</script></body></html>`;
+  fs.writeFileSync(path.join(outputDirectory, 'index.html'), html);
+}
+
 function sampleTimes(definition, stride = 1) {
   if (!Number.isFinite(definition.duration) || definition.duration <= 0 || definition.duration > 3600 ||
       !Number.isFinite(definition.sampleStep) || definition.sampleStep <= 0 || !Number.isFinite(stride)) {
@@ -96,9 +132,10 @@ async function captureNavigation(page, options = {}) {
         return api.snapshot();
       }, { definition, quality });
       fs.writeFileSync(path.join(directory, 'profile.json'), JSON.stringify(profile, null, 2));
-      const entry = { id: definition.id, definition, frames: [], status: 'running' };
+      const caseStride = definition.forceDense ? 1 : stride;
+      const entry = { id: definition.id, definition, sampleStride: caseStride, frames: [], status: 'running' };
       report.cases.push(entry);
-      const times = sampleTimes(definition, stride);
+      const times = sampleTimes(definition, caseStride);
       for (let order = 0; order < times.length; order += 1) {
         const sample = times[order];
         const save = order === 0 || order === times.length - 1 || sample.index % definition.saveEvery === 0;
@@ -166,6 +203,10 @@ async function captureNavigation(page, options = {}) {
           throw new Error(definition.id + ': locked silhouette changed at ' + sample.time + 's (' + frame.maskChangedPixels + ' pixels).');
         }
       }
+      if (definition.expectGeometryEvolution) {
+        entry.geometryEvolutionObserved = entry.frames.some(frame => frame.colorDifference?.changedPixelFraction > 0);
+        if (!entry.geometryEvolutionObserved) throw new Error(definition.id + ': interior remained static while its geometry clock should evolve.');
+      }
       entry.status = 'captured';
       entry.finalProfile = await page.evaluate(() => window.LineimationTest.snapshot());
       fs.writeFileSync(path.join(directory, 'sequence.json'), JSON.stringify(entry, null, 2));
@@ -178,6 +219,7 @@ async function captureNavigation(page, options = {}) {
     report.status = 'failed'; report.failure = String(error); throw error;
   } finally {
     fs.writeFileSync(path.join(outputDirectory, 'navigation-report.json'), JSON.stringify(report, null, 2));
+    writeSequenceViewer(outputDirectory, report);
     if (original) await page.evaluate(payload => {
       delete window.__lineimationNavigationCapture; window.LineimationTest.restore(payload);
     }, original).catch(() => {});
@@ -186,7 +228,7 @@ async function captureNavigation(page, options = {}) {
   return report;
 }
 
-module.exports = { sampleTimes, captureNavigation };
+module.exports = { sampleTimes, captureNavigation, writeSequenceViewer };
 
 if (require.main === module) {
   (async () => {

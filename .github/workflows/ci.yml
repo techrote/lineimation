@@ -1,7 +1,7 @@
 name: CI
 on:
   push:
-    branches: [main, renaissance/infinite-fractal-expedition-001]
+    branches: [main]
   pull_request:
 permissions:
   contents: read
@@ -22,7 +22,7 @@ jobs:
   webgl:
     needs: test
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,20 +33,29 @@ jobs:
       - name: Install development-only browser harness
         run: npm install --no-save --package-lock=false playwright@1.62.1
       - run: npx playwright install --with-deps chromium
-      - name: Exact-source offline evaluator
-        run: python3 scripts/package-evaluator.py
       - name: Compile and measure actual WebGL2 frames
         env:
           LINEIMATION_CAPTURE_WIDTH: 384
-          LINEIMATION_BENCH_FRAMES: 24
+          LINEIMATION_BENCH_FRAMES: 120
         run: node scripts/browser-renderer.js
       - name: Deterministic camera and expedition sequences
         if: always()
         env:
-          LINEIMATION_CAPTURE_WIDTH: 384
-          LINEIMATION_CAPTURE_HEIGHT: 216
-          LINEIMATION_CAPTURE_QUICK: 1
+          LINEIMATION_CAPTURE_WIDTH: 640
+          LINEIMATION_CAPTURE_HEIGHT: 360
         run: node scripts/capture-navigation.js artifacts/navigation
+      - name: Curated exploration gallery
+        if: always()
+        env:
+          LINEIMATION_GALLERY_WIDTH: 1280
+          LINEIMATION_GALLERY_HEIGHT: 720
+        run: node scripts/capture-gallery.js
+      - name: Exact-source offline evaluator with gallery
+        if: always()
+        run: python3 scripts/package-evaluator.py
+      - name: Actual instrument and extracted offline interactions
+        if: always()
+        run: node scripts/browser-app.js
       - uses: actions/upload-artifact@v4
         if: always()
         with:

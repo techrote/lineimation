@@ -9,9 +9,11 @@ const output = path.resolve(process.env.LINEIMATION_RENDERER_OUTPUT || path.join
 const width = Math.max(128, Math.min(1920, Number(process.env.LINEIMATION_CAPTURE_WIDTH) || 640));
 const height = Math.round(width * 9 / 16);
 const benchmarkFrames = Math.max(0, Math.min(240, Number(process.env.LINEIMATION_BENCH_FRAMES) || 0));
+const cadenceFrames = Math.max(3, Math.min(240, Math.trunc(Number(process.env.LINEIMATION_CADENCE_FRAMES) || 48)));
+const cadenceWidth = Math.max(128, Math.min(1920, Math.trunc(Number(process.env.LINEIMATION_CADENCE_WIDTH) || 640)));
 fs.mkdirSync(output, { recursive: true });
 const report = {
-  schema: 1, sourceCommit: require('node:child_process').execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(), startedAt: new Date().toISOString(), width, height,
+  schema: 2, sourceCommit: require('node:child_process').execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(), startedAt: new Date().toISOString(), width, height,
   purpose: 'Real WebGL2 compilation, deterministic rendered pixels and resource lifecycle; software browser evidence is separate from owner GPU qualification.',
   cases: [], console: [], pageErrors: [], complete: false
 };
@@ -91,7 +93,7 @@ async function qualify() {
       }
       function originalProgram() {
         const reference = document.createElement('canvas'); reference.width = canvas.width; reference.height = canvas.height;
-        const gl = reference.getContext('webgl2', { alpha: false, antialias: false, preserveDrawingBuffer: true });
+        const gl = reference.getContext('webgl2', { alpha: false, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
         if (!gl) throw new Error('Second WebGL2 context unavailable for exact-source comparison.');
         function shader(type, source) {
           const handle = gl.createShader(type); gl.shaderSource(handle, source); gl.compileShader(handle);
@@ -134,7 +136,67 @@ async function qualify() {
           dispose() { gl.deleteProgram(program); gl.deleteTexture(image); gl.getExtension('WEBGL_lose_context')?.loseContext(); }
         };
       }
-      window.qualification = { renderer, fixtures, frame, difference, stats, originalProgram };
+      async function benchmark({ mode, rendererMode, material, frames, scheduling }) {
+        const gl = renderer.gl, fixture = fixtures[mode], probe = new Uint8Array(4);
+        const durations = [], completedAt = [], rafTimestamps = [], pixelSamples = [], errors = [];
+        let checksum = 2166136261, opaqueReadbacks = 0, successfulDraws = 0;
+        renderer.setQuality({ mode: rendererMode, samples: 1, material, resolutionScale: 1 });
+        // A browser may return from finish() before its rendering backend has
+        // completed the draw. Reading pixels demands an actual rendered result.
+        function readback(index) {
+          const x = (Math.imul(index + 1, 137) >>> 0) % canvas.width;
+          const y = (Math.imul(index + 1, 73) >>> 0) % canvas.height;
+          gl.readPixels(x, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, probe);
+          return { x, y };
+        }
+        for (let i = 0; i < 8; i += 1) {
+          renderer.render(fixture.state, fixture.pose, 0, { finish: true }); readback(i);
+          await new Promise(resolve => setTimeout(resolve, 0));
+        }
+        // Keep warm-up GPU queries outside this measurement window.
+        renderer.resetTimings();
+        const initialError = gl.getError();
+        if (initialError) errors.push({ frame: 'warmup', error: initialError });
+        const startedAt = performance.now();
+        for (let i = 0; i < frames; i += 1) {
+          if (scheduling === 'raf') {
+            const timestamp = await new Promise(resolve => requestAnimationFrame(resolve));
+            renderer.markFrame(timestamp); rafTimestamps.push(timestamp);
+          }
+          const start = performance.now();
+          if (renderer.render(fixture.state, fixture.pose, i / 60, { finish: true })) successfulDraws += 1;
+          const coordinate = readback(i), completed = performance.now();
+          durations.push(completed - start); completedAt.push(completed);
+          if (probe[3] === 255) opaqueReadbacks += 1;
+          for (const value of probe) checksum = Math.imul(checksum ^ value, 16777619);
+          pixelSamples.push({ frame: i, ...coordinate, rgba: Array.from(probe) });
+          const error = gl.getError();
+          if (error) errors.push({ frame: i, error });
+          if (scheduling !== 'raf') await new Promise(resolve => setTimeout(resolve, 0));
+        }
+        const endedAt = completedAt[completedAt.length - 1];
+        // Query availability requires event-loop turns even after readPixels.
+        // A bounded drain reports any remaining unavailable results explicitly.
+        let diagnostics;
+        for (let poll = 0; poll < 12; poll += 1) {
+          await new Promise(resolve => setTimeout(resolve, 0));
+          diagnostics = renderer.diagnostics();
+          if (!diagnostics.resources.pendingQueries) break;
+        }
+        const interval = values => values.slice(1).map((value, i) => value - values[i]);
+        const elapsedMs = endedAt - completedAt[0], totalWallMs = endedAt - startedAt;
+        const lastFrame = stats(renderer.pixels()), finalError = gl.getError();
+        if (finalError) errors.push({ frame: 'final-proof', error: finalError });
+        return {
+          pass: successfulDraws === frames && opaqueReadbacks === frames && errors.length === 0,
+          scheduling, frames, durations, completedIntervals: interval(completedAt), rafIntervals: interval(rafTimestamps),
+          elapsedMs, totalWallMs, achievedCompletedFPS: elapsedMs > 0 ? (frames - 1) * 1000 / elapsedMs : null,
+          successfulDraws, opaqueReadbacks, pixelChecksum: (checksum >>> 0).toString(16), pixelSamples, lastFrame,
+          glErrors: errors, diagnostics,
+          gpuQueryStatus: diagnostics.gpuDraw.count ? 'available' : diagnostics.device.gpuTimer ? 'supported-but-no-available-results' : 'unsupported'
+        };
+      }
+      window.qualification = { renderer, fixtures, frame, difference, stats, originalProgram, benchmark };
     });
 
     async function check(name, work) {
@@ -379,22 +441,47 @@ async function qualify() {
         { mode: 6, rendererMode: 'stable', material: 'luminous', role: 'new-family' },
         { mode: 8, rendererMode: 'stable', material: 'luminous', role: 'new-family' }
       ]) {
-        const samples = await page.evaluate(async ({ mode, rendererMode, material, frames }) => {
-          const q = qualification, durations = [];
-          q.renderer.setQuality({ mode: rendererMode, samples: 1, material });
-          for (let i = 0; i < 8; i += 1) q.renderer.render(q.fixtures[mode].state, q.fixtures[mode].pose, 0, { finish: true });
-          q.renderer.resetTimings();
-          for (let i = 0; i < frames; i += 1) {
-            const start = performance.now(); q.renderer.render(q.fixtures[mode].state, q.fixtures[mode].pose, i / 60, { finish: true });
-            durations.push(performance.now() - start);
-            await new Promise(resolve => setTimeout(resolve, 0));
-          }
-          return { durations, diagnostics: q.renderer.diagnostics() };
-        }, { ...setup, frames: benchmarkFrames });
+        const samples = await page.evaluate(options => qualification.benchmark(options), { ...setup, frames: benchmarkFrames, scheduling: 'serial' });
         report.benchmarks.push({ ...setup, width: 1920, height: 1080, quality: { mode: setup.rendererMode, samples: 1, resolutionScale: 1, material: setup.material },
-          synchronousSubmitAndFinishMs: percentiles(samples.durations), diagnostics: samples.diagnostics,
-          interpretation: 'Synchronous GPU-completion wall time; not achieved RAF FPS and not physical owner hardware.' });
+          completedSubmitAndReadbackMs: percentiles(samples.durations), completedFrameIntervalsMs: percentiles(samples.completedIntervals), ...samples,
+          interpretation: 'Completion requires one opaque RGBA pixel readback per draw. Wall time includes CPU submission, finish call and synchronous readback; only gpuDraw can represent GPU timer results. Serial throughput includes event-loop yields and is not RAF or physical display FPS.' });
+        report.cases.push({ name: 'readback-benchmark-' + setup.role + '-family-' + setup.mode, status: samples.pass ? 'pass' : 'fail',
+          successfulDraws: samples.successfulDraws, opaqueReadbacks: samples.opaqueReadbacks, glErrors: samples.glErrors });
         writeReport();
+      }
+
+      const cadenceHeight = Math.round(cadenceWidth * 9 / 16);
+      await page.evaluate(({ width, height }) => {
+        const c = document.getElementById('canvas'); c.width = width; c.height = height;
+        qualification.renderer.gl.viewport(0, 0, width, height);
+      }, { width: cadenceWidth, height: cadenceHeight });
+      report.rafBenchmarks = [];
+      for (const rendererMode of ['reference', 'stable']) {
+        const setup = { mode: 0, rendererMode, material: 'legacy', scheduling: 'raf', frames: cadenceFrames };
+        const samples = await page.evaluate(options => qualification.benchmark(options), setup);
+        report.rafBenchmarks.push({ ...setup, width: cadenceWidth, height: cadenceHeight,
+          quality: { mode: rendererMode, samples: 1, resolutionScale: 1, material: 'legacy' },
+          completedSubmitAndReadbackMs: percentiles(samples.durations), completedFrameIntervalsMs: percentiles(samples.completedIntervals),
+          rafCallbackIntervalsMs: percentiles(samples.rafIntervals), ...samples,
+          interpretation: 'Matched camera/state and i/60 world samples. One completed draw per actual requestAnimationFrame callback. Achieved FPS uses completion-to-completion elapsed time and includes mandatory readback overhead; physical presentation is not observed.' });
+        report.cases.push({ name: 'raf-readback-cadence-' + rendererMode, status: samples.pass ? 'pass' : 'fail',
+          successfulDraws: samples.successfulDraws, opaqueReadbacks: samples.opaqueReadbacks, glErrors: samples.glErrors });
+        writeReport();
+      }
+
+      await page.evaluate(() => { const c = document.getElementById('canvas'); c.width = 1920; c.height = 1080; qualification.renderer.gl.viewport(0, 0, 1920, 1080); });
+      report.gallery1080 = [];
+      for (const mode of [6, 7, 8, 9]) {
+        const filename = 'family-' + String(mode).padStart(2, '0') + '-1920x1080.png';
+        const configuration = await page.evaluate(mode => {
+          const q = qualification;
+          q.renderer.setQuality({ mode: 'stable', samples: 1, material: 'luminous', resolutionScale: 1 });
+          q.frame(mode, 3.25);
+          return { explorer: q.fixtures[mode].state.snapshot(), pose: q.fixtures[mode].pose, time: 3.25,
+            quality: q.renderer.quality, width: 1920, height: 1080 };
+        }, mode);
+        await canvasPng(page, path.join(output, filename));
+        report.gallery1080.push({ mode, file: filename, configuration });
       }
     }
 

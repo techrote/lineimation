@@ -1,0 +1,22 @@
+{
+  "schema": "lineimation.navigation-transition-regression.v1",
+  "scenario": {
+    "presetIndex": 1,
+    "advanceBeforeStartSeconds": 100,
+    "expedition": "vault-descent-v2",
+    "sampleHz": 240,
+    "durationSeconds": 1
+  },
+  "negativeControl": {
+    "sourceBlobSha": "52c2d60a58fcc45e0e36b806fc02eb352e0cd061",
+    "backwardSamples": 93,
+    "minimumLogStep": -0.0008399432017327513,
+    "totalLogDisplacement": 0.0008641574210770386
+  },
+  "corrected": {
+    "backwardSamples": 0,
+    "minimumLogStep": 0.0000015429959674406746,
+    "totalLogDisplacement": 0.055239157416941964,
+    "sourceBlobSha": "fef9b72ddde9e04a3de69c3ed85fc4569c8e46b0"
+  }
+}

@@ -1,48 +1,19 @@
-
-> lineimation@0.3.0-recovery test
-> npm run check && node --test tests/*.test.js
-
-
-> lineimation@0.3.0-recovery check
-> node --check src/curves.js && node --check src/core.js && node --check src/explorer-core.js && node --check src/app.js && node scripts/validate.js
-
-static fractal-explorer checks passed
-✔ Hilbert index/coordinate conversion round-trips (36.895447ms)
-✔ Morton encode/decode round-trips representative points (28.737204ms)
-✔ all recovered curve modes produce a complete pixel permutation (67.913785ms)
-✔ frame atlas curve write and frame blend remain bounded (1.720178ms)
-✔ frame schedules are permutations within the ring (18.761225ms)
-✔ engine is deterministic and evolves the timeline (141.730171ms)
-✔ recovered scenes are explicit settings and never auto-cycle (74.202106ms)
-✔ default scene evolution has a bounded single-frame response (728.367098ms)
-✔ group macros preserve proportional relationships around their baseline (1.084936ms)
-✔ expert parameter surface is broad and grouped (8.936099ms)
-✔ recovered attractors restore distinct visual states before playback (328.525439ms)
-✔ timeline reset returns to the selected recovered attractor (22.417321ms)
-✔ recovered scene identity controls the raw/attractor input blend (44.321697ms)
-✔ explorer exposes deep grouped fractal controls (34.034336ms)
-✔ all explorer presets normalize into the declared parameter ranges (50.936615ms)
-✔ grouped proportional macros preserve relative offsets from neutral (25.870696ms)
-✔ fixed-silhouette presets actually request silhouette locking (1.645452ms)
-✔ camera sampling supports unbounded signed logarithmic zoom (30.000773ms)
-✔ camera paths are deterministic (26.303542ms)
-✔ explorer snapshots round-trip parameters, macros, and baselines (44.178553ms)
-✔ restored snapshots clamp invalid numeric values to declared contracts (43.664062ms)
-✔ family IDs preserve the six original indices and declare geometric limits (44.388806ms)
-✔ new family parameter domains agree with the instrument controls (27.038051ms)
-✔ bounded navigation never wraps; unchanged reference is explicitly identified (1.985822ms)
-✔ log charts reindex exactly and remain continuous at scale seams (139.702707ms)
-✔ angular seams and unresolved centers remain finite and continuous (18.246035ms)
-✔ static masks stay exactly fixed while the interiors really evolve (1481.753512ms)
-✔ phase reduction keeps slow evolution smooth in long histories and rejects nonfinite input (1.261565ms)
-✔ extreme controls and coordinates yield finite fields within bounded work (21.73961ms)
-✔ iteration limits cannot be exceeded by the shared expert slider (1.750061ms)
-✔ versioned reference fixtures retain their documented scalar results (36.517919ms)
-ℹ tests 31
+✔ family IDs preserve the six original indices and declare geometric limits (1.847842ms)
+✔ new family parameter domains agree with the instrument controls (0.412889ms)
+✔ bounded navigation never wraps; unchanged reference is explicitly identified (0.547144ms)
+✔ log charts reindex exactly and remain continuous at scale seams (8.828894ms)
+✔ angular seams and unresolved centers remain finite and continuous (1.291306ms)
+✔ static masks stay exactly fixed while the interiors really evolve (97.278136ms)
+✔ vault and filament structures retain broad surfaces as well as open space (29.9079ms)
+✔ phase reduction keeps slow evolution smooth in long histories and rejects nonfinite input (0.542877ms)
+✔ extreme controls and coordinates yield finite fields within bounded work (3.277392ms)
+✔ iteration limits cannot be exceeded by the shared expert slider (5.806787ms)
+✔ versioned reference fixtures retain their documented scalar results (1.256797ms)
+ℹ tests 11
 ℹ suites 0
-ℹ pass 31
+ℹ pass 11
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 3992.362255
+ℹ duration_ms 281.612314

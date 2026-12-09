@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "sourceCommit": "fe5c44c0acca8bd400584eb1e151eeb30512a822",
+  "capturedAt": "2026-12-08T23:09:07.708Z",
+  "protocol": "Explicit saved time and locked camera. Original source untouched. Synchronous completion includes gl.finish, not a hardware GPU timer. Hosted software performance; no physical owner claim.",
+  "recoveredSha256": "d44d21ce8882336d4208a25d41bc10bfe6c879e72845f22daa4c5b01b6b41c3a",
+  "fixtures": [
+    {
+      "preset": 0,
+      "name": "Fixed silhouette writher",
+      "time": 12,
+      "camera": {
+        "x": 0,
+        "y": 0,
+        "logZoom": 2.3779178442120417
+      },
+      "supported": true,
+      "width": 640,
+      "height": 360,
+      "renderer": "llvmpipe, or similar",
+      "version": "WebGL 2.0",
+      "shadingLanguage": "WebGL GLSL ES 3.00",
+      "error": 0,
+      "compileCalls": [
+        {
+          "operation": "compileShader",
+          "ms": 0
+        },
+        {
+          "operation": "compileShader",
+          "ms": 0
+        },
+        {
+          "operation": "linkProgram",
+          "ms": 0
+        }
+      ],
+      "errors": [],
+      "image": "preset-00.png"
+    },
+    {
+      "preset": 1,
+      "name": "Infinite descent",
+      "time": 12,
+      "camera": {
+        "x": -0.07,
+        "y": 0.03,
+        "logZoom": 7.159999999999999
+      },
+      "supported": true,
+      "width": 640,
+      "height": 360,
+      "renderer": "llvmpipe, or similar",
+      "version": "WebGL 2.0",
+      "shadingLanguage": "WebGL GLSL ES 3.00",
+      "error": 0,
+      "compileCalls": [
+        {
+          "operation": "compileShader",
+          "ms": 0
+        },
+        {
+          "operation": "compileShader",
+          "ms": 0
+        },
+        {
+          "operation": "linkProgram",
+          "ms": 0
+        }
+      ],
+      "errors": [],
+      "image": "preset-01.png"
+    },
+    {
+      "preset": 2,
+      "name": "Reverse ascent",
+      "time": 12,
+      "camera": {
+        "x": 0.04,
+        "y": -0.02,
+        "logZoom": -3.8400000000000003
+      },
+      "supported": true,
+      "width": 640,
+      "height": 360,
+      "renderer": "llvmpipe, or similar",
+      "version": "WebGL 2.0",
+      "shadingLanguage": "WebGL GLSL ES 3.00",
+      "error": 0,
+      "compileCalls": [
+        {
+          "operation": "compileShader",
+          "ms": 0
+        },
+        {
+          "operation": "compileShader",
+          "ms": 0
+        },
+        {
+          "operation": "linkProgram",
+          "ms": 0
+        }
+      ],
+      "errors": [],
+      "image": "preset-02.png"
+    }
+  ],
+  "benchmark": [],
+  "browser": {
+    "kind": "firefox",
+    "version": "153.0",
+    "playwright": "1.62.1",
+    "softwareRequested": true
+  }
+}

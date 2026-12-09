@@ -412,3 +412,36 @@ test('v2 ramp derivatives agree with independent finite differences', () => {
     }
   }
 });
+
+test('starting v2 inward travel while moving never backs up toward the start anchor', () => {
+  const rig = new Navigation.CameraRig(new Explorer.ExplorerState(1)); rig.advance(100);
+  const before = rig.motion(); rig.startExpedition('vault-descent-v2'); motionClose(rig.motion(), before, 1e-8);
+  const initial = rig.pose().logZoom; let previous = initial;
+  for (let i = 0; i < 240; i += 1) {
+    rig.advance(1 / 240); const next = rig.pose().logZoom;
+    assert.ok(next >= previous - 1e-11, 'route entry must coast forward rather than return to its starting anchor');
+    previous = next;
+  }
+  assert.ok(rig.pose().logZoom - initial > 0.05);
+});
+
+test('stopping into Manual coasts to rest without backing up', () => {
+  const state = new Explorer.ExplorerState(1); state.cameraMode = 6;
+  const rig = new Navigation.CameraRig(state); rig.startExpedition('vault-descent-v2'); rig.advance(100);
+  const before = rig.motion(); rig.stopExpedition(); motionClose(rig.motion(), before, 1e-8);
+  let previous = rig.pose().logZoom;
+  for (let i = 0; i < 240; i += 1) {
+    rig.advance(1 / 240); const next = rig.pose().logZoom;
+    assert.ok(next >= previous - 1e-11, 'stopping must not force a return to the button-press position');
+    previous = next;
+  }
+});
+
+test('starting a new expedition from a paused or locked view has no hidden incoming coast', () => {
+  for (const freeze of ['setPaused', 'setLocked']) {
+    const rig = new Navigation.CameraRig(new Explorer.ExplorerState(1)); rig.advance(100); rig[freeze](true);
+    const before = rig.pose(); rig.startExpedition('vault-descent-v2'); poseClose(rig.pose(), before, 1e-12);
+    rig[freeze](false); rig.advance(1 / 60);
+    assert.ok(Math.abs(rig.pose().logZoom - before.logZoom) < 0.0001);
+  }
+});

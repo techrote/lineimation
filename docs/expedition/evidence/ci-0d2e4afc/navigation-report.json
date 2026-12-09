@@ -1,0 +1,5347 @@
+{
+  "schema": "lineimation.browser-trajectories.v1",
+  "sourceCommit": "0d2e4afc16af9495606fc680080a567a2b62c29a",
+  "dirtyTrackedFiles": [],
+  "runtimeSourceHashes": {
+    "index.html": "5f21833fdc130a8894c957338e86c90d7c8a7c8a77095913904f1f51ed636ef5",
+    "style.css": "fbdea632198cde3548413df7583873ebc1854c986c421ac75a1ca35b4f325c5a",
+    "src/curves.js": "fa125c475e2505b5278d307422911e43144da9443883fa11930d242b10319859",
+    "src/core.js": "3a557dd7de9d414419f636b06d4df79bd3fd8302e88f36679d79257acc81e01a",
+    "src/geometry.js": "b1eda1d8a3714efc0e0823e5b35eef1aaeccc8eb90803959afe2511dc92aabd6",
+    "src/collection.js": "e30cdd2becaec14d8dfe16aadb2796f22200c5f7d7be5b522692c1256550f1c4",
+    "src/explorer-core.js": "0e72cd70f140ff327f50388d18289e1a279e1967307fc168ce562fd851a3de4b",
+    "src/navigation.js": "561b9bcdf281580ed84464b70271853928462a4d9e79b23c19e084269b3ef3a6",
+    "src/shaders.js": "e07b1fa5a143c4ac28383c0e713d0787e9557a41a5ea90496b229015103957fb",
+    "src/render-pipeline.js": "bf9b3c56ca6e58278541f17e5bd8b9ed23f84306de95fc4e96206707de5ddd7b",
+    "src/session.js": "eb59e059447a48e9b961c11f6370a8835b7dfee96c92cc96674151c5082fd3fa",
+    "src/app.js": "77578a526bb42b9f2eb7a7ae573795d344537f893eb71e808df9fcb91d1c3c0d"
+  },
+  "width": 384,
+  "height": 216,
+  "quality": {
+    "mode": "stable",
+    "samples": 2,
+    "resolutionScale": 1,
+    "material": "luminous"
+  },
+  "sampleStride": 10,
+  "evidenceKind": "Actual WebGL canvas renders at deterministic simulation times; not a real-time FPS benchmark.",
+  "description": "Deterministic time-sampled browser renders. Sampling a four-minute path does not claim four minutes of real-time playback or a rendered frame rate.",
+  "cases": [
+    {
+      "id": "slow-flight",
+      "definition": {
+        "id": "slow-flight",
+        "preset": 1,
+        "cameraMode": 0,
+        "duration": 2,
+        "sampleStep": 0.016666666666666666,
+        "saveEvery": 6,
+        "params": {
+          "zoomRate": 0.01,
+          "evolveSpeed": 0,
+          "internalRotation": 0,
+          "writheSpeed": 0,
+          "sliceSpeed": 0,
+          "paletteSpeed": 0,
+          "textureFlow": 0,
+          "grain": 0,
+          "chromatic": 0,
+          "banding": 0,
+          "recoveredMix": 0
+        }
+      },
+      "frames": [
+        {
+          "index": 0,
+          "time": 0,
+          "worldTime": 0,
+          "pose": {
+            "x": -0.07,
+            "y": 0.03,
+            "logZoom": 0.2
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 12.5,
+          "meanEncodedLuminance": 0.13152999099784196,
+          "colorDifference": null,
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "slow-flight/frame-00000.png",
+          "pngSha256": "28e4fd28db60e43b23b19311a0e5e06f5a3a885e1c0880f10f87f628f5a0d0a3"
+        },
+        {
+          "index": 10,
+          "time": 0.16666666666666666,
+          "worldTime": 0.16666666666666666,
+          "pose": {
+            "x": -0.07,
+            "y": 0.03,
+            "logZoom": 0.20052790323056777
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.09999999999126885,
+          "meanEncodedLuminance": 0.13164116485858995,
+          "colorDifference": {
+            "meanAbsolute": 0.012114544248769466,
+            "maximumChannel": 0.47843137254901963,
+            "changedPixelFraction": 0.3572289737654321
+          },
+          "maskChangedPixels": null,
+          "glErrors": []
+        },
+        {
+          "index": 20,
+          "time": 0.3333333333333333,
+          "worldTime": 0.3333333333333333,
+          "pose": {
+            "x": -0.07,
+            "y": 0.03,
+            "logZoom": 0.2020858976941674
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.20000000001164153,
+          "meanEncodedLuminance": 0.13166766180053738,
+          "colorDifference": {
+            "meanAbsolute": 0.015513356834503349,
+            "maximumChannel": 0.48627450980392156,
+            "changedPixelFraction": 0.4150270061728395
+          },
+          "maskChangedPixels": null,
+          "glErrors": []
+        },
+        {
+          "index": 30,
+          "time": 0.5,
+          "worldTime": 0.5,
+          "pose": {
+            "x": -0.07,
+            "y": 0.03,
+            "logZoom": 0.20375003483901452
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.20000000001164153,
+          "meanEncodedLuminance": 0.13177752594700526,
+          "colorDifference": {
+            "meanAbsolute": 0.01570559615307028,
+            "maximumChannel": 0.4627450980392157,
+            "changedPixelFraction": 0.419945987654321
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "slow-flight/frame-00030.png",
+          "pngSha256": "7934a7fc38fac4e3c2ac5c3065c81631fa16990fce5c9c761a60050527c33eef"
+        },
+        {
+          "index": 40,
+          "time": 0.6666666666666666,
+          "worldTime": 0.6666666666666666,
+          "pose": {
+            "x": -0.07,
+            "y": 0.03,
+            "logZoom": 0.20541666703022604
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.20000000001164153,
+          "meanEncodedLuminance": 0.13221802820886813,
+          "colorDifference": {
+            "meanAbsolute": 0.01590128689078512,
+            "maximumChannel": 0.4745098039215686,
+            "changedPixelFraction": 0.42086226851851855
+          },
+          "maskChangedPixels": null,
+          "glErrors": []
+        },
+        {
+          "index": 50,
+          "time": 0.8333333333333334,
+          "worldTime": 0.8333333333333334,
+          "pose": {
+            "x": -0.07,
+            "y": 0.03,
+            "logZoom": 0.20708333333657583
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.3000000000029104,
+          "meanEncodedLuminance": 0.13232574982780093,
+          "colorDifference": {
+            "meanAbsolute": 0.015853755017953684,
+            "maximumChannel": 0.49411764705882355,
+            "changedPixelFraction": 0.42104311342592593
+          },
+          "maskChangedPixels": null,
+          "glErrors": []
+        },
+        {
+          "index": 60,
+          "time": 1,
+          "worldTime": 1,
+          "pose": {
+            "x": -0.07,
+            "y": 0.03,
+            "logZoom": 0.20875000000002608
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.09999999999126885,
+          "meanEncodedLuminance": 0.132478306941695,
+          "colorDifference": {
+            "meanAbsolute": 0.015803638520737514,
+            "maximumChannel": 0.47058823529411764,
+            "changedPixelFraction": 0.42081404320987653
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "slow-flight/frame-00060.png",
+          "pngSha256": "79815ca4b65650e20a089a64a037974ab57856ee97818e816e9d0127b4756fb1"
+        },
+        {
+          "index": 70,
+          "time": 1.1666666666666667,
+          "worldTime": 1.1666666666666667,
+          "pose": {
+            "x": -0.07,
+            "y": 0.03,
+            "logZoom": 0.21041666666666686
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.13276702438488322,
+          "colorDifference": {
+            "meanAbsolute": 0.015888773526385864,
+            "maximumChannel": 0.5215686274509804,
+            "changedPixelFraction": 0.42080198688271603
+          },
+          "maskChangedPixels": null,
+          "glErrors": []
+        },
+        {
+          "index": 80,
+          "time": 1.3333333333333333,
+          "worldTime": 1.3333333333333333,
+          "pose": {
+            "x": -0.07,
+            "y": 0.03,
+            "logZoom": 0.21208333333333335
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.3000000000029104,
+          "meanEncodedLuminance": 0.13284905813125353,
+          "colorDifference": {
+            "meanAbsolute": 0.016009053119704672,
+            "maximumChannel": 0.4745098039215686,
+            "changedPixelFraction": 0.4224054783950617
+          },
+          "maskChangedPixels": null,
+          "glErrors": []
+        },
+        {
+          "index": 90,
+          "time": 1.5,
+          "worldTime": 1.5,
+          "pose": {
+            "x": -0.07,
+            "y": 0.03,
+            "logZoom": 0.21375000000000002
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.1331509663594373,
+          "colorDifference": {
+            "meanAbsolute": 0.01608712768800936,
+            "maximumChannel": 0.49019607843137253,
+            "changedPixelFraction": 0.4234905478395062
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "slow-flight/frame-00090.png",
+          "pngSha256": "1449865ce082ff4e8e31dce2271c34e4484a6075089a4289639e5908d96c0cb6"
+        },
+        {
+          "index": 100,
+          "time": 1.6666666666666667,
+          "worldTime": 1.6666666666666667,
+          "pose": {
+            "x": -0.07,
+            "y": 0.03,
+            "logZoom": 0.21541666666666667
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.13334862393326832,
+          "colorDifference": {
+            "meanAbsolute": 0.01597091415012507,
+            "maximumChannel": 0.4823529411764706,
+            "changedPixelFraction": 0.4245876736111111
+          },
+          "maskChangedPixels": null,
+          "glErrors": []
+        },
+        {
+          "index": 110,
+          "time": 1.8333333333333333,
+          "worldTime": 1.8333333333333333,
+          "pose": {
+            "x": -0.07,
+            "y": 0.03,
+            "logZoom": 0.21708333333333335
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.13389291228846475,
+          "colorDifference": {
+            "meanAbsolute": 0.01593245998244977,
+            "maximumChannel": 0.48627450980392156,
+            "changedPixelFraction": 0.42551601080246915
+          },
+          "maskChangedPixels": null,
+          "glErrors": []
+        },
+        {
+          "index": 120,
+          "time": 2,
+          "worldTime": 2,
+          "pose": {
+            "x": -0.07,
+            "y": 0.03,
+            "logZoom": 0.21875
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.1338740601453699,
+          "colorDifference": {
+            "meanAbsolute": 0.016146132771524248,
+            "maximumChannel": 0.5333333333333333,
+            "changedPixelFraction": 0.42546778549382713
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "slow-flight/frame-00120.png",
+          "pngSha256": "e543999f60f32daa69f8b67ce2aa11da29cbe8f307ded5c1264b693ffee632a8"
+        }
+      ],
+      "status": "captured",
+      "finalProfile": {
+        "kind": "lineimation-profile",
+        "version": 2,
+        "savedAt": "2026-12-08T23:50:15.658Z",
+        "explorer": {
+          "version": 2,
+          "presetId": "infinite-descent-v1",
+          "familyId": "recursive-bloom-v1",
+          "presetIndex": 1,
+          "fractalMode": 0,
+          "cameraMode": 0,
+          "recoveredScene": 11,
+          "params": {
+            "zoomRate": 0.01,
+            "zoomBase": 0.2,
+            "centerX": -0.07,
+            "centerY": 0.03,
+            "panSpeed": 0.05,
+            "orbitRadius": 0.025,
+            "orbitSpeed": 0.15,
+            "cameraLag": 8,
+            "evolveSpeed": 0,
+            "internalRotation": 0,
+            "writheAmount": 0.34,
+            "writheScale": 5.5,
+            "writheSpeed": 0,
+            "sliceSpeed": 0,
+            "parameterOrbit": 0.08,
+            "breathe": 0.04,
+            "iterations": 46,
+            "power": 2,
+            "bailout": 12,
+            "fold": 1.12,
+            "lacunarity": 2,
+            "fractalScale": 1.15,
+            "silhouetteLock": 0.72,
+            "silhouetteSoftness": 0.04,
+            "shapeThreshold": 0.45,
+            "contourDensity": 48,
+            "contourStrength": 0.42,
+            "glow": 1.45,
+            "recoveredMix": 0,
+            "textureScale": 3.5,
+            "textureFlow": 0,
+            "grain": 0,
+            "chromatic": 0,
+            "banding": 0,
+            "palettePhase": 0.06,
+            "paletteSpeed": 0,
+            "saturation": 1.3,
+            "contrast": 1.12,
+            "exposure": 1.08,
+            "gamma": 0.98
+          },
+          "groupBaselines": {
+            "camera": {
+              "zoomRate": 0.01,
+              "zoomBase": 0.2,
+              "centerX": -0.07,
+              "centerY": 0.03,
+              "panSpeed": 0.05,
+              "orbitRadius": 0.025,
+              "orbitSpeed": 0.15,
+              "cameraLag": 8
+            },
+            "evolution": {
+              "evolveSpeed": 0,
+              "internalRotation": 0,
+              "writheAmount": 0.34,
+              "writheScale": 5.5,
+              "writheSpeed": 0,
+              "sliceSpeed": 0,
+              "parameterOrbit": 0.08,
+              "breathe": 0.04
+            },
+            "geometry": {
+              "iterations": 46,
+              "power": 2,
+              "bailout": 12,
+              "fold": 1.12,
+              "lacunarity": 2,
+              "fractalScale": 1.15,
+              "silhouetteLock": 0.72,
+              "silhouetteSoftness": 0.04,
+              "shapeThreshold": 0.45
+            },
+            "shader": {
+              "contourDensity": 48,
+              "contourStrength": 0.42,
+              "glow": 1.45,
+              "recoveredMix": 0,
+              "textureScale": 3.5,
+              "textureFlow": 0,
+              "grain": 0,
+              "chromatic": 0,
+              "banding": 0
+            },
+            "colour": {
+              "palettePhase": 0.06,
+              "paletteSpeed": 0,
+              "saturation": 1.3,
+              "contrast": 1.12,
+              "exposure": 1.08,
+              "gamma": 0.98
+            }
+          },
+          "groupFactors": {
+            "camera": 1,
+            "evolution": 1,
+            "geometry": 1,
+            "shader": 1,
+            "colour": 1
+          }
+        },
+        "navigation": {
+          "version": 2,
+          "simTime": 2,
+          "worldClockError": 0,
+          "cameraTime": 2,
+          "cameraClockError": 0,
+          "manual": {
+            "x": 0,
+            "y": 0,
+            "zoom": 0
+          },
+          "locked": false,
+          "paused": false,
+          "configuration": {
+            "cameraMode": 0,
+            "params": {
+              "zoomRate": 0.01,
+              "zoomBase": 0.2,
+              "centerX": -0.07,
+              "centerY": 0.03,
+              "panSpeed": 0.05,
+              "orbitRadius": 0.025,
+              "orbitSpeed": 0.15,
+              "cameraLag": 8
+            }
+          },
+          "pose": {
+            "x": -0.07,
+            "y": 0.03,
+            "logZoom": 0.21875
+          },
+          "segment": {
+            "configuration": {
+              "cameraMode": 0,
+              "params": {
+                "zoomRate": 0.01,
+                "zoomBase": 0.2,
+                "centerX": -0.07,
+                "centerY": 0.03,
+                "panSpeed": 0.05,
+                "orbitRadius": 0.025,
+                "orbitSpeed": 0.15,
+                "cameraLag": 8
+              }
+            },
+            "phaseTime": 0,
+            "elapsed": 2,
+            "clockError": 0,
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "initial": [
+              [
+                -0.07,
+                0,
+                0,
+                0
+              ],
+              [
+                0.03,
+                0,
+                0,
+                0
+              ],
+              [
+                0.2,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "expedition": {
+            "version": 1,
+            "id": "vault-descent-v2",
+            "duration": 240,
+            "intensity": 1,
+            "elapsed": 0,
+            "clockError": 0,
+            "status": "idle"
+          },
+          "route": null
+        },
+        "quality": {
+          "mode": "stable",
+          "samples": 2,
+          "resolutionScale": 1,
+          "material": "luminous"
+        },
+        "calmMotion": false,
+        "authoring": {
+          "id": "vault-descent-v2",
+          "duration": 240,
+          "intensity": 1
+        },
+        "texture": {
+          "kind": "recovered",
+          "recoveredScene": 11
+        }
+      }
+    },
+    {
+      "id": "stationary-interior",
+      "definition": {
+        "id": "stationary-interior",
+        "preset": 0,
+        "cameraMode": 6,
+        "lockCamera": true,
+        "duration": 8,
+        "sampleStep": 0.25,
+        "saveEvery": 2,
+        "compareMask": true,
+        "expectFixedMask": true,
+        "params": {
+          "silhouetteLock": 1,
+          "grain": 0
+        }
+      },
+      "frames": [
+        {
+          "index": 0,
+          "time": 0,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 1.1
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.2918583148849373,
+          "colorDifference": null,
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "stationary-interior/frame-00000.png",
+          "pngSha256": "92e980dd7c3e3e49c8a24b81e40fe239af8ccb1f71525e36308fc81465c2da9d"
+        },
+        {
+          "index": 10,
+          "time": 2.5,
+          "worldTime": 2.5,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 1.1
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.2984332173752571,
+          "colorDifference": {
+            "meanAbsolute": 0.0629849165103284,
+            "maximumChannel": 0.4117647058823529,
+            "changedPixelFraction": 0.7473114390432098
+          },
+          "maskChangedPixels": 0,
+          "glErrors": [],
+          "image": "stationary-interior/frame-00010.png",
+          "pngSha256": "b53311dcb25d515adb3da0d71b9374ab45de229f6ed40d12caf6ca82bf38ee16"
+        },
+        {
+          "index": 20,
+          "time": 5,
+          "worldTime": 5,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 1.1
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.20000000001164153,
+          "meanEncodedLuminance": 0.29561915599105737,
+          "colorDifference": {
+            "meanAbsolute": 0.06104104257443718,
+            "maximumChannel": 0.40784313725490196,
+            "changedPixelFraction": 0.7470823688271605
+          },
+          "maskChangedPixels": 0,
+          "glErrors": [],
+          "image": "stationary-interior/frame-00020.png",
+          "pngSha256": "8dcae6106881a02f2f615953abd843767e25155bdc4fd851f47172af0c1273ff"
+        },
+        {
+          "index": 30,
+          "time": 7.5,
+          "worldTime": 7.5,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 1.1
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.09999999999126885,
+          "meanEncodedLuminance": 0.2894574785918935,
+          "colorDifference": {
+            "meanAbsolute": 0.05944314582829016,
+            "maximumChannel": 0.4235294117647059,
+            "changedPixelFraction": 0.7473234953703703
+          },
+          "maskChangedPixels": 0,
+          "glErrors": [],
+          "image": "stationary-interior/frame-00030.png",
+          "pngSha256": "afed02f54314827c2f3a2dac36acfe8e0cede543b1baa3f7dc30d55e6dc947b1"
+        },
+        {
+          "index": 32,
+          "time": 8,
+          "worldTime": 8,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 1.1
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.09999999999126885,
+          "meanEncodedLuminance": 0.28060199717092776,
+          "colorDifference": {
+            "meanAbsolute": 0.05831941733740821,
+            "maximumChannel": 0.4196078431372549,
+            "changedPixelFraction": 0.7434775270061729
+          },
+          "maskChangedPixels": 0,
+          "glErrors": [],
+          "image": "stationary-interior/frame-00032.png",
+          "pngSha256": "adf07758c7acaa3349989e7db8feb0321d9858efcf1a0a0f24a623ce6fdd397c"
+        }
+      ],
+      "status": "captured",
+      "finalProfile": {
+        "kind": "lineimation-profile",
+        "version": 2,
+        "savedAt": "2026-12-08T23:50:16.913Z",
+        "explorer": {
+          "version": 2,
+          "presetId": "fixed-silhouette-writher-v1",
+          "familyId": "recursive-bloom-v1",
+          "presetIndex": 0,
+          "fractalMode": 0,
+          "cameraMode": 6,
+          "recoveredScene": 4,
+          "params": {
+            "zoomRate": 0.16,
+            "zoomBase": 1.1,
+            "centerX": 0,
+            "centerY": 0,
+            "panSpeed": 0.04,
+            "orbitRadius": 0.04,
+            "orbitSpeed": 0.22,
+            "cameraLag": 7,
+            "evolveSpeed": 0.8,
+            "internalRotation": 1.45,
+            "writheAmount": 0.72,
+            "writheScale": 4.2,
+            "writheSpeed": 0.9,
+            "sliceSpeed": 0.32,
+            "parameterOrbit": 0.18,
+            "breathe": 0.12,
+            "iterations": 38,
+            "power": 2.1,
+            "bailout": 8,
+            "fold": 0.82,
+            "lacunarity": 2.05,
+            "fractalScale": 1,
+            "silhouetteLock": 1,
+            "silhouetteSoftness": 0.055,
+            "shapeThreshold": 0.48,
+            "contourDensity": 34,
+            "contourStrength": 0.36,
+            "glow": 1.25,
+            "recoveredMix": 0.28,
+            "textureScale": 2.4,
+            "textureFlow": 0.16,
+            "grain": 0,
+            "chromatic": 0.006,
+            "banding": 0.18,
+            "palettePhase": -0.28,
+            "paletteSpeed": 0.12,
+            "saturation": 1.22,
+            "contrast": 1.06,
+            "exposure": 1.02,
+            "gamma": 1
+          },
+          "groupBaselines": {
+            "camera": {
+              "zoomRate": 0.16,
+              "zoomBase": 1.1,
+              "centerX": 0,
+              "centerY": 0,
+              "panSpeed": 0.04,
+              "orbitRadius": 0.04,
+              "orbitSpeed": 0.22,
+              "cameraLag": 7
+            },
+            "evolution": {
+              "evolveSpeed": 0.8,
+              "internalRotation": 1.45,
+              "writheAmount": 0.72,
+              "writheScale": 4.2,
+              "writheSpeed": 0.9,
+              "sliceSpeed": 0.32,
+              "parameterOrbit": 0.18,
+              "breathe": 0.12
+            },
+            "geometry": {
+              "iterations": 38,
+              "power": 2.1,
+              "bailout": 8,
+              "fold": 0.82,
+              "lacunarity": 2.05,
+              "fractalScale": 1,
+              "silhouetteLock": 1,
+              "silhouetteSoftness": 0.055,
+              "shapeThreshold": 0.48
+            },
+            "shader": {
+              "contourDensity": 34,
+              "contourStrength": 0.36,
+              "glow": 1.25,
+              "recoveredMix": 0.28,
+              "textureScale": 2.4,
+              "textureFlow": 0.16,
+              "grain": 0,
+              "chromatic": 0.006,
+              "banding": 0.18
+            },
+            "colour": {
+              "palettePhase": -0.28,
+              "paletteSpeed": 0.12,
+              "saturation": 1.22,
+              "contrast": 1.06,
+              "exposure": 1.02,
+              "gamma": 1
+            }
+          },
+          "groupFactors": {
+            "camera": 1,
+            "evolution": 1,
+            "geometry": 1,
+            "shader": 1,
+            "colour": 1
+          }
+        },
+        "navigation": {
+          "version": 2,
+          "simTime": 8,
+          "worldClockError": 0,
+          "cameraTime": 0,
+          "cameraClockError": 0,
+          "manual": {
+            "x": 0,
+            "y": 0,
+            "zoom": 0
+          },
+          "locked": true,
+          "paused": false,
+          "configuration": {
+            "cameraMode": 6,
+            "params": {
+              "zoomRate": 0.16,
+              "zoomBase": 1.1,
+              "centerX": 0,
+              "centerY": 0,
+              "panSpeed": 0.04,
+              "orbitRadius": 0.04,
+              "orbitSpeed": 0.22,
+              "cameraLag": 7
+            }
+          },
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 1.1
+          },
+          "segment": {
+            "configuration": {
+              "cameraMode": 6,
+              "params": {
+                "zoomRate": 0.16,
+                "zoomBase": 1.1,
+                "centerX": 0,
+                "centerY": 0,
+                "panSpeed": 0.04,
+                "orbitRadius": 0.04,
+                "orbitSpeed": 0.22,
+                "cameraLag": 7
+              }
+            },
+            "phaseTime": 0,
+            "elapsed": 0,
+            "clockError": 0,
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "initial": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1.1,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "expedition": {
+            "version": 1,
+            "id": "vault-descent-v2",
+            "duration": 240,
+            "intensity": 1,
+            "elapsed": 0,
+            "clockError": 0,
+            "status": "idle"
+          },
+          "route": null
+        },
+        "quality": {
+          "mode": "stable",
+          "samples": 2,
+          "resolutionScale": 1,
+          "material": "luminous"
+        },
+        "calmMotion": false,
+        "authoring": {
+          "id": "vault-descent-v2",
+          "duration": 240,
+          "intensity": 1
+        },
+        "texture": {
+          "kind": "recovered",
+          "recoveredScene": 4
+        }
+      }
+    },
+    {
+      "id": "periodic-scale-seam",
+      "definition": {
+        "id": "periodic-scale-seam",
+        "preset": 1,
+        "family": 6,
+        "cameraMode": 6,
+        "duration": 1,
+        "sampleStep": 0.008333333333333333,
+        "saveEvery": 10,
+        "scaleSeam": {
+          "fractionalSpan": 0.02,
+          "worldTime": 4
+        },
+        "params": {
+          "recoveredMix": 0,
+          "grain": 0,
+          "banding": 0,
+          "chromatic": 0
+        }
+      },
+      "frames": [
+        {
+          "index": 0,
+          "time": 0,
+          "worldTime": 4,
+          "pose": {
+            "x": -0.07,
+            "y": 0.03,
+            "logZoom": 0.98
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.029199894320413946,
+          "colorDifference": null,
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "periodic-scale-seam/frame-00000.png",
+          "pngSha256": "89c8c8a1cfcd3c9457704f86e1d60d67d1418a59e3d646bcc05841039837d8f8"
+        },
+        {
+          "index": 10,
+          "time": 0.08333333333333333,
+          "worldTime": 4,
+          "pose": {
+            "x": -0.07,
+            "y": 0.03,
+            "logZoom": 0.9833333333333333
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.02923263679915696,
+          "colorDifference": {
+            "meanAbsolute": 0.0036373072248446704,
+            "maximumChannel": 0.25882352941176473,
+            "changedPixelFraction": 0.16705246913580246
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "periodic-scale-seam/frame-00010.png",
+          "pngSha256": "ca70e85a028a47713266177f5033bc9c69227482c7097b5218d8a4a7f95ce11c"
+        },
+        {
+          "index": 20,
+          "time": 0.16666666666666666,
+          "worldTime": 4,
+          "pose": {
+            "x": -0.07,
+            "y": 0.03,
+            "logZoom": 0.9866666666666667
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.029258439325028456,
+          "colorDifference": {
+            "meanAbsolute": 0.003600003530218672,
+            "maximumChannel": 0.2901960784313726,
+            "changedPixelFraction": 0.16672694830246915
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "periodic-scale-seam/frame-00020.png",
+          "pngSha256": "6c5e76d25463ef1962af17dfbec6c0b27b130bf1a85f5266d60e3d57d233c67c"
+        },
+        {
+          "index": 30,
+          "time": 0.25,
+          "worldTime": 4,
+          "pose": {
+            "x": -0.07,
+            "y": 0.03,
+            "logZoom": 0.99
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.029340017408422518,
+          "colorDifference": {
+            "meanAbsolute": 0.0037319927327927054,
+            "maximumChannel": 0.27450980392156865,
+            "changedPixelFraction": 0.1679808063271605
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "periodic-scale-seam/frame-00030.png",
+          "pngSha256": "e0416cdc69898cbccf7003eb58af7b973bdfdb487bba4712fdc0d39059965002"
+        },
+        {
+          "index": 40,
+          "time": 0.3333333333333333,
+          "worldTime": 4,
+          "pose": {
+            "x": -0.07,
+            "y": 0.03,
+            "logZoom": 0.9933333333333333
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.029422271393156944,
+          "colorDifference": {
+            "meanAbsolute": 0.0036754461944242716,
+            "maximumChannel": 0.30980392156862746,
+            "changedPixelFraction": 0.1681375385802469
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "periodic-scale-seam/frame-00040.png",
+          "pngSha256": "9e8c5cc20e08cd67925776e411a7e3c906ac1e8e294361966443796bb11bbb19"
+        },
+        {
+          "index": 50,
+          "time": 0.4166666666666667,
+          "worldTime": 4,
+          "pose": {
+            "x": -0.07,
+            "y": 0.03,
+            "logZoom": 0.9966666666666667
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.20000000001164153,
+          "meanEncodedLuminance": 0.029433082070051214,
+          "colorDifference": {
+            "meanAbsolute": 0.003651365059912854,
+            "maximumChannel": 0.23529411764705882,
+            "changedPixelFraction": 0.16882474922839505
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "periodic-scale-seam/frame-00050.png",
+          "pngSha256": "d01ab319d7b3ed4f7091220b2b5a198c3b4919e8ea150c72f721aaae0df8f64c"
+        },
+        {
+          "index": 60,
+          "time": 0.5,
+          "worldTime": 4,
+          "pose": {
+            "x": -0.07,
+            "y": 0.03,
+            "logZoom": 1
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.20000000001164153,
+          "meanEncodedLuminance": 0.029473155731846203,
+          "colorDifference": {
+            "meanAbsolute": 0.0037323236907931896,
+            "maximumChannel": 0.2980392156862745,
+            "changedPixelFraction": 0.1683666087962963
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "periodic-scale-seam/frame-00060.png",
+          "pngSha256": "7a54c0883d023707ba3d8295ace2bc6893e9efb68216e1dde8bff4be5969671c"
+        },
+        {
+          "index": 70,
+          "time": 0.5833333333333334,
+          "worldTime": 4,
+          "pose": {
+            "x": -0.07,
+            "y": 0.03,
+            "logZoom": 1.0033333333333334
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.3000000000029104,
+          "meanEncodedLuminance": 0.02951863797547703,
+          "colorDifference": {
+            "meanAbsolute": 0.0036669516057451787,
+            "maximumChannel": 0.25882352941176473,
+            "changedPixelFraction": 0.1687524112654321
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "periodic-scale-seam/frame-00070.png",
+          "pngSha256": "7d06a3f97b02cbdd74b55e63180b06b5a460ab8509a7ff8a1f181a8a574162b4"
+        },
+        {
+          "index": 80,
+          "time": 0.6666666666666666,
+          "worldTime": 4,
+          "pose": {
+            "x": -0.07,
+            "y": 0.03,
+            "logZoom": 1.0066666666666666
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.20000000001164153,
+          "meanEncodedLuminance": 0.02956087492060209,
+          "colorDifference": {
+            "meanAbsolute": 0.0037235611837327523,
+            "maximumChannel": 0.27058823529411763,
+            "changedPixelFraction": 0.16843894675925927
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "periodic-scale-seam/frame-00080.png",
+          "pngSha256": "5fc1302ff49319e136dca32df1cb53938074ae292f186ddbaa6bc4efa1887664"
+        },
+        {
+          "index": 90,
+          "time": 0.75,
+          "worldTime": 4,
+          "pose": {
+            "x": -0.07,
+            "y": 0.03,
+            "logZoom": 1.01
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.20000000001164153,
+          "meanEncodedLuminance": 0.029582237966399322,
+          "colorDifference": {
+            "meanAbsolute": 0.0037556798696844994,
+            "maximumChannel": 0.2784313725490196,
+            "changedPixelFraction": 0.16922260802469136
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "periodic-scale-seam/frame-00090.png",
+          "pngSha256": "76d2181b81e27d1619a53bbd9946a6db1f6c8f5706ae9bca608c27f9a837f772"
+        },
+        {
+          "index": 100,
+          "time": 0.8333333333333334,
+          "worldTime": 4,
+          "pose": {
+            "x": -0.07,
+            "y": 0.03,
+            "logZoom": 1.0133333333333334
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.02961009750971506,
+          "colorDifference": {
+            "meanAbsolute": 0.003730637380981199,
+            "maximumChannel": 0.27058823529411763,
+            "changedPixelFraction": 0.16994598765432098
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "periodic-scale-seam/frame-00100.png",
+          "pngSha256": "f2303693ca328479befa374dee003892154133ea13ee7a5e309c1af92a1c9d3c"
+        },
+        {
+          "index": 110,
+          "time": 0.9166666666666666,
+          "worldTime": 4,
+          "pose": {
+            "x": -0.07,
+            "y": 0.03,
+            "logZoom": 1.0166666666666666
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.029632807507294454,
+          "colorDifference": {
+            "meanAbsolute": 0.003790950536593238,
+            "maximumChannel": 0.27450980392156865,
+            "changedPixelFraction": 0.1689332561728395
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "periodic-scale-seam/frame-00110.png",
+          "pngSha256": "82b71c394c04f48350c714efc23e90ee7eb0b3f451d3b8a177d3eea087465a72"
+        },
+        {
+          "index": 120,
+          "time": 1,
+          "worldTime": 4,
+          "pose": {
+            "x": -0.07,
+            "y": 0.03,
+            "logZoom": 1.02
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.02965786364722723,
+          "colorDifference": {
+            "meanAbsolute": 0.0037057367314209636,
+            "maximumChannel": 0.2980392156862745,
+            "changedPixelFraction": 0.1691502700617284
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "periodic-scale-seam/frame-00120.png",
+          "pngSha256": "e098ba0b495fd5159c16e45a0c16dcd837452f59179f4c73b99750ab9378f86f"
+        }
+      ],
+      "status": "captured",
+      "finalProfile": {
+        "kind": "lineimation-profile",
+        "version": 2,
+        "savedAt": "2026-12-08T23:50:18.382Z",
+        "explorer": {
+          "version": 2,
+          "presetId": "infinite-descent-v1",
+          "familyId": "recursive-vault-v1",
+          "presetIndex": 1,
+          "fractalMode": 6,
+          "cameraMode": 6,
+          "recoveredScene": 11,
+          "params": {
+            "zoomRate": 0.58,
+            "zoomBase": 0.2,
+            "centerX": -0.07,
+            "centerY": 0.03,
+            "panSpeed": 0.05,
+            "orbitRadius": 0.025,
+            "orbitSpeed": 0.15,
+            "cameraLag": 8,
+            "evolveSpeed": 0.48,
+            "internalRotation": 0.42,
+            "writheAmount": 0.34,
+            "writheScale": 5.5,
+            "writheSpeed": 0.48,
+            "sliceSpeed": 0.16,
+            "parameterOrbit": 0.08,
+            "breathe": 0.04,
+            "iterations": 46,
+            "power": 2,
+            "bailout": 12,
+            "fold": 1.12,
+            "lacunarity": 2,
+            "fractalScale": 1.15,
+            "silhouetteLock": 0.72,
+            "silhouetteSoftness": 0.04,
+            "shapeThreshold": 0.45,
+            "contourDensity": 48,
+            "contourStrength": 0.42,
+            "glow": 1.45,
+            "recoveredMix": 0,
+            "textureScale": 3.5,
+            "textureFlow": 0.21,
+            "grain": 0,
+            "chromatic": 0,
+            "banding": 0,
+            "palettePhase": 0.06,
+            "paletteSpeed": 0.08,
+            "saturation": 1.3,
+            "contrast": 1.12,
+            "exposure": 1.08,
+            "gamma": 0.98
+          },
+          "groupBaselines": {
+            "camera": {
+              "zoomRate": 0.58,
+              "zoomBase": 0.2,
+              "centerX": -0.07,
+              "centerY": 0.03,
+              "panSpeed": 0.05,
+              "orbitRadius": 0.025,
+              "orbitSpeed": 0.15,
+              "cameraLag": 8
+            },
+            "evolution": {
+              "evolveSpeed": 0.48,
+              "internalRotation": 0.42,
+              "writheAmount": 0.34,
+              "writheScale": 5.5,
+              "writheSpeed": 0.48,
+              "sliceSpeed": 0.16,
+              "parameterOrbit": 0.08,
+              "breathe": 0.04
+            },
+            "geometry": {
+              "iterations": 46,
+              "power": 2,
+              "bailout": 12,
+              "fold": 1.12,
+              "lacunarity": 2,
+              "fractalScale": 1.15,
+              "silhouetteLock": 0.72,
+              "silhouetteSoftness": 0.04,
+              "shapeThreshold": 0.45
+            },
+            "shader": {
+              "contourDensity": 48,
+              "contourStrength": 0.42,
+              "glow": 1.45,
+              "recoveredMix": 0,
+              "textureScale": 3.5,
+              "textureFlow": 0.21,
+              "grain": 0,
+              "chromatic": 0,
+              "banding": 0
+            },
+            "colour": {
+              "palettePhase": 0.06,
+              "paletteSpeed": 0.08,
+              "saturation": 1.3,
+              "contrast": 1.12,
+              "exposure": 1.08,
+              "gamma": 0.98
+            }
+          },
+          "groupFactors": {
+            "camera": 1,
+            "evolution": 1,
+            "geometry": 1,
+            "shader": 1,
+            "colour": 1
+          }
+        },
+        "navigation": {
+          "version": 2,
+          "simTime": 0,
+          "worldClockError": 0,
+          "cameraTime": 0,
+          "cameraClockError": 0,
+          "manual": {
+            "x": 0,
+            "y": 0,
+            "zoom": 0
+          },
+          "locked": false,
+          "paused": false,
+          "configuration": {
+            "cameraMode": 6,
+            "params": {
+              "zoomRate": 0.58,
+              "zoomBase": 0.2,
+              "centerX": -0.07,
+              "centerY": 0.03,
+              "panSpeed": 0.05,
+              "orbitRadius": 0.025,
+              "orbitSpeed": 0.15,
+              "cameraLag": 8
+            }
+          },
+          "pose": {
+            "x": -0.07,
+            "y": 0.03,
+            "logZoom": 0.2
+          },
+          "segment": {
+            "configuration": {
+              "cameraMode": 6,
+              "params": {
+                "zoomRate": 0.58,
+                "zoomBase": 0.2,
+                "centerX": -0.07,
+                "centerY": 0.03,
+                "panSpeed": 0.05,
+                "orbitRadius": 0.025,
+                "orbitSpeed": 0.15,
+                "cameraLag": 8
+              }
+            },
+            "phaseTime": 0,
+            "elapsed": 0,
+            "clockError": 0,
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "initial": [
+              [
+                -0.07,
+                0,
+                0,
+                0
+              ],
+              [
+                0.03,
+                0,
+                0,
+                0
+              ],
+              [
+                0.2,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "expedition": {
+            "version": 1,
+            "id": "vault-descent-v2",
+            "duration": 240,
+            "intensity": 1,
+            "elapsed": 0,
+            "clockError": 0,
+            "status": "idle"
+          },
+          "route": null
+        },
+        "quality": {
+          "mode": "stable",
+          "samples": 2,
+          "resolutionScale": 1,
+          "material": "luminous"
+        },
+        "calmMotion": false,
+        "authoring": {
+          "id": "vault-descent-v2",
+          "duration": 240,
+          "intensity": 1
+        },
+        "texture": {
+          "kind": "recovered",
+          "recoveredScene": 11
+        }
+      }
+    },
+    {
+      "id": "vault-descent",
+      "definition": {
+        "id": "vault-descent",
+        "preset": 1,
+        "family": 6,
+        "cameraMode": 6,
+        "expedition": "vault-descent-v2",
+        "duration": 240,
+        "sampleStep": 1,
+        "saveEvery": 10,
+        "params": {
+          "grain": 0
+        }
+      },
+      "frames": [
+        {
+          "index": 0,
+          "time": 0,
+          "worldTime": 0,
+          "pose": {
+            "x": -0.07,
+            "y": 0.03,
+            "logZoom": 0.2
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.034551568901710565,
+          "colorDifference": null,
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "vault-descent/frame-00000.png",
+          "pngSha256": "316b6b8fdd9d328e20dbdf2744ba3e895bb7cdef804c989888cd50801068c8ad"
+        },
+        {
+          "index": 10,
+          "time": 10,
+          "worldTime": 10,
+          "pose": {
+            "x": 0.013326445573410797,
+            "y": 0.04483383324585935,
+            "logZoom": 0.8390788479561353
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.09999999999126885,
+          "meanEncodedLuminance": 0.027208439258834684,
+          "colorDifference": {
+            "meanAbsolute": 0.03825425328310336,
+            "maximumChannel": 0.592156862745098,
+            "changedPixelFraction": 0.28566261574074076
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "vault-descent/frame-00010.png",
+          "pngSha256": "0267b7d07f16d487613ace2ef8dee3d78f14663552fbe5ea41d9e90df585bad2"
+        },
+        {
+          "index": 20,
+          "time": 20,
+          "worldTime": 20,
+          "pose": {
+            "x": 0.10633283139244784,
+            "y": 0.049088026881285926,
+            "logZoom": 1.6918773933358142
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.09999999999126885,
+          "meanEncodedLuminance": 0.028235003687847718,
+          "colorDifference": {
+            "meanAbsolute": 0.0300608363844509,
+            "maximumChannel": 0.5843137254901961,
+            "changedPixelFraction": 0.2936077353395062
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "vault-descent/frame-00020.png",
+          "pngSha256": "f7b04c9b387ac3c8bf8e2b6c9ba27ded5c6983d89b1494e9178e3f57f3a84e68"
+        },
+        {
+          "index": 30,
+          "time": 30,
+          "worldTime": 30,
+          "pose": {
+            "x": 0.1484042763221341,
+            "y": 0.02933759333912289,
+            "logZoom": 2.411009939843448
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.09999999999126885,
+          "meanEncodedLuminance": 0.03007192562715149,
+          "colorDifference": {
+            "meanAbsolute": 0.033130881596465746,
+            "maximumChannel": 0.5725490196078431,
+            "changedPixelFraction": 0.2945601851851852
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "vault-descent/frame-00030.png",
+          "pngSha256": "049e0eccbc19f9a047db06ab29ea09bb1c741093b13f4b876178dbdb549b10bd"
+        },
+        {
+          "index": 40,
+          "time": 40,
+          "worldTime": 40,
+          "pose": {
+            "x": 0.14265487651421824,
+            "y": -0.015115382934386315,
+            "logZoom": 2.9624557939957668
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.031550067969351614,
+          "colorDifference": {
+            "meanAbsolute": 0.03675654225167433,
+            "maximumChannel": 0.5843137254901961,
+            "changedPixelFraction": 0.30787037037037035
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "vault-descent/frame-00040.png",
+          "pngSha256": "926f9a7520ddb2c870c5024d8086ca86a73dd785e56b88dcdb3f62d640b15663"
+        },
+        {
+          "index": 50,
+          "time": 50,
+          "worldTime": 50,
+          "pose": {
+            "x": 0.11539510680518236,
+            "y": -0.08026585449960671,
+            "logZoom": 3.3594031797923396
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.09999999999126885,
+          "meanEncodedLuminance": 0.03136976193721815,
+          "colorDifference": {
+            "meanAbsolute": 0.03928948990861777,
+            "maximumChannel": 0.5843137254901961,
+            "changedPixelFraction": 0.31886574074074076
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "vault-descent/frame-00050.png",
+          "pngSha256": "b68901b89427859070344d3ca5cdd248ffcee4a7305c576523f4867fca16afc6"
+        },
+        {
+          "index": 60,
+          "time": 60,
+          "worldTime": 60,
+          "pose": {
+            "x": 0.0983303206261168,
+            "y": -0.1579234835422807,
+            "logZoom": 3.658536351486446
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.031127081810962062,
+          "colorDifference": {
+            "meanAbsolute": 0.03867310427257323,
+            "maximumChannel": 0.592156862745098,
+            "changedPixelFraction": 0.31462191358024694
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "vault-descent/frame-00060.png",
+          "pngSha256": "65b43cf4d144491cd06ea5490cb74a4e126e8dd62a37c55cf6b67fbcce1218ad"
+        },
+        {
+          "index": 70,
+          "time": 70,
+          "worldTime": 70,
+          "pose": {
+            "x": 0.10800456504494194,
+            "y": -0.2372909472454037,
+            "logZoom": 3.9440772474334973
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.03375294423077746,
+          "colorDifference": {
+            "meanAbsolute": 0.04040543300653595,
+            "maximumChannel": 0.592156862745098,
+            "changedPixelFraction": 0.3236882716049383
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "vault-descent/frame-00070.png",
+          "pngSha256": "16383939b4eb5281a3bbbe1d7b4cd979e00ea4efd2eee45e75c6d66ed035a34d"
+        },
+        {
+          "index": 80,
+          "time": 80,
+          "worldTime": 80,
+          "pose": {
+            "x": 0.13519934033121844,
+            "y": -0.30721067406519065,
+            "logZoom": 4.3040744461064575
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.03422239227793975,
+          "colorDifference": {
+            "meanAbsolute": 0.04300698352900831,
+            "maximumChannel": 0.5843137254901961,
+            "changedPixelFraction": 0.32612364969135804
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "vault-descent/frame-00080.png",
+          "pngSha256": "917ce261c64c31cbe4ee776549152cadcbadca457cdb949065d2eed838c187f2"
+        },
+        {
+          "index": 90,
+          "time": 90,
+          "worldTime": 90,
+          "pose": {
+            "x": 0.15083341875585274,
+            "y": -0.3585043206104984,
+            "logZoom": 4.805614806225264
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.03442191347627003,
+          "colorDifference": {
+            "meanAbsolute": 0.04267695536290648,
+            "maximumChannel": 0.596078431372549,
+            "changedPixelFraction": 0.3269675925925926
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "vault-descent/frame-00090.png",
+          "pngSha256": "6ae3448796899677b8c9198a2524a3407bc2dbe37406eefff38adbb191b58ba1"
+        },
+        {
+          "index": 100,
+          "time": 100,
+          "worldTime": 100,
+          "pose": {
+            "x": 0.1247211699435874,
+            "y": -0.3858038116121981,
+            "logZoom": 5.475936470221748
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.20000000001164153,
+          "meanEncodedLuminance": 0.03187845922979556,
+          "colorDifference": {
+            "meanAbsolute": 0.038770122246429436,
+            "maximumChannel": 0.596078431372549,
+            "changedPixelFraction": 0.3213975694444444
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "vault-descent/frame-00100.png",
+          "pngSha256": "324a7593c4afc8a7dbca0337e550c55e5af8be47e0aedf7090fc4546d2027f91"
+        },
+        {
+          "index": 110,
+          "time": 110,
+          "worldTime": 110,
+          "pose": {
+            "x": 0.04559791297977084,
+            "y": -0.38841241033905305,
+            "logZoom": 6.294760496521316
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.033754855248469454,
+          "colorDifference": {
+            "meanAbsolute": 0.03760601687948842,
+            "maximumChannel": 0.6039215686274509,
+            "changedPixelFraction": 0.30615837191358025
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "vault-descent/frame-00110.png",
+          "pngSha256": "a2ab717ff60822b2c2f4d7f20fa4df33f6d48323ca6c6fbd3ca2944ab1bc5753"
+        },
+        {
+          "index": 120,
+          "time": 120,
+          "worldTime": 120,
+          "pose": {
+            "x": -0.06999999999999995,
+            "y": -0.37,
+            "logZoom": 7.2
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.03479924027176614,
+          "colorDifference": {
+            "meanAbsolute": 0.03802448963124344,
+            "maximumChannel": 0.6039215686274509,
+            "changedPixelFraction": 0.31071566358024694
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "vault-descent/frame-00120.png",
+          "pngSha256": "475cf7a9cbd811aa33bd4c47498e45c64fd06a1994ee15f61ca409a48ad5e585"
+        },
+        {
+          "index": 130,
+          "time": 130,
+          "worldTime": 130,
+          "pose": {
+            "x": -0.18559791297977057,
+            "y": -0.33725425947437204,
+            "logZoom": 8.105239503478684
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.09999999999126885,
+          "meanEncodedLuminance": 0.03338207495540668,
+          "colorDifference": {
+            "meanAbsolute": 0.03750609908315178,
+            "maximumChannel": 0.596078431372549,
+            "changedPixelFraction": 0.31376591435185186
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "vault-descent/frame-00130.png",
+          "pngSha256": "52f956ce87f22e87403c9880fa14adc9dd0f4c85b4ec5509893e52c72b3df5eb"
+        },
+        {
+          "index": 140,
+          "time": 140,
+          "worldTime": 140,
+          "pose": {
+            "x": -0.26472116994358746,
+            "y": -0.2978900894126886,
+            "logZoom": 8.924063529778254
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.09999999999126885,
+          "meanEncodedLuminance": 0.033059905809390035,
+          "colorDifference": {
+            "meanAbsolute": 0.04061560709674816,
+            "maximumChannel": 0.5803921568627451,
+            "changedPixelFraction": 0.3286795910493827
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "vault-descent/frame-00140.png",
+          "pngSha256": "ba3b39571392bed91103eaa509293080a86f7579724350e3dc3e6fc30996348f"
+        },
+        {
+          "index": 150,
+          "time": 150,
+          "worldTime": 150,
+          "pose": {
+            "x": -0.2908334187558527,
+            "y": -0.25858542079334146,
+            "logZoom": 9.594385193774738
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.09999999999126885,
+          "meanEncodedLuminance": 0.029734433863279498,
+          "colorDifference": {
+            "meanAbsolute": 0.03698400495743565,
+            "maximumChannel": 0.5882352941176471,
+            "changedPixelFraction": 0.31471836419753085
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "vault-descent/frame-00150.png",
+          "pngSha256": "283888cfdc796a8651113cbc6e840b4c8f8a5a8c2cccee5221980b68bf1c061c"
+        },
+        {
+          "index": 160,
+          "time": 160,
+          "worldTime": 160,
+          "pose": {
+            "x": -0.2751993403312185,
+            "y": -0.22341681394333254,
+            "logZoom": 10.09592555389354
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.030636932889317226,
+          "colorDifference": {
+            "meanAbsolute": 0.033220114177358186,
+            "maximumChannel": 0.5803921568627451,
+            "changedPixelFraction": 0.30514564043209874
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "vault-descent/frame-00160.png",
+          "pngSha256": "36ca7f0eb1b4bb6921a7bf29ef406e51c8fc084ec7bb46ce80ea3f63579aba5a"
+        },
+        {
+          "index": 170,
+          "time": 170,
+          "worldTime": 170,
+          "pose": {
+            "x": -0.248004565044942,
+            "y": -0.1932126537264852,
+            "logZoom": 10.455922752566503
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.029228784920830614,
+          "colorDifference": {
+            "meanAbsolute": 0.034398892015654,
+            "maximumChannel": 0.596078431372549,
+            "changedPixelFraction": 0.3180338541666667
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "vault-descent/frame-00170.png",
+          "pngSha256": "d1c5e859788538889c26c49dbb983888420101a893353c9c66c5c3dc1c7ea60f"
+        },
+        {
+          "index": 180,
+          "time": 180,
+          "worldTime": 180,
+          "pose": {
+            "x": -0.2383303206261168,
+            "y": -0.1659701404139533,
+            "logZoom": 10.741463648513554
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.027732391275599264,
+          "colorDifference": {
+            "meanAbsolute": 0.029818732727144356,
+            "maximumChannel": 0.596078431372549,
+            "changedPixelFraction": 0.2984061535493827
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "vault-descent/frame-00180.png",
+          "pngSha256": "57c8110356ff79e6ab4af0a5f90eb6e2e76f23224d086754e9248df303719840"
+        },
+        {
+          "index": 190,
+          "time": 190,
+          "worldTime": 190,
+          "pose": {
+            "x": -0.2553951068051824,
+            "y": -0.13817208247069454,
+            "logZoom": 11.04059682020766
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.02725493279664258,
+          "colorDifference": {
+            "meanAbsolute": 0.029266316544621963,
+            "maximumChannel": 0.5686274509803921,
+            "changedPixelFraction": 0.3039279513888889
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "vault-descent/frame-00190.png",
+          "pngSha256": "ea0350a0f4cb190f6f4c8514cde82be87000f4933aba1453af916b7c1e0c0f26"
+        },
+        {
+          "index": 200,
+          "time": 200,
+          "worldTime": 200,
+          "pose": {
+            "x": -0.28265487651421817,
+            "y": -0.10657881298781191,
+            "logZoom": 11.437544206004233
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.09999999999126885,
+          "meanEncodedLuminance": 0.027209821084134212,
+          "colorDifference": {
+            "meanAbsolute": 0.030821614268135237,
+            "maximumChannel": 0.5725490196078431,
+            "changedPixelFraction": 0.3218557098765432
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "vault-descent/frame-00200.png",
+          "pngSha256": "f599345be2eeafc5b1e24c7399f475c590c445162acc42e148d0f67025e9d9a5"
+        },
+        {
+          "index": 210,
+          "time": 210,
+          "worldTime": 210,
+          "pose": {
+            "x": -0.28840427632213417,
+            "y": -0.06993329407068256,
+            "logZoom": 11.98899006015655
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.024398685548318196,
+          "colorDifference": {
+            "meanAbsolute": 0.027759685407084643,
+            "maximumChannel": 0.5568627450980392,
+            "changedPixelFraction": 0.3199508101851852
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "vault-descent/frame-00210.png",
+          "pngSha256": "557ce7c87d377a1cf78dab0b8846d5ce51bacba5f518e10467e4dc79171db8d5"
+        },
+        {
+          "index": 220,
+          "time": 220,
+          "worldTime": 220,
+          "pose": {
+            "x": -0.24633283139244774,
+            "y": -0.03004253582568025,
+            "logZoom": 12.708122606664185
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.29999999998835847,
+          "meanEncodedLuminance": 0.02396515028332739,
+          "colorDifference": {
+            "meanAbsolute": 0.026198651078229645,
+            "maximumChannel": 0.5568627450980392,
+            "changedPixelFraction": 0.31183690200617287
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "vault-descent/frame-00220.png",
+          "pngSha256": "08885a83372262e3cf0b36084b6d44186adc93f2fd9b0e6e9b7ebd0722f8154b"
+        },
+        {
+          "index": 230,
+          "time": 230,
+          "worldTime": 230,
+          "pose": {
+            "x": -0.15332644557341107,
+            "y": 0.008121261720406496,
+            "logZoom": 13.560921152043862
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.09999999999126885,
+          "meanEncodedLuminance": 0.020638482888550646,
+          "colorDifference": {
+            "meanAbsolute": 0.023390740362503024,
+            "maximumChannel": 0.5372549019607843,
+            "changedPixelFraction": 0.28409529320987653
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "vault-descent/frame-00230.png",
+          "pngSha256": "2fd04c93d78a7faf021607d91d585cd4de99613a7e4d12c4fd754b2c1269768d"
+        },
+        {
+          "index": 240,
+          "time": 240,
+          "worldTime": 240,
+          "pose": {
+            "x": -0.07000000000000012,
+            "y": 0.029999999999999975,
+            "logZoom": 14.2
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.02362464617755892,
+          "colorDifference": {
+            "meanAbsolute": 0.023522776844791416,
+            "maximumChannel": 0.5294117647058824,
+            "changedPixelFraction": 0.30537471064814814
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "vault-descent/frame-00240.png",
+          "pngSha256": "e118da7d1ff8a3f1c44f845b02a2a453a3184528064333b63df8a91a17142cb2"
+        }
+      ],
+      "status": "captured",
+      "finalProfile": {
+        "kind": "lineimation-profile",
+        "version": 2,
+        "savedAt": "2026-12-08T23:50:21.220Z",
+        "explorer": {
+          "version": 2,
+          "presetId": "infinite-descent-v1",
+          "familyId": "recursive-vault-v1",
+          "presetIndex": 1,
+          "fractalMode": 6,
+          "cameraMode": 6,
+          "recoveredScene": 11,
+          "params": {
+            "zoomRate": 0.58,
+            "zoomBase": 0.2,
+            "centerX": -0.07,
+            "centerY": 0.03,
+            "panSpeed": 0.05,
+            "orbitRadius": 0.025,
+            "orbitSpeed": 0.15,
+            "cameraLag": 8,
+            "evolveSpeed": 0.48,
+            "internalRotation": 0.42,
+            "writheAmount": 0.34,
+            "writheScale": 5.5,
+            "writheSpeed": 0.48,
+            "sliceSpeed": 0.16,
+            "parameterOrbit": 0.08,
+            "breathe": 0.04,
+            "iterations": 46,
+            "power": 2,
+            "bailout": 12,
+            "fold": 1.12,
+            "lacunarity": 2,
+            "fractalScale": 1.15,
+            "silhouetteLock": 0.72,
+            "silhouetteSoftness": 0.04,
+            "shapeThreshold": 0.45,
+            "contourDensity": 48,
+            "contourStrength": 0.42,
+            "glow": 1.45,
+            "recoveredMix": 0.38,
+            "textureScale": 3.5,
+            "textureFlow": 0.21,
+            "grain": 0,
+            "chromatic": 0.008,
+            "banding": 0.34,
+            "palettePhase": 0.06,
+            "paletteSpeed": 0.08,
+            "saturation": 1.3,
+            "contrast": 1.12,
+            "exposure": 1.08,
+            "gamma": 0.98
+          },
+          "groupBaselines": {
+            "camera": {
+              "zoomRate": 0.58,
+              "zoomBase": 0.2,
+              "centerX": -0.07,
+              "centerY": 0.03,
+              "panSpeed": 0.05,
+              "orbitRadius": 0.025,
+              "orbitSpeed": 0.15,
+              "cameraLag": 8
+            },
+            "evolution": {
+              "evolveSpeed": 0.48,
+              "internalRotation": 0.42,
+              "writheAmount": 0.34,
+              "writheScale": 5.5,
+              "writheSpeed": 0.48,
+              "sliceSpeed": 0.16,
+              "parameterOrbit": 0.08,
+              "breathe": 0.04
+            },
+            "geometry": {
+              "iterations": 46,
+              "power": 2,
+              "bailout": 12,
+              "fold": 1.12,
+              "lacunarity": 2,
+              "fractalScale": 1.15,
+              "silhouetteLock": 0.72,
+              "silhouetteSoftness": 0.04,
+              "shapeThreshold": 0.45
+            },
+            "shader": {
+              "contourDensity": 48,
+              "contourStrength": 0.42,
+              "glow": 1.45,
+              "recoveredMix": 0.38,
+              "textureScale": 3.5,
+              "textureFlow": 0.21,
+              "grain": 0,
+              "chromatic": 0.008,
+              "banding": 0.34
+            },
+            "colour": {
+              "palettePhase": 0.06,
+              "paletteSpeed": 0.08,
+              "saturation": 1.3,
+              "contrast": 1.12,
+              "exposure": 1.08,
+              "gamma": 0.98
+            }
+          },
+          "groupFactors": {
+            "camera": 1,
+            "evolution": 1,
+            "geometry": 1,
+            "shader": 1,
+            "colour": 1
+          }
+        },
+        "navigation": {
+          "version": 2,
+          "simTime": 240,
+          "worldClockError": 0,
+          "cameraTime": 240,
+          "cameraClockError": 0,
+          "manual": {
+            "x": 0,
+            "y": 0,
+            "zoom": 0
+          },
+          "locked": false,
+          "paused": false,
+          "configuration": {
+            "cameraMode": 6,
+            "params": {
+              "zoomRate": 0.58,
+              "zoomBase": 0.2,
+              "centerX": -0.07,
+              "centerY": 0.03,
+              "panSpeed": 0.05,
+              "orbitRadius": 0.025,
+              "orbitSpeed": 0.15,
+              "cameraLag": 8
+            }
+          },
+          "pose": {
+            "x": -0.07000000000000012,
+            "y": 0.029999999999999975,
+            "logZoom": 14.2
+          },
+          "segment": {
+            "configuration": {
+              "cameraMode": 6,
+              "params": {
+                "zoomRate": 0.58,
+                "zoomBase": 0.2,
+                "centerX": -0.07,
+                "centerY": 0.03,
+                "panSpeed": 0.05,
+                "orbitRadius": 0.025,
+                "orbitSpeed": 0.15,
+                "cameraLag": 8
+              }
+            },
+            "phaseTime": 0,
+            "elapsed": 0,
+            "clockError": 0,
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "initial": [
+              [
+                -0.07,
+                0,
+                0,
+                0
+              ],
+              [
+                0.03,
+                0,
+                0,
+                0
+              ],
+              [
+                0.2,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "expedition": {
+            "version": 1,
+            "id": "vault-descent-v2",
+            "duration": 240,
+            "intensity": 1,
+            "elapsed": 240,
+            "clockError": 0,
+            "status": "complete"
+          },
+          "route": {
+            "anchor": [
+              -0.07,
+              0.03,
+              0.2
+            ],
+            "originElapsed": 0,
+            "correctionElapsed": 240,
+            "clockError": 0,
+            "initial": [
+              [
+                -0.07,
+                0,
+                0,
+                0
+              ],
+              [
+                0.03,
+                0,
+                0,
+                0
+              ],
+              [
+                0.2,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "quality": {
+          "mode": "stable",
+          "samples": 2,
+          "resolutionScale": 1,
+          "material": "luminous"
+        },
+        "calmMotion": false,
+        "authoring": {
+          "id": "vault-descent-v2",
+          "duration": 240,
+          "intensity": 1
+        },
+        "texture": {
+          "kind": "recovered",
+          "recoveredScene": 11
+        }
+      }
+    },
+    {
+      "id": "ribbon-survey",
+      "definition": {
+        "id": "ribbon-survey",
+        "preset": 3,
+        "family": 8,
+        "cameraMode": 6,
+        "expedition": "ribbon-survey-v2",
+        "duration": 300,
+        "sampleStep": 1,
+        "saveEvery": 10,
+        "params": {
+          "grain": 0,
+          "recoveredMix": 0.08
+        }
+      },
+      "frames": [
+        {
+          "index": 0,
+          "time": 0,
+          "worldTime": 0,
+          "pose": {
+            "x": 0.05,
+            "y": 0,
+            "logZoom": 0.8
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.09999999999126885,
+          "meanEncodedLuminance": 0.020063438984606465,
+          "colorDifference": null,
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "ribbon-survey/frame-00000.png",
+          "pngSha256": "46f86a959b4617229613c02af00253d19e61d63ad79d8e0b28e51c9247e50223"
+        },
+        {
+          "index": 10,
+          "time": 10,
+          "worldTime": 10,
+          "pose": {
+            "x": 0.14345879226165204,
+            "y": 0.05047460902341262,
+            "logZoom": 1.1693269098875998
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.09999999999126885,
+          "meanEncodedLuminance": 0.019696874565043102,
+          "colorDifference": {
+            "meanAbsolute": 0.012676164215686275,
+            "maximumChannel": 0.611764705882353,
+            "changedPixelFraction": 0.14816020447530864
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "ribbon-survey/frame-00010.png",
+          "pngSha256": "65009cc68feb0dbe303014a231d2e96b4a985270290306f11ac7e8ba4761daf7"
+        },
+        {
+          "index": 20,
+          "time": 20,
+          "worldTime": 20,
+          "pose": {
+            "x": 0.26772487869042044,
+            "y": 0.1180432688471603,
+            "logZoom": 1.689033027813992
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.018115977905257433,
+          "colorDifference": {
+            "meanAbsolute": 0.011886939703865085,
+            "maximumChannel": 0.596078431372549,
+            "changedPixelFraction": 0.15151186342592593
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "ribbon-survey/frame-00020.png",
+          "pngSha256": "d8a348aafca64d398482abb4c6566f84ec0b81440d851051a7ad54239baba0ec"
+        },
+        {
+          "index": 30,
+          "time": 30,
+          "worldTime": 30,
+          "pose": {
+            "x": 0.36980730251503646,
+            "y": 0.17488243564726946,
+            "logZoom": 2.1893357590036793
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.01667089779450215,
+          "colorDifference": {
+            "meanAbsolute": 0.010346046533325264,
+            "maximumChannel": 0.596078431372549,
+            "changedPixelFraction": 0.13366849922839505
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "ribbon-survey/frame-00030.png",
+          "pngSha256": "4d5daeb818c252f29672c66df2cb3d31e23f0935403314af10ce9005ddb588cd"
+        },
+        {
+          "index": 40,
+          "time": 40,
+          "worldTime": 40,
+          "pose": {
+            "x": 0.43930503808532917,
+            "y": 0.21638899363911335,
+            "logZoom": 2.6598522799531175
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.014454627937015543,
+          "colorDifference": {
+            "meanAbsolute": 0.008396861509521503,
+            "maximumChannel": 0.5843137254901961,
+            "changedPixelFraction": 0.12443335262345678
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "ribbon-survey/frame-00040.png",
+          "pngSha256": "b77cbfc0aa52daa87e415219461cfb5e19642cc9586f88dd61e187574197aa38"
+        },
+        {
+          "index": 50,
+          "time": 50,
+          "worldTime": 50,
+          "pose": {
+            "x": 0.46913706495514124,
+            "y": 0.2399845251403334,
+            "logZoom": 3.0915550399355505
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.20000000001164153,
+          "meanEncodedLuminance": 0.013633579310771301,
+          "colorDifference": {
+            "meanAbsolute": 0.006517083106390704,
+            "maximumChannel": 0.5803921568627451,
+            "changedPixelFraction": 0.11763358410493827
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "ribbon-survey/frame-00050.png",
+          "pngSha256": "0715e73cecc343a7d557c14e4c688562026203debe6b2d58739e911f2e015f1d"
+        },
+        {
+          "index": 60,
+          "time": 60,
+          "worldTime": 60,
+          "pose": {
+            "x": 0.45626384247639235,
+            "y": 0.24535675656941458,
+            "logZoom": 3.477182514622978
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.0134123928074268,
+          "colorDifference": {
+            "meanAbsolute": 0.0061545107369079316,
+            "maximumChannel": 0.5686274509803921,
+            "changedPixelFraction": 0.11627121913580248
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "ribbon-survey/frame-00060.png",
+          "pngSha256": "54da5800d20adb1d2673cfa2de2e9626913bb49e51c9a5fc1efee3cb3a4e911c"
+        },
+        {
+          "index": 70,
+          "time": 70,
+          "worldTime": 70,
+          "pose": {
+            "x": 0.40199700405457306,
+            "y": 0.2343367821693602,
+            "logZoom": 3.811569605494486
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.01258715188890878,
+          "colorDifference": {
+            "meanAbsolute": 0.005785524086177681,
+            "maximumChannel": 0.5803921568627451,
+            "changedPixelFraction": 0.1205029899691358
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "ribbon-survey/frame-00070.png",
+          "pngSha256": "769dd8a3b871e39291321af313a7e2989fc0092cedd89f073662a3f789b81734"
+        },
+        {
+          "index": 80,
+          "time": 80,
+          "worldTime": 80,
+          "pose": {
+            "x": 0.3118657167806681,
+            "y": 0.21044229940928916,
+            "logZoom": 4.091882651855512
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.012939596760763918,
+          "colorDifference": {
+            "meanAbsolute": 0.005405300623335754,
+            "maximumChannel": 0.5529411764705883,
+            "changedPixelFraction": 0.11994839891975309
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "ribbon-survey/frame-00080.png",
+          "pngSha256": "85ad86615337584483da3032fb3ec1500273e861a588615723e20ea6a7ebcfd8"
+        },
+        {
+          "index": 90,
+          "time": 90,
+          "worldTime": 90,
+          "pose": {
+            "x": 0.1950533228569492,
+            "y": 0.17817483359543243,
+            "logZoom": 4.317748362419503
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.20000000001164153,
+          "meanEncodedLuminance": 0.013007243819588024,
+          "colorDifference": {
+            "meanAbsolute": 0.005856443657709998,
+            "maximumChannel": 0.5686274509803921,
+            "changedPixelFraction": 0.12220293209876543
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "ribbon-survey/frame-00090.png",
+          "pngSha256": "46ab48b37bc6be147a82c61d492271094ef2516f7fc4c223ecc85b806c6c686b"
+        },
+        {
+          "index": 100,
+          "time": 100,
+          "worldTime": 100,
+          "pose": {
+            "x": 0.06346166258009554,
+            "y": 0.14220057948889758,
+            "logZoom": 4.491270800064102
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.0141809611871359,
+          "colorDifference": {
+            "meanAbsolute": 0.007166990059912854,
+            "maximumChannel": 0.5882352941176471,
+            "changedPixelFraction": 0.13506703317901234
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "ribbon-survey/frame-00100.png",
+          "pngSha256": "4f1fb0573a38065f932286524843195b27789ab014a7e428f12d2085c9c5eb55"
+        },
+        {
+          "index": 110,
+          "time": 110,
+          "worldTime": 110,
+          "pose": {
+            "x": -0.06950158638503345,
+            "y": 0.10656266951288892,
+            "logZoom": 4.6169356469553176
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.09999999999126885,
+          "meanEncodedLuminance": 0.014958088547341231,
+          "colorDifference": {
+            "meanAbsolute": 0.008807139110788348,
+            "maximumChannel": 0.615686274509804,
+            "changedPixelFraction": 0.1400704089506173
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "ribbon-survey/frame-00110.png",
+          "pngSha256": "8bf561ced6598d06d00618828912584a20198c40e1bdbeb492d13a3692e9682a"
+        },
+        {
+          "index": 120,
+          "time": 120,
+          "worldTime": 120,
+          "pose": {
+            "x": -0.1902889972513111,
+            "y": 0.0740642455258679,
+            "logZoom": 4.701406105977214
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.01801578603472009,
+          "colorDifference": {
+            "meanAbsolute": 0.011848784974380699,
+            "maximumChannel": 0.615686274509804,
+            "changedPixelFraction": 0.13723717206790123
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "ribbon-survey/frame-00120.png",
+          "pngSha256": "45a6b47c948384e46a0c11fc8439306c4dc2d73f490695b22d04df36e2ac4a87"
+        },
+        {
+          "index": 130,
+          "time": 130,
+          "worldTime": 130,
+          "pose": {
+            "x": -0.28659372118454174,
+            "y": 0.04592830781661617,
+            "logZoom": 4.753219724953524
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.019294844203904173,
+          "colorDifference": {
+            "meanAbsolute": 0.014801529215081094,
+            "maximumChannel": 0.5843137254901961,
+            "changedPixelFraction": 0.13669463734567902
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "ribbon-survey/frame-00130.png",
+          "pngSha256": "be34afadb30e5e7ffe670e8e5167642d7508401e2d7630517f26db3c2ba9438b"
+        },
+        {
+          "index": 140,
+          "time": 140,
+          "worldTime": 140,
+          "pose": {
+            "x": -0.3486034137444809,
+            "y": 0.021788072710000342,
+            "logZoom": 4.782399938161229
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.01993904910094904,
+          "colorDifference": {
+            "meanAbsolute": 0.015424344892277899,
+            "maximumChannel": 0.5882352941176471,
+            "changedPixelFraction": 0.13172743055555555
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "ribbon-survey/frame-00140.png",
+          "pngSha256": "a440570d772f9e6008118c32d1d3df216b0a8d9bb2ebab48f13fd9b1e7bd9797"
+        },
+        {
+          "index": 150,
+          "time": 150,
+          "worldTime": 150,
+          "pose": {
+            "x": -0.37,
+            "y": 1.2246467991473533e-17,
+            "logZoom": 4.8
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.09999999999126885,
+          "meanEncodedLuminance": 0.020677318427005847,
+          "colorDifference": {
+            "meanAbsolute": 0.013535930061324941,
+            "maximumChannel": 0.5882352941176471,
+            "changedPixelFraction": 0.12553047839506173
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "ribbon-survey/frame-00150.png",
+          "pngSha256": "848ddc55d8a8223f7e80da5052d87841728398ea25ebce59ebe401604eaf9573"
+        },
+        {
+          "index": 160,
+          "time": 160,
+          "worldTime": 160,
+          "pose": {
+            "x": -0.3486034137444808,
+            "y": -0.02178807271000037,
+            "logZoom": 4.817600061838771
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.020843877797090054,
+          "colorDifference": {
+            "meanAbsolute": 0.014159754372427984,
+            "maximumChannel": 0.6,
+            "changedPixelFraction": 0.1351634837962963
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "ribbon-survey/frame-00160.png",
+          "pngSha256": "b16cf6d6572bafbaf7d84f821ec387852c221633517873ee5275a45a48843fe4"
+        },
+        {
+          "index": 170,
+          "time": 170,
+          "worldTime": 170,
+          "pose": {
+            "x": -0.28659372118454207,
+            "y": -0.04592830781661607,
+            "logZoom": 4.846780275046475
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.021010572897778013,
+          "colorDifference": {
+            "meanAbsolute": 0.017542917372710402,
+            "maximumChannel": 0.6,
+            "changedPixelFraction": 0.15129484953703703
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "ribbon-survey/frame-00170.png",
+          "pngSha256": "ee69425d7206aa9604a10564a71d37a884a09b0033a04f57ce85c3d48a4b57a8"
+        },
+        {
+          "index": 180,
+          "time": 180,
+          "worldTime": 180,
+          "pose": {
+            "x": -0.19028899725131138,
+            "y": -0.0740642455258679,
+            "logZoom": 4.8985938940227856
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.3000000000029104,
+          "meanEncodedLuminance": 0.019885861133826344,
+          "colorDifference": {
+            "meanAbsolute": 0.017127486282578874,
+            "maximumChannel": 0.592156862745098,
+            "changedPixelFraction": 0.15345293209876543
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "ribbon-survey/frame-00180.png",
+          "pngSha256": "ad68287466a97e417fa59982f5e2c51316f24a377a4fd0af03ee484b7f2281db"
+        },
+        {
+          "index": 190,
+          "time": 190,
+          "worldTime": 190,
+          "pose": {
+            "x": -0.06950158638503362,
+            "y": -0.10656266951288895,
+            "logZoom": 4.983064353044683
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.20000000001164153,
+          "meanEncodedLuminance": 0.019980372072461592,
+          "colorDifference": {
+            "meanAbsolute": 0.016237492939562656,
+            "maximumChannel": 0.5882352941176471,
+            "changedPixelFraction": 0.14391637731481483
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "ribbon-survey/frame-00190.png",
+          "pngSha256": "ccef5330b3bcd23072ffcdfb639d90d0c70d1e660498028689d65225c2dd729e"
+        },
+        {
+          "index": 200,
+          "time": 200,
+          "worldTime": 200,
+          "pose": {
+            "x": 0.06346166258009502,
+            "y": -0.14220057948889744,
+            "logZoom": 5.1087291999358975
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.09999999999126885,
+          "meanEncodedLuminance": 0.018207418773468813,
+          "colorDifference": {
+            "meanAbsolute": 0.014177830983216332,
+            "maximumChannel": 0.5882352941176471,
+            "changedPixelFraction": 0.13142602237654322
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "ribbon-survey/frame-00200.png",
+          "pngSha256": "dd57dfc476aefa8f6d0264bc7359ddcc53acaeeff1623c9c040ce116064ef0e4"
+        },
+        {
+          "index": 210,
+          "time": 210,
+          "worldTime": 210,
+          "pose": {
+            "x": 0.19505332285694926,
+            "y": -0.17817483359543243,
+            "logZoom": 5.282251637580496
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.017871281658511366,
+          "colorDifference": {
+            "meanAbsolute": 0.012711891919833776,
+            "maximumChannel": 0.5764705882352941,
+            "changedPixelFraction": 0.12590422453703703
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "ribbon-survey/frame-00210.png",
+          "pngSha256": "1d82a28862a7ef627117315b3b961afd5da6163f3cbb2e997cfc92005bd94b76"
+        },
+        {
+          "index": 220,
+          "time": 220,
+          "worldTime": 220,
+          "pose": {
+            "x": 0.31186571678066827,
+            "y": -0.2104422994092892,
+            "logZoom": 5.508117348144489
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.01672594904571858,
+          "colorDifference": {
+            "meanAbsolute": 0.011561040632816913,
+            "maximumChannel": 0.5372549019607843,
+            "changedPixelFraction": 0.11879099151234568
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "ribbon-survey/frame-00220.png",
+          "pngSha256": "0d521b0c2f5768afe39d97d02e2fbb73f6658ff6db8c2d5dfc659d50e0fef8c9"
+        },
+        {
+          "index": 230,
+          "time": 230,
+          "worldTime": 230,
+          "pose": {
+            "x": 0.4019970040545731,
+            "y": -0.23433678216936019,
+            "logZoom": 5.7884303945055136
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.01494828396385798,
+          "colorDifference": {
+            "meanAbsolute": 0.009115733806382635,
+            "maximumChannel": 0.5372549019607843,
+            "changedPixelFraction": 0.11048418209876543
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "ribbon-survey/frame-00230.png",
+          "pngSha256": "a2931bdc526f14e8b8a431ab50225396ca07c43b81417335171f7d75de193736"
+        },
+        {
+          "index": 240,
+          "time": 240,
+          "worldTime": 240,
+          "pose": {
+            "x": 0.4562638424763924,
+            "y": -0.24535675656941458,
+            "logZoom": 6.1228174853770225
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.09999999999126885,
+          "meanEncodedLuminance": 0.014263520504264797,
+          "colorDifference": {
+            "meanAbsolute": 0.007032999349431131,
+            "maximumChannel": 0.5098039215686274,
+            "changedPixelFraction": 0.10838638117283951
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "ribbon-survey/frame-00240.png",
+          "pngSha256": "6dd7c325d8f683882655a4dbc60445ce92a15fd6a995a563bedcc4ac91ce0f1e"
+        },
+        {
+          "index": 250,
+          "time": 250,
+          "worldTime": 250,
+          "pose": {
+            "x": 0.4691370649551412,
+            "y": -0.23998452514033336,
+            "logZoom": 6.50844496006445
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.09999999999126885,
+          "meanEncodedLuminance": 0.013482392249525155,
+          "colorDifference": {
+            "meanAbsolute": 0.0059214375050431695,
+            "maximumChannel": 0.5294117647058824,
+            "changedPixelFraction": 0.11109905478395062
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "ribbon-survey/frame-00250.png",
+          "pngSha256": "bdc7419b6fd7cf30d42008fa06c02717ddbbb05a789fdb69d2ece1c432ce38b5"
+        },
+        {
+          "index": 260,
+          "time": 260,
+          "worldTime": 260,
+          "pose": {
+            "x": 0.4393050380853291,
+            "y": -0.21638899363911335,
+            "logZoom": 6.940147720046882
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.013036259361373979,
+          "colorDifference": {
+            "meanAbsolute": 0.004998537480835956,
+            "maximumChannel": 0.5294117647058824,
+            "changedPixelFraction": 0.11064091435185185
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "ribbon-survey/frame-00260.png",
+          "pngSha256": "dbb160be810d7d192c06faed8be4c408dcbc077fd52b2cf30b22d566090041a0"
+        },
+        {
+          "index": 270,
+          "time": 270,
+          "worldTime": 270,
+          "pose": {
+            "x": 0.3698073025150368,
+            "y": -0.17488243564726957,
+            "logZoom": 7.41066424099632
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.20000000001164153,
+          "meanEncodedLuminance": 0.013064727044744593,
+          "colorDifference": {
+            "meanAbsolute": 0.004743179743605261,
+            "maximumChannel": 0.5882352941176471,
+            "changedPixelFraction": 0.11476417824074074
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "ribbon-survey/frame-00270.png",
+          "pngSha256": "815d15425e083e0f911d747482566473619c59fa370a4b81040a525ef2d4d082"
+        },
+        {
+          "index": 280,
+          "time": 280,
+          "worldTime": 280,
+          "pose": {
+            "x": 0.2677248786904208,
+            "y": -0.11804326884716038,
+            "logZoom": 7.910966972186007
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.09999999999126885,
+          "meanEncodedLuminance": 0.013697263989116049,
+          "colorDifference": {
+            "meanAbsolute": 0.005334444091422578,
+            "maximumChannel": 0.5882352941176471,
+            "changedPixelFraction": 0.11929735725308642
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "ribbon-survey/frame-00280.png",
+          "pngSha256": "08737ffa74f429573c50300dbdbeb9ccb4315f510e1bd8e386b348d389582516"
+        },
+        {
+          "index": 290,
+          "time": 290,
+          "worldTime": 290,
+          "pose": {
+            "x": 0.14345879226165292,
+            "y": -0.050474609023412914,
+            "logZoom": 8.4306730901124
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.015147669611248684,
+          "colorDifference": {
+            "meanAbsolute": 0.006984632201646091,
+            "maximumChannel": 0.5882352941176471,
+            "changedPixelFraction": 0.12622974537037038
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "ribbon-survey/frame-00290.png",
+          "pngSha256": "189156547d4ab228fb29db39a50957433f7a2a41f45f58180709fcabdb68396f"
+        },
+        {
+          "index": 300,
+          "time": 300,
+          "worldTime": 300,
+          "pose": {
+            "x": 0.050000000000000155,
+            "y": -8.327598234202001e-17,
+            "logZoom": 8.8
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.015843076311352972,
+          "colorDifference": {
+            "meanAbsolute": 0.008224290552126201,
+            "maximumChannel": 0.5882352941176471,
+            "changedPixelFraction": 0.12779706790123457
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "ribbon-survey/frame-00300.png",
+          "pngSha256": "a70695654ed61b587445d222f97b8e566abe615642c367a1033266345cd93f42"
+        }
+      ],
+      "status": "captured",
+      "finalProfile": {
+        "kind": "lineimation-profile",
+        "version": 2,
+        "savedAt": "2026-12-08T23:50:25.122Z",
+        "explorer": {
+          "version": 2,
+          "presetId": "julia-gyroscope-v1",
+          "familyId": "filament-atlas-v1",
+          "presetIndex": 3,
+          "fractalMode": 8,
+          "cameraMode": 6,
+          "recoveredScene": 2,
+          "params": {
+            "zoomRate": 0.22,
+            "zoomBase": 0.8,
+            "centerX": 0.05,
+            "centerY": 0,
+            "panSpeed": 0.06,
+            "orbitRadius": 0.11,
+            "orbitSpeed": 0.34,
+            "cameraLag": 6,
+            "evolveSpeed": 0.76,
+            "internalRotation": 1.9,
+            "writheAmount": 0.58,
+            "writheScale": 3.6,
+            "writheSpeed": 1.15,
+            "sliceSpeed": 0.72,
+            "parameterOrbit": 0.36,
+            "breathe": 0.16,
+            "iterations": 64,
+            "power": 2,
+            "bailout": 16,
+            "fold": 0.4,
+            "lacunarity": 2.2,
+            "fractalScale": 1,
+            "silhouetteLock": 0.96,
+            "silhouetteSoftness": 0.03,
+            "shapeThreshold": 0.58,
+            "contourDensity": 58,
+            "contourStrength": 0.5,
+            "glow": 1.65,
+            "recoveredMix": 0.08,
+            "textureScale": 4,
+            "textureFlow": 0.34,
+            "grain": 0,
+            "chromatic": 0.01,
+            "banding": 0.12,
+            "palettePhase": -0.62,
+            "paletteSpeed": 0.18,
+            "saturation": 1.36,
+            "contrast": 1.15,
+            "exposure": 1.1,
+            "gamma": 0.96
+          },
+          "groupBaselines": {
+            "camera": {
+              "zoomRate": 0.22,
+              "zoomBase": 0.8,
+              "centerX": 0.05,
+              "centerY": 0,
+              "panSpeed": 0.06,
+              "orbitRadius": 0.11,
+              "orbitSpeed": 0.34,
+              "cameraLag": 6
+            },
+            "evolution": {
+              "evolveSpeed": 0.76,
+              "internalRotation": 1.9,
+              "writheAmount": 0.58,
+              "writheScale": 3.6,
+              "writheSpeed": 1.15,
+              "sliceSpeed": 0.72,
+              "parameterOrbit": 0.36,
+              "breathe": 0.16
+            },
+            "geometry": {
+              "iterations": 64,
+              "power": 2,
+              "bailout": 16,
+              "fold": 0.4,
+              "lacunarity": 2.2,
+              "fractalScale": 1,
+              "silhouetteLock": 0.96,
+              "silhouetteSoftness": 0.03,
+              "shapeThreshold": 0.58
+            },
+            "shader": {
+              "contourDensity": 58,
+              "contourStrength": 0.5,
+              "glow": 1.65,
+              "recoveredMix": 0.08,
+              "textureScale": 4,
+              "textureFlow": 0.34,
+              "grain": 0,
+              "chromatic": 0.01,
+              "banding": 0.12
+            },
+            "colour": {
+              "palettePhase": -0.62,
+              "paletteSpeed": 0.18,
+              "saturation": 1.36,
+              "contrast": 1.15,
+              "exposure": 1.1,
+              "gamma": 0.96
+            }
+          },
+          "groupFactors": {
+            "camera": 1,
+            "evolution": 1,
+            "geometry": 1,
+            "shader": 1,
+            "colour": 1
+          }
+        },
+        "navigation": {
+          "version": 2,
+          "simTime": 300,
+          "worldClockError": 0,
+          "cameraTime": 300,
+          "cameraClockError": 0,
+          "manual": {
+            "x": 0,
+            "y": 0,
+            "zoom": 0
+          },
+          "locked": false,
+          "paused": false,
+          "configuration": {
+            "cameraMode": 6,
+            "params": {
+              "zoomRate": 0.22,
+              "zoomBase": 0.8,
+              "centerX": 0.05,
+              "centerY": 0,
+              "panSpeed": 0.06,
+              "orbitRadius": 0.11,
+              "orbitSpeed": 0.34,
+              "cameraLag": 6
+            }
+          },
+          "pose": {
+            "x": 0.050000000000000155,
+            "y": -8.327598234202001e-17,
+            "logZoom": 8.8
+          },
+          "segment": {
+            "configuration": {
+              "cameraMode": 6,
+              "params": {
+                "zoomRate": 0.22,
+                "zoomBase": 0.8,
+                "centerX": 0.05,
+                "centerY": 0,
+                "panSpeed": 0.06,
+                "orbitRadius": 0.11,
+                "orbitSpeed": 0.34,
+                "cameraLag": 6
+              }
+            },
+            "phaseTime": 0,
+            "elapsed": 0,
+            "clockError": 0,
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "initial": [
+              [
+                0.05,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0.8,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "expedition": {
+            "version": 1,
+            "id": "ribbon-survey-v2",
+            "duration": 300,
+            "intensity": 1,
+            "elapsed": 300,
+            "clockError": 0,
+            "status": "complete"
+          },
+          "route": {
+            "anchor": [
+              0.05,
+              0,
+              0.8
+            ],
+            "originElapsed": 0,
+            "correctionElapsed": 300,
+            "clockError": 0,
+            "initial": [
+              [
+                0.05,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0.8,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "quality": {
+          "mode": "stable",
+          "samples": 2,
+          "resolutionScale": 1,
+          "material": "luminous"
+        },
+        "calmMotion": false,
+        "authoring": {
+          "id": "vault-descent-v2",
+          "duration": 240,
+          "intensity": 1
+        },
+        "texture": {
+          "kind": "recovered",
+          "recoveredScene": 2
+        }
+      }
+    },
+    {
+      "id": "tidal-return",
+      "definition": {
+        "id": "tidal-return",
+        "preset": 5,
+        "family": 6,
+        "cameraMode": 6,
+        "expedition": "tidal-return-v2",
+        "duration": 360,
+        "sampleStep": 1,
+        "saveEvery": 10,
+        "params": {
+          "grain": 0,
+          "recoveredMix": 0.08
+        }
+      },
+      "frames": [
+        {
+          "index": 0,
+          "time": 0,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 1.4
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.20000000001164153,
+          "meanEncodedLuminance": 0.019744549282502914,
+          "colorDifference": null,
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00000.png",
+          "pngSha256": "a1b69e0f95efae2071baf0c09706399a791f5e0b92ab9ebf6733671821feb321"
+        },
+        {
+          "index": 10,
+          "time": 10,
+          "worldTime": 10,
+          "pose": {
+            "x": 0.03469882510353632,
+            "y": 0.0016958336156685915,
+            "logZoom": 1.4462500077000524
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.3000000000029104,
+          "meanEncodedLuminance": 0.017910053104586623,
+          "colorDifference": {
+            "meanAbsolute": 0.01700722244916485,
+            "maximumChannel": 0.5333333333333333,
+            "changedPixelFraction": 0.2638527199074074
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00010.png",
+          "pngSha256": "dcf922f722c54338e1a4bd169abce410cccd49d42dc6c920ba75dd70bc154873"
+        },
+        {
+          "index": 20,
+          "time": 20,
+          "worldTime": 20,
+          "pose": {
+            "x": 0.08320960551588939,
+            "y": 0.009939081387687778,
+            "logZoom": 1.6710658560278484
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0,
+          "meanEncodedLuminance": 0.01927804526750946,
+          "colorDifference": {
+            "meanAbsolute": 0.017772744064189463,
+            "maximumChannel": 0.5372549019607843,
+            "changedPixelFraction": 0.3031322337962963
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00020.png",
+          "pngSha256": "977f4e00603fbec6c849ed9b815536509afeb6ddee994019a9c7a8669b405400"
+        },
+        {
+          "index": 30,
+          "time": 30,
+          "worldTime": 30,
+          "pose": {
+            "x": 0.12910590040581124,
+            "y": 0.02478254348755426,
+            "logZoom": 2.0758875496605707
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.023765455322588842,
+          "colorDifference": {
+            "meanAbsolute": 0.02351087811667877,
+            "maximumChannel": 0.5372549019607843,
+            "changedPixelFraction": 0.33078944830246915
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00030.png",
+          "pngSha256": "e26f58bd90a311b08469c08c2bc831884fd79570f42acf166aac9f47e3ba2863"
+        },
+        {
+          "index": 40,
+          "time": 40,
+          "worldTime": 40,
+          "pose": {
+            "x": 0.17094562628090962,
+            "y": 0.045759831251095756,
+            "logZoom": 2.647995397757157
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.026902058833015517,
+          "colorDifference": {
+            "meanAbsolute": 0.02967361552388445,
+            "maximumChannel": 0.5764705882352941,
+            "changedPixelFraction": 0.3171778549382716
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00040.png",
+          "pngSha256": "b60b48d40568a598ece9d6ad4116fe93ae1b4ebccaa9eac5ec7107501c77b930"
+        },
+        {
+          "index": 50,
+          "time": 50,
+          "worldTime": 50,
+          "pose": {
+            "x": 0.2074141589834958,
+            "y": 0.07221182828402553,
+            "logZoom": 3.3694134986552418
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.025013700327960846,
+          "colorDifference": {
+            "meanAbsolute": 0.02835930250443799,
+            "maximumChannel": 0.5764705882352941,
+            "changedPixelFraction": 0.29246238425925924
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00050.png",
+          "pngSha256": "661c3ace7692800ef7b0c5c76b2f2de3eea7f3f076bdee6105b3995ad41eb454"
+        },
+        {
+          "index": 60,
+          "time": 60,
+          "worldTime": 60,
+          "pose": {
+            "x": 0.23736563980910788,
+            "y": 0.10330740021365664,
+            "logZoom": 4.217474551281544
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.030016463704340038,
+          "colorDifference": {
+            "meanAbsolute": 0.02893847900528524,
+            "maximumChannel": 0.5764705882352941,
+            "changedPixelFraction": 0.2941502700617284
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00060.png",
+          "pngSha256": "8c41053dc582e570313312fa3fc3325441fd7b13ad8fd61b98b5c9489716397b"
+        },
+        {
+          "index": 70,
+          "time": 70,
+          "worldTime": 70,
+          "pose": {
+            "x": 0.2598589789339396,
+            "y": 0.13806950932760353,
+            "logZoom": 5.165532072571006
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.09999999999126885,
+          "meanEncodedLuminance": 0.030054772887197094,
+          "colorDifference": {
+            "meanAbsolute": 0.032651370733478575,
+            "maximumChannel": 0.5764705882352941,
+            "changedPixelFraction": 0.303686824845679
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00070.png",
+          "pngSha256": "c0e906da8e99e90f23d6b975b0f01d88876cb263e2ac08d63a4be24bb9bd6e3a"
+        },
+        {
+          "index": 80,
+          "time": 80,
+          "worldTime": 80,
+          "pose": {
+            "x": 0.27418742490629977,
+            "y": 0.17540591356505938,
+            "logZoom": 6.183797642683437
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.0320099831306332,
+          "colorDifference": {
+            "meanAbsolute": 0.03578497564149116,
+            "maximumChannel": 0.5843137254901961,
+            "changedPixelFraction": 0.3335744598765432
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00080.png",
+          "pngSha256": "e72e801b970c006b25120aebbae5cc2730c77475a9a71b030e59bb760e5192b0"
+        },
+        {
+          "index": 90,
+          "time": 90,
+          "worldTime": 90,
+          "pose": {
+            "x": 0.27990077111456674,
+            "y": 0.21414348528368948,
+            "logZoom": 7.24027687137335
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.03440101555884525,
+          "colorDifference": {
+            "meanAbsolute": 0.039605964556604534,
+            "maximumChannel": 0.5843137254901961,
+            "changedPixelFraction": 0.3269434799382716
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00090.png",
+          "pngSha256": "90697a0b4a4ae5159fc5c24951f918d7e3d74aee12ee70242c44e4b0763bf754"
+        },
+        {
+          "index": 100,
+          "time": 100,
+          "worldTime": 100,
+          "pose": {
+            "x": 0.2768195014938159,
+            "y": 0.25306507149010343,
+            "logZoom": 8.301774677002822
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.033515979200744735,
+          "colorDifference": {
+            "meanAbsolute": 0.040113622609537644,
+            "maximumChannel": 0.5764705882352941,
+            "changedPixelFraction": 0.33240499614197533
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00100.png",
+          "pngSha256": "8c69125a10faf09c99dcaa5d1501d0ff32b4d3fb2ca6dbc04de0e13a7821a63b"
+        },
+        {
+          "index": 110,
+          "time": 110,
+          "worldTime": 110,
+          "pose": {
+            "x": 0.2650404310062648,
+            "y": 0.29094773736787194,
+            "logZoom": 9.334938291851053
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.09999999999126885,
+          "meanEncodedLuminance": 0.03425704899884146,
+          "colorDifference": {
+            "meanAbsolute": 0.0395311838083999,
+            "maximumChannel": 0.5803921568627451,
+            "changedPixelFraction": 0.3522979359567901
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00110.png",
+          "pngSha256": "be056b23daff40e7f126535908b17fc2d6be871fac9527dbdac282976844111c"
+        },
+        {
+          "index": 120,
+          "time": 120,
+          "worldTime": 120,
+          "pose": {
+            "x": 0.24493366366894917,
+            "y": 0.326601191473183,
+            "logZoom": 10.3073052219959
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.031040869473985,
+          "colorDifference": {
+            "meanAbsolute": 0.037137222751755024,
+            "maximumChannel": 0.5803921568627451,
+            "changedPixelFraction": 0.34957320601851855
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00120.png",
+          "pngSha256": "448e02b5dde9d7603e7c52fdd9a8f5910583ce5a2d86e0892e606d51866afef8"
+        },
+        {
+          "index": 130,
+          "time": 130,
+          "worldTime": 130,
+          "pose": {
+            "x": 0.21713096370885215,
+            "y": 0.3589051852601498,
+            "logZoom": 11.188323234367722
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.029633305703104285,
+          "colorDifference": {
+            "meanAbsolute": 0.0315302899066005,
+            "maximumChannel": 0.5647058823529412,
+            "changedPixelFraction": 0.32327835648148145
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00130.png",
+          "pngSha256": "8c10db30f9d2aef0a62e070c70dd961413cc124a5ba28ba5f1c30a6470ca77b5"
+        },
+        {
+          "index": 140,
+          "time": 140,
+          "worldTime": 140,
+          "pose": {
+            "x": 0.18250590522934204,
+            "y": 0.38684471182483243,
+            "logZoom": 11.95031032249543
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0,
+          "meanEncodedLuminance": 0.027986467883868774,
+          "colorDifference": {
+            "meanAbsolute": 0.03067347116315662,
+            "maximumChannel": 0.5568627450980392,
+            "changedPixelFraction": 0.32746190200617287
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00140.png",
+          "pngSha256": "c0012a8b35225447171aa703a98dd0c9c92d454c26fd7e399b4d965243b25516"
+        },
+        {
+          "index": 150,
+          "time": 150,
+          "worldTime": 150,
+          "pose": {
+            "x": 0.14214642409487518,
+            "y": 0.40954189790663736,
+            "logZoom": 12.569324488362838
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.20000000001164153,
+          "meanEncodedLuminance": 0.024317104353923348,
+          "colorDifference": {
+            "meanAbsolute": 0.027993672713426936,
+            "maximumChannel": 0.5568627450980392,
+            "changedPixelFraction": 0.3220486111111111
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00150.png",
+          "pngSha256": "8119a2c336121222bd8c10837f9b321b7701cbfc475d16a1f82733d0a47008bf"
+        },
+        {
+          "index": 160,
+          "time": 160,
+          "worldTime": 160,
+          "pose": {
+            "x": 0.0973206344668481,
+            "y": 0.4262835870851861,
+            "logZoom": 13.025916011414166
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.023717333915844,
+          "colorDifference": {
+            "meanAbsolute": 0.02574523861756637,
+            "maximumChannel": 0.5647058823529412,
+            "changedPixelFraction": 0.3296320408950617
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00160.png",
+          "pngSha256": "55c8fd3f4ca124bf2033cee54b37c418e4a387b63b4e8f8033b6ecfc4c11eccc"
+        },
+        {
+          "index": 170,
+          "time": 170,
+          "worldTime": 170,
+          "pose": {
+            "x": 0.04943698405135691,
+            "y": 0.43654374749544367,
+            "logZoom": 13.305738568057555
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.09999999999126885,
+          "meanEncodedLuminance": 0.017998039036034023,
+          "colorDifference": {
+            "meanAbsolute": 0.021258819242717664,
+            "maximumChannel": 0.5098039215686274,
+            "changedPixelFraction": 0.3237847222222222
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00170.png",
+          "pngSha256": "23332318165373143ecd7f7ae655178597e5eb0829421a7a3bf98e84dff01129"
+        },
+        {
+          "index": 180,
+          "time": 180,
+          "worldTime": 180,
+          "pose": {
+            "x": 3.4290110376125894e-17,
+            "y": 0.44,
+            "logZoom": 13.4
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.20000000001164153,
+          "meanEncodedLuminance": 0.019702261710255697,
+          "colorDifference": {
+            "meanAbsolute": 0.017898776022754782,
+            "maximumChannel": 0.47058823529411764,
+            "changedPixelFraction": 0.3175998263888889
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00180.png",
+          "pngSha256": "8d6c9d2e49765dd5dcb208305a38eb15ee28b4589a0b40f786f6dfa76d0480df"
+        },
+        {
+          "index": 190,
+          "time": 190,
+          "worldTime": 190,
+          "pose": {
+            "x": -0.04943698405135672,
+            "y": 0.4365437474954437,
+            "logZoom": 13.305738568057556
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.015618932764468267,
+          "colorDifference": {
+            "meanAbsolute": 0.016095905954974583,
+            "maximumChannel": 0.49019607843137253,
+            "changedPixelFraction": 0.32236207561728397
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00190.png",
+          "pngSha256": "41a714254252539d1158f8e96b22788625b2585e28ed51cf869779fdc963b7f6"
+        },
+        {
+          "index": 200,
+          "time": 200,
+          "worldTime": 200,
+          "pose": {
+            "x": -0.09732063446684804,
+            "y": 0.4262835870851861,
+            "logZoom": 13.025916011414166
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.016465820047738583,
+          "colorDifference": {
+            "meanAbsolute": 0.014035865760913419,
+            "maximumChannel": 0.49019607843137253,
+            "changedPixelFraction": 0.3177806712962963
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00200.png",
+          "pngSha256": "ce6ab606b13636951cbcbeadfe6944dfbf0755409898bb094a1fc479dabd4d47"
+        },
+        {
+          "index": 210,
+          "time": 210,
+          "worldTime": 210,
+          "pose": {
+            "x": -0.14214642409487513,
+            "y": 0.40954189790663736,
+            "logZoom": 12.569324488362838
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.3000000000029104,
+          "meanEncodedLuminance": 0.01448273806281675,
+          "colorDifference": {
+            "meanAbsolute": 0.013089168280480916,
+            "maximumChannel": 0.4823529411764706,
+            "changedPixelFraction": 0.2890745563271605
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00210.png",
+          "pngSha256": "5c6f4c9ed71144077546aeedcd558d2e314117606dedd87d38068c8795fc0b84"
+        },
+        {
+          "index": 220,
+          "time": 220,
+          "worldTime": 220,
+          "pose": {
+            "x": -0.18250590522934187,
+            "y": 0.3868447118248326,
+            "logZoom": 11.950310322495435
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.015207185192751316,
+          "colorDifference": {
+            "meanAbsolute": 0.012233326651133705,
+            "maximumChannel": 0.5294117647058824,
+            "changedPixelFraction": 0.2865427276234568
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00220.png",
+          "pngSha256": "740fef19f307331a472cc15b012f965411864f2bc1463202c7951527d861f158"
+        },
+        {
+          "index": 230,
+          "time": 230,
+          "worldTime": 230,
+          "pose": {
+            "x": -0.21713096370885218,
+            "y": 0.35890518526014975,
+            "logZoom": 11.18832323436772
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.09999999999126885,
+          "meanEncodedLuminance": 0.015435039847345152,
+          "colorDifference": {
+            "meanAbsolute": 0.011995210249737756,
+            "maximumChannel": 0.5294117647058824,
+            "changedPixelFraction": 0.2950424382716049
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00230.png",
+          "pngSha256": "ea85e998069a43051625c2910d8d472b674726b23a24d2ebae83528f37ae5680"
+        },
+        {
+          "index": 240,
+          "time": 240,
+          "worldTime": 240,
+          "pose": {
+            "x": -0.2449336636689491,
+            "y": 0.32660119147318317,
+            "logZoom": 10.307305221995906
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.20000000001164153,
+          "meanEncodedLuminance": 0.016057841368998828,
+          "colorDifference": {
+            "meanAbsolute": 0.01194707950052449,
+            "maximumChannel": 0.5411764705882353,
+            "changedPixelFraction": 0.29410204475308643
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00240.png",
+          "pngSha256": "53ebd6bb415e046a513c097a4a303f71af2418a8e35eb6dbb159bbb1c3caf9ed"
+        },
+        {
+          "index": 250,
+          "time": 250,
+          "worldTime": 250,
+          "pose": {
+            "x": -0.26504043100626473,
+            "y": 0.29094773736787205,
+            "logZoom": 9.334938291851056
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.020054363057162024,
+          "colorDifference": {
+            "meanAbsolute": 0.015595371379004276,
+            "maximumChannel": 0.6,
+            "changedPixelFraction": 0.30889515817901236
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00250.png",
+          "pngSha256": "81d520d536afc7c85eab2de3f83edbfdc713b8be106a1f811947fad24cbf5354"
+        },
+        {
+          "index": 260,
+          "time": 260,
+          "worldTime": 260,
+          "pose": {
+            "x": -0.2768195014938159,
+            "y": 0.25306507149010354,
+            "logZoom": 8.301774677002824
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.02023851264639702,
+          "colorDifference": {
+            "meanAbsolute": 0.018350108175986445,
+            "maximumChannel": 0.6,
+            "changedPixelFraction": 0.3288724922839506
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00260.png",
+          "pngSha256": "69593af242076a47355c2d2e2138782a1e55fb81ddd6c598353519989a445858"
+        },
+        {
+          "index": 270,
+          "time": 270,
+          "worldTime": 270,
+          "pose": {
+            "x": -0.27990077111456674,
+            "y": 0.21414348528368957,
+            "logZoom": 7.240276871373352
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.02320400102694199,
+          "colorDifference": {
+            "meanAbsolute": 0.019564834357096748,
+            "maximumChannel": 0.596078431372549,
+            "changedPixelFraction": 0.3306206597222222
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00270.png",
+          "pngSha256": "17dc1fb95b32889a4785d5ae9d46567f7e6055d26eb5880f5d2306cb11c4d441"
+        },
+        {
+          "index": 280,
+          "time": 280,
+          "worldTime": 280,
+          "pose": {
+            "x": -0.27418742490629977,
+            "y": 0.17540591356505958,
+            "logZoom": 6.183797642683443
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.024127195887448993,
+          "colorDifference": {
+            "meanAbsolute": 0.02112051031832486,
+            "maximumChannel": 0.596078431372549,
+            "changedPixelFraction": 0.3306447723765432
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00280.png",
+          "pngSha256": "3ea18d7cd8041985ad3f010f68808f361dadee114d9055808c211686d883090d"
+        },
+        {
+          "index": 290,
+          "time": 290,
+          "worldTime": 290,
+          "pose": {
+            "x": -0.25985897893393967,
+            "y": 0.1380695093276036,
+            "logZoom": 5.165532072571008
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.20000000001164153,
+          "meanEncodedLuminance": 0.02534192728193799,
+          "colorDifference": {
+            "meanAbsolute": 0.021726699295973532,
+            "maximumChannel": 0.611764705882353,
+            "changedPixelFraction": 0.3294873649691358
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00290.png",
+          "pngSha256": "f2ac20cb7dc2dbca6b3104c627061baba509cfcb1f1523fd0beaed7a7bfc17e3"
+        },
+        {
+          "index": 300,
+          "time": 300,
+          "worldTime": 300,
+          "pose": {
+            "x": -0.2373656398091079,
+            "y": 0.1033074002136567,
+            "logZoom": 4.217474551281546
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.02988681350803586,
+          "colorDifference": {
+            "meanAbsolute": 0.02377506140058904,
+            "maximumChannel": 0.6,
+            "changedPixelFraction": 0.28935185185185186
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00300.png",
+          "pngSha256": "6fac8b335442e2cdde1d544bd47277ceca21dab76bdf47d3bdeedda5662846a8"
+        },
+        {
+          "index": 310,
+          "time": 310,
+          "worldTime": 310,
+          "pose": {
+            "x": -0.20741415898349594,
+            "y": 0.07221182828402575,
+            "logZoom": 3.3694134986552475
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.09999999999126885,
+          "meanEncodedLuminance": 0.027231014187725857,
+          "colorDifference": {
+            "meanAbsolute": 0.0237360241164367,
+            "maximumChannel": 0.6,
+            "changedPixelFraction": 0.28638599537037035
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00310.png",
+          "pngSha256": "3bc2b3363296b67aea390ca1a5af6129e67280b0699f64f276144cc17b2e83a5"
+        },
+        {
+          "index": 320,
+          "time": 320,
+          "worldTime": 320,
+          "pose": {
+            "x": -0.1709456262809096,
+            "y": 0.045759831251095756,
+            "logZoom": 2.647995397757157
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.29999999998835847,
+          "meanEncodedLuminance": 0.030506498823710183,
+          "colorDifference": {
+            "meanAbsolute": 0.025123762532276286,
+            "maximumChannel": 0.596078431372549,
+            "changedPixelFraction": 0.3289689429012346
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00320.png",
+          "pngSha256": "2d34c96f4ae69686baee3d4f63b3d885a7fb28cc153053cfe64ceaf7d0099680"
+        },
+        {
+          "index": 330,
+          "time": 330,
+          "worldTime": 330,
+          "pose": {
+            "x": -0.12910590040581138,
+            "y": 0.02478254348755431,
+            "logZoom": 2.075887549660572
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.03256130861742418,
+          "colorDifference": {
+            "meanAbsolute": 0.028984860405067377,
+            "maximumChannel": 0.592156862745098,
+            "changedPixelFraction": 0.3592544367283951
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00330.png",
+          "pngSha256": "66684fff306fb786342d36822db1e24a726075963f21a4ae44349e73314620b8"
+        },
+        {
+          "index": 340,
+          "time": 340,
+          "worldTime": 340,
+          "pose": {
+            "x": -0.08320960551588948,
+            "y": 0.009939081387687803,
+            "logZoom": 1.671065856027849
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.02903766026880505,
+          "colorDifference": {
+            "meanAbsolute": 0.028791864611070767,
+            "maximumChannel": 0.5647058823529412,
+            "changedPixelFraction": 0.34989872685185186
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00340.png",
+          "pngSha256": "126b762d33098271caa9b58fd366f4e76cc7ac9013dbecc9a184ca4eaf17ce67"
+        },
+        {
+          "index": 350,
+          "time": 350,
+          "worldTime": 350,
+          "pose": {
+            "x": -0.03469882510353633,
+            "y": 0.001695833615668616,
+            "logZoom": 1.446250007700053
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.029770399381235036,
+          "colorDifference": {
+            "meanAbsolute": 0.026325140074033727,
+            "maximumChannel": 0.5568627450980392,
+            "changedPixelFraction": 0.33415316358024694
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00350.png",
+          "pngSha256": "725e9e48384592b39cbcf68965c3ee38b913eb19dc9ce090272a881c44faea19"
+        },
+        {
+          "index": 360,
+          "time": 360,
+          "worldTime": 360,
+          "pose": {
+            "x": -6.858022075225179e-17,
+            "y": 0,
+            "logZoom": 1.4
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.03157032289211365,
+          "colorDifference": {
+            "meanAbsolute": 0.024506084584039377,
+            "maximumChannel": 0.596078431372549,
+            "changedPixelFraction": 0.31677999614197533
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "tidal-return/frame-00360.png",
+          "pngSha256": "78739b2d846ba9b2c2e570c4cd649bb679ede8b21be69310f1f3aecfd080f35f"
+        }
+      ],
+      "status": "captured",
+      "finalProfile": {
+        "kind": "lineimation-profile",
+        "version": 2,
+        "savedAt": "2026-12-08T23:50:29.441Z",
+        "explorer": {
+          "version": 2,
+          "presetId": "folded-tunnel-v1",
+          "familyId": "recursive-vault-v1",
+          "presetIndex": 5,
+          "fractalMode": 6,
+          "cameraMode": 6,
+          "recoveredScene": 23,
+          "params": {
+            "zoomRate": 0.46,
+            "zoomBase": 1.4,
+            "centerX": 0,
+            "centerY": 0,
+            "panSpeed": 0.18,
+            "orbitRadius": 0.12,
+            "orbitSpeed": 0.46,
+            "cameraLag": 5,
+            "evolveSpeed": 0.88,
+            "internalRotation": 1.2,
+            "writheAmount": 0.46,
+            "writheScale": 4.4,
+            "writheSpeed": 0.92,
+            "sliceSpeed": 0.44,
+            "parameterOrbit": 0.22,
+            "breathe": 0.1,
+            "iterations": 30,
+            "power": 2,
+            "bailout": 14,
+            "fold": 1.8,
+            "lacunarity": 1.82,
+            "fractalScale": 1.22,
+            "silhouetteLock": 0.62,
+            "silhouetteSoftness": 0.04,
+            "shapeThreshold": 0.42,
+            "contourDensity": 64,
+            "contourStrength": 0.44,
+            "glow": 1.18,
+            "recoveredMix": 0.08,
+            "textureScale": 5.2,
+            "textureFlow": 0.42,
+            "grain": 0,
+            "chromatic": 0.014,
+            "banding": 0.2,
+            "palettePhase": -0.12,
+            "paletteSpeed": 0.14,
+            "saturation": 1.26,
+            "contrast": 1.2,
+            "exposure": 1.02,
+            "gamma": 0.94
+          },
+          "groupBaselines": {
+            "camera": {
+              "zoomRate": 0.46,
+              "zoomBase": 1.4,
+              "centerX": 0,
+              "centerY": 0,
+              "panSpeed": 0.18,
+              "orbitRadius": 0.12,
+              "orbitSpeed": 0.46,
+              "cameraLag": 5
+            },
+            "evolution": {
+              "evolveSpeed": 0.88,
+              "internalRotation": 1.2,
+              "writheAmount": 0.46,
+              "writheScale": 4.4,
+              "writheSpeed": 0.92,
+              "sliceSpeed": 0.44,
+              "parameterOrbit": 0.22,
+              "breathe": 0.1
+            },
+            "geometry": {
+              "iterations": 30,
+              "power": 2,
+              "bailout": 14,
+              "fold": 1.8,
+              "lacunarity": 1.82,
+              "fractalScale": 1.22,
+              "silhouetteLock": 0.62,
+              "silhouetteSoftness": 0.04,
+              "shapeThreshold": 0.42
+            },
+            "shader": {
+              "contourDensity": 64,
+              "contourStrength": 0.44,
+              "glow": 1.18,
+              "recoveredMix": 0.08,
+              "textureScale": 5.2,
+              "textureFlow": 0.42,
+              "grain": 0,
+              "chromatic": 0.014,
+              "banding": 0.2
+            },
+            "colour": {
+              "palettePhase": -0.12,
+              "paletteSpeed": 0.14,
+              "saturation": 1.26,
+              "contrast": 1.2,
+              "exposure": 1.02,
+              "gamma": 0.94
+            }
+          },
+          "groupFactors": {
+            "camera": 1,
+            "evolution": 1,
+            "geometry": 1,
+            "shader": 1,
+            "colour": 1
+          }
+        },
+        "navigation": {
+          "version": 2,
+          "simTime": 360,
+          "worldClockError": 0,
+          "cameraTime": 360,
+          "cameraClockError": 0,
+          "manual": {
+            "x": 0,
+            "y": 0,
+            "zoom": 0
+          },
+          "locked": false,
+          "paused": false,
+          "configuration": {
+            "cameraMode": 6,
+            "params": {
+              "zoomRate": 0.46,
+              "zoomBase": 1.4,
+              "centerX": 0,
+              "centerY": 0,
+              "panSpeed": 0.18,
+              "orbitRadius": 0.12,
+              "orbitSpeed": 0.46,
+              "cameraLag": 5
+            }
+          },
+          "pose": {
+            "x": -6.858022075225179e-17,
+            "y": 0,
+            "logZoom": 1.4
+          },
+          "segment": {
+            "configuration": {
+              "cameraMode": 6,
+              "params": {
+                "zoomRate": 0.46,
+                "zoomBase": 1.4,
+                "centerX": 0,
+                "centerY": 0,
+                "panSpeed": 0.18,
+                "orbitRadius": 0.12,
+                "orbitSpeed": 0.46,
+                "cameraLag": 5
+              }
+            },
+            "phaseTime": 0,
+            "elapsed": 0,
+            "clockError": 0,
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "initial": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1.4,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "expedition": {
+            "version": 1,
+            "id": "tidal-return-v2",
+            "duration": 360,
+            "intensity": 1,
+            "elapsed": 360,
+            "clockError": 0,
+            "status": "complete"
+          },
+          "route": {
+            "anchor": [
+              0,
+              0,
+              1.4
+            ],
+            "originElapsed": 0,
+            "correctionElapsed": 360,
+            "clockError": 0,
+            "initial": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1.4,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "quality": {
+          "mode": "stable",
+          "samples": 2,
+          "resolutionScale": 1,
+          "material": "luminous"
+        },
+        "calmMotion": false,
+        "authoring": {
+          "id": "vault-descent-v2",
+          "duration": 240,
+          "intensity": 1
+        },
+        "texture": {
+          "kind": "recovered",
+          "recoveredScene": 23
+        }
+      }
+    },
+    {
+      "id": "slow-observatory",
+      "definition": {
+        "id": "slow-observatory",
+        "preset": 1,
+        "family": 8,
+        "cameraMode": 6,
+        "expedition": "slow-observatory-v2",
+        "duration": 300,
+        "sampleStep": 1,
+        "saveEvery": 10,
+        "params": {
+          "grain": 0,
+          "recoveredMix": 0.08
+        }
+      },
+      "frames": [
+        {
+          "index": 0,
+          "time": 0,
+          "worldTime": 0,
+          "pose": {
+            "x": -0.07,
+            "y": 0.03,
+            "logZoom": 0.2
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.017926598895936258,
+          "colorDifference": null,
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "slow-observatory/frame-00000.png",
+          "pngSha256": "22b639e6fee2acbf14ec1914aed2badb435e0b494ae7488d5de4f6021ef0594c"
+        },
+        {
+          "index": 10,
+          "time": 10,
+          "worldTime": 10,
+          "pose": {
+            "x": -0.06476889344895032,
+            "y": 0.035961690647046976,
+            "logZoom": 0.3012370246638063
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.019265281077917057,
+          "colorDifference": {
+            "meanAbsolute": 0.01563037412753167,
+            "maximumChannel": 0.5411764705882353,
+            "changedPixelFraction": 0.24752845293209877
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "slow-observatory/frame-00010.png",
+          "pngSha256": "d2f574ba9520da97b313bc26c7a2d7e42c7860255780db30926585e9ce5ae9c1"
+        },
+        {
+          "index": 20,
+          "time": 20,
+          "worldTime": 20,
+          "pose": {
+            "x": -0.05735385049755208,
+            "y": 0.044214933126679554,
+            "logZoom": 0.4445440533884998
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.3000000000029104,
+          "meanEncodedLuminance": 0.021299698658031843,
+          "colorDifference": {
+            "meanAbsolute": 0.018246802000121035,
+            "maximumChannel": 0.5215686274509804,
+            "changedPixelFraction": 0.27981529706790126
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "slow-observatory/frame-00020.png",
+          "pngSha256": "ecd1648ebd707e6380ffb1e66e4d07a4a5237392006eb78a2e3e8a5025aa7e9a"
+        },
+        {
+          "index": 30,
+          "time": 30,
+          "worldTime": 30,
+          "pose": {
+            "x": -0.05008306893582773,
+            "y": 0.05182139604842195,
+            "logZoom": 0.5846171843237424
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.021196493150134107,
+          "colorDifference": {
+            "meanAbsolute": 0.01970635830206568,
+            "maximumChannel": 0.592156862745098,
+            "changedPixelFraction": 0.2908227237654321
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "slow-observatory/frame-00030.png",
+          "pngSha256": "8f6bbc4e93f4017a34326a2f4882b9dc800d58517831d2ee0a80e7bd2e276f7f"
+        },
+        {
+          "index": 40,
+          "time": 40,
+          "worldTime": 40,
+          "pose": {
+            "x": -0.04303949045697065,
+            "y": 0.058434985295489406,
+            "logZoom": 0.7197259468856103
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.09999999999126885,
+          "meanEncodedLuminance": 0.020544678233198558,
+          "colorDifference": {
+            "meanAbsolute": 0.01918224690853708,
+            "maximumChannel": 0.592156862745098,
+            "changedPixelFraction": 0.2787302276234568
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "slow-observatory/frame-00040.png",
+          "pngSha256": "3007887b74a6095a6c8ea83bbc037b697819d5e1948b923b27fc410b33a00ff9"
+        },
+        {
+          "index": 50,
+          "time": 50,
+          "worldTime": 50,
+          "pose": {
+            "x": -0.0363034649271152,
+            "y": 0.06375478251032334,
+            "logZoom": 0.8483657492863106
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.0219227009955507,
+          "colorDifference": {
+            "meanAbsolute": 0.019331335607802792,
+            "maximumChannel": 0.5647058823529412,
+            "changedPixelFraction": 0.25554591049382713
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "slow-observatory/frame-00050.png",
+          "pngSha256": "3d119e44ee3facaf577bb1dc8f746fcd3742bc426aba09ee3ac92ef6804e65d7"
+        },
+        {
+          "index": 60,
+          "time": 60,
+          "worldTime": 60,
+          "pose": {
+            "x": -0.029951833791448126,
+            "y": 0.06753873688199041,
+            "logZoom": 0.9693263374711765
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.02348595931489206,
+          "colorDifference": {
+            "meanAbsolute": 0.022063709099895103,
+            "maximumChannel": 0.596078431372549,
+            "changedPixelFraction": 0.2613691165123457
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "slow-observatory/frame-00060.png",
+          "pngSha256": "5097b1cc9145361bc093dcda47f9ba059d8e128f71e6bf6181fc002a13eec52d"
+        },
+        {
+          "index": 70,
+          "time": 70,
+          "worldTime": 70,
+          "pose": {
+            "x": -0.024057053502753736,
+            "y": 0.06961467845979352,
+            "logZoom": 1.0817468616867227
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.025222671067493305,
+          "colorDifference": {
+            "meanAbsolute": 0.024664455867223434,
+            "maximumChannel": 0.5882352941176471,
+            "changedPixelFraction": 0.27783805941358025
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "slow-observatory/frame-00070.png",
+          "pngSha256": "264dc3c65fa396d8c5141552c5ad577ff42e84bd3160b5453a43c7014708c1c5"
+        },
+        {
+          "index": 80,
+          "time": 80,
+          "worldTime": 80,
+          "pose": {
+            "x": -0.018686368971912157,
+            "y": 0.0698881518872472,
+            "logZoom": 1.185155045150522
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.026018063337823152,
+          "colorDifference": {
+            "meanAbsolute": 0.026603034475106917,
+            "maximumChannel": 0.5882352941176471,
+            "changedPixelFraction": 0.29404176311728397
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "slow-observatory/frame-00080.png",
+          "pngSha256": "7130668cbdc1eeef91189bb8068b10004abbd313600242543ef3fb7b604b427c"
+        },
+        {
+          "index": 90,
+          "time": 90,
+          "worldTime": 90,
+          "pose": {
+            "x": -0.01390104646924304,
+            "y": 0.06834671412146642,
+            "logZoom": 1.2794886726481485
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.025958496193067546,
+          "colorDifference": {
+            "meanAbsolute": 0.02740940576333414,
+            "maximumChannel": 0.5843137254901961,
+            "changedPixelFraction": 0.3055434992283951
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "slow-observatory/frame-00090.png",
+          "pngSha256": "2624a9835aa08dcfe9de2f3cf9ae580825feda8cb0f9c6481d47483f25367dae"
+        },
+        {
+          "index": 100,
+          "time": 100,
+          "worldTime": 100,
+          "pose": {
+            "x": -0.00975567472739887,
+            "y": 0.06506050059170591,
+            "logZoom": 1.3650984213258763
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.09999999999126885,
+          "meanEncodedLuminance": 0.02696238498739958,
+          "colorDifference": {
+            "meanAbsolute": 0.02825872279210038,
+            "maximumChannel": 0.5764705882352941,
+            "changedPixelFraction": 0.3145857445987654
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "slow-observatory/frame-00100.png",
+          "pngSha256": "5bcf2253489f2b3aa2aec40f0a8744b78c4f4d3d62fc5c544e824675bfeb807f"
+        },
+        {
+          "index": 110,
+          "time": 110,
+          "worldTime": 110,
+          "pose": {
+            "x": -0.006297542218501331,
+            "y": 0.06017903403683258,
+            "logZoom": 1.4427319048780405
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.027873156478867487,
+          "colorDifference": {
+            "meanAbsolute": 0.02943300905753248,
+            "maximumChannel": 0.6078431372549019,
+            "changedPixelFraction": 0.32525559413580246
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "slow-observatory/frame-00110.png",
+          "pngSha256": "6184db8989db0cc4d87475d4fe01c790a10160ee86e6000a6ecb3a43e81121ff"
+        },
+        {
+          "index": 120,
+          "time": 120,
+          "worldTime": 120,
+          "pose": {
+            "x": -0.003566097709253202,
+            "y": 0.05392442121964865,
+            "logZoom": 1.5134996571186512
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.09999999999126885,
+          "meanEncodedLuminance": 0.02895257551519229,
+          "colorDifference": {
+            "meanAbsolute": 0.030593458126563382,
+            "maximumChannel": 0.611764705882353,
+            "changedPixelFraction": 0.3391927083333333
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "slow-observatory/frame-00120.png",
+          "pngSha256": "50f8a4cab12af1fdfc5aa8b6ac7663464721c2451864fbd3e3f81c446a920881"
+        },
+        {
+          "index": 130,
+          "time": 130,
+          "worldTime": 130,
+          "pose": {
+            "x": -0.0015925002477619188,
+            "y": 0.046581247067611825,
+            "logZoom": 1.578824602684998
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.02506096678508162,
+          "colorDifference": {
+            "meanAbsolute": 0.028492410660251755,
+            "maximumChannel": 0.611764705882353,
+            "changedPixelFraction": 0.31413966049382713
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "slow-observatory/frame-00130.png",
+          "pngSha256": "feadac35a91fe761aaf240b373fdb2a2990bcb02fc61ae61296338131539010d"
+        },
+        {
+          "index": 140,
+          "time": 140,
+          "worldTime": 140,
+          "pose": {
+            "x": -0.0003992637156162576,
+            "y": 0.038483626056621464,
+            "logZoom": 1.6403773139565767
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.024614921373862293,
+          "colorDifference": {
+            "meanAbsolute": 0.02448663686153474,
+            "maximumChannel": 0.611764705882353,
+            "changedPixelFraction": 0.26806037808641975
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "slow-observatory/frame-00140.png",
+          "pngSha256": "84dbf8a6ea258fa4a76ba8f90b916efc28c0b4cebe5919bf721f68026d443535"
+        },
+        {
+          "index": 150,
+          "time": 150,
+          "worldTime": 150,
+          "pose": {
+            "x": 0,
+            "y": 0.030000000000000002,
+            "logZoom": 1.7
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.3000000000029104,
+          "meanEncodedLuminance": 0.02451140575832183,
+          "colorDifference": {
+            "meanAbsolute": 0.023644695468207858,
+            "maximumChannel": 0.5803921568627451,
+            "changedPixelFraction": 0.25870466820987653
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "slow-observatory/frame-00150.png",
+          "pngSha256": "13c80c88e1e513bfec704dd550dd756702230da8356fcc2725482d29b14777d8"
+        },
+        {
+          "index": 160,
+          "time": 160,
+          "worldTime": 160,
+          "pose": {
+            "x": -0.0003992637156162576,
+            "y": 0.021516373943378523,
+            "logZoom": 1.7596226860434232
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.09999999999126885,
+          "meanEncodedLuminance": 0.02343788646441717,
+          "colorDifference": {
+            "meanAbsolute": 0.022794669243726296,
+            "maximumChannel": 0.5764705882352941,
+            "changedPixelFraction": 0.256811824845679
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "slow-observatory/frame-00160.png",
+          "pngSha256": "c9b5bfa6659b2a7a25dbf38374ec498c69728601607efecfa7bb8f97be00a46b"
+        },
+        {
+          "index": 170,
+          "time": 170,
+          "worldTime": 170,
+          "pose": {
+            "x": -0.0015925002477619188,
+            "y": 0.013418752932388197,
+            "logZoom": 1.821175397315002
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.023406662562820358,
+          "colorDifference": {
+            "meanAbsolute": 0.022338293920963447,
+            "maximumChannel": 0.5529411764705883,
+            "changedPixelFraction": 0.2667100694444444
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "slow-observatory/frame-00170.png",
+          "pngSha256": "06362a28bc3cccc4894fc3d95f6a168917ae9caff4f02f85a622db2224d30766"
+        },
+        {
+          "index": 180,
+          "time": 180,
+          "worldTime": 180,
+          "pose": {
+            "x": -0.003566097709253202,
+            "y": 0.006075578780351358,
+            "logZoom": 1.8865003428813487
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.09999999999126885,
+          "meanEncodedLuminance": 0.022986721170751196,
+          "colorDifference": {
+            "meanAbsolute": 0.02239980482933914,
+            "maximumChannel": 0.5725490196078431,
+            "changedPixelFraction": 0.28409529320987653
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "slow-observatory/frame-00180.png",
+          "pngSha256": "83f5940b3c6423ddb52468e081293089ffddfb1e3faf73ad8c47100bb72cb48e"
+        },
+        {
+          "index": 190,
+          "time": 190,
+          "worldTime": 190,
+          "pose": {
+            "x": -0.006297542218501331,
+            "y": -0.00017903403683258712,
+            "logZoom": 1.9572680951219594
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.09999999999126885,
+          "meanEncodedLuminance": 0.021797742790814506,
+          "colorDifference": {
+            "meanAbsolute": 0.021188403988138465,
+            "maximumChannel": 0.5725490196078431,
+            "changedPixelFraction": 0.28155140817901236
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "slow-observatory/frame-00190.png",
+          "pngSha256": "97ed6238e72f163a7cda64f7f9e64616fb6bd1f7d9742cd9396c52d561acec43"
+        },
+        {
+          "index": 200,
+          "time": 200,
+          "worldTime": 200,
+          "pose": {
+            "x": -0.009755674727398855,
+            "y": -0.005060500591705902,
+            "logZoom": 2.0349015786741234
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.021177211555940826,
+          "colorDifference": {
+            "meanAbsolute": 0.019939053296215606,
+            "maximumChannel": 0.5843137254901961,
+            "changedPixelFraction": 0.2631172839506173
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "slow-observatory/frame-00200.png",
+          "pngSha256": "4d2d8407ac0d7ad3b344d499b69a7ad700a058a30fd2633ced47dee99a9f8308"
+        },
+        {
+          "index": 210,
+          "time": 210,
+          "worldTime": 210,
+          "pose": {
+            "x": -0.01390104646924304,
+            "y": -0.008346714121466432,
+            "logZoom": 2.120511327351852
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.09999999999126885,
+          "meanEncodedLuminance": 0.020628227805030784,
+          "colorDifference": {
+            "meanAbsolute": 0.019213341200677803,
+            "maximumChannel": 0.5843137254901961,
+            "changedPixelFraction": 0.2650824652777778
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "slow-observatory/frame-00210.png",
+          "pngSha256": "7e2eb0adc1a566e243cc3409eb5dcb2ca069238db5f17db74dae90532d1b89c6"
+        },
+        {
+          "index": 220,
+          "time": 220,
+          "worldTime": 220,
+          "pose": {
+            "x": -0.018686368971912164,
+            "y": -0.009888151887247204,
+            "logZoom": 2.2148449548494784
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.0195470343326534,
+          "colorDifference": {
+            "meanAbsolute": 0.018213375242072137,
+            "maximumChannel": 0.5568627450980392,
+            "changedPixelFraction": 0.2826364776234568
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "slow-observatory/frame-00220.png",
+          "pngSha256": "bd915aecb4f4c2ef351cad53f42074dcff060ba97e6a8877c69a7a1f0b16177b"
+        },
+        {
+          "index": 230,
+          "time": 230,
+          "worldTime": 230,
+          "pose": {
+            "x": -0.024057053502753722,
+            "y": -0.009614678459793531,
+            "logZoom": 2.3182531383132776
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.10000000000582077,
+          "meanEncodedLuminance": 0.018930177781194303,
+          "colorDifference": {
+            "meanAbsolute": 0.01691896698236908,
+            "maximumChannel": 0.5686274509803921,
+            "changedPixelFraction": 0.28131028163580246
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "slow-observatory/frame-00230.png",
+          "pngSha256": "1fe0047fff3fc36570e7cda424ae94a4215a9cd520de2a51efed3b6557f0bd6d"
+        },
+        {
+          "index": 240,
+          "time": 240,
+          "worldTime": 240,
+          "pose": {
+            "x": -0.029951833791448133,
+            "y": -0.0075387368819904155,
+            "logZoom": 2.4306736625288234
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.018561151289429857,
+          "colorDifference": {
+            "meanAbsolute": 0.015821951530097637,
+            "maximumChannel": 0.5686274509803921,
+            "changedPixelFraction": 0.27312403549382713
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "slow-observatory/frame-00240.png",
+          "pngSha256": "e1901e60efb6b6d70ff66068f39f3955f4d5deff3793f5b59adc2fcfb3524be0"
+        },
+        {
+          "index": 250,
+          "time": 250,
+          "worldTime": 250,
+          "pose": {
+            "x": -0.03630346492711522,
+            "y": -0.0037547825103233234,
+            "logZoom": 2.5516342507136898
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.018635096724855513,
+          "colorDifference": {
+            "meanAbsolute": 0.01570212897401759,
+            "maximumChannel": 0.5882352941176471,
+            "changedPixelFraction": 0.2691816165123457
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "slow-observatory/frame-00250.png",
+          "pngSha256": "f7013ae041e99f148dcf4ad5832dd3ba4ad2ab40926898d40142984f2f2be70e"
+        },
+        {
+          "index": 260,
+          "time": 260,
+          "worldTime": 260,
+          "pose": {
+            "x": -0.04303949045697065,
+            "y": 0.0015650147045105957,
+            "logZoom": 2.6802740531143896
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.09999999999126885,
+          "meanEncodedLuminance": 0.018116022953368154,
+          "colorDifference": {
+            "meanAbsolute": 0.015482404381505688,
+            "maximumChannel": 0.5882352941176471,
+            "changedPixelFraction": 0.2783203125
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "slow-observatory/frame-00260.png",
+          "pngSha256": "d050542f16a081716bddf73502399a780edbe59967413a5b0746a85da49fdb0a"
+        },
+        {
+          "index": 270,
+          "time": 270,
+          "worldTime": 270,
+          "pose": {
+            "x": -0.050083068935827715,
+            "y": 0.008178603951578031,
+            "logZoom": 2.8153828156762577
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.09999999999126885,
+          "meanEncodedLuminance": 0.017107083106399263,
+          "colorDifference": {
+            "meanAbsolute": 0.014900832375131122,
+            "maximumChannel": 0.5607843137254902,
+            "changedPixelFraction": 0.3013599537037037
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "slow-observatory/frame-00270.png",
+          "pngSha256": "8e94fa3da3463235c489ae49c2de85e895316777bde911246b595c1874031395"
+        },
+        {
+          "index": 280,
+          "time": 280,
+          "worldTime": 280,
+          "pose": {
+            "x": -0.05735385049755207,
+            "y": 0.015785066873320437,
+            "logZoom": 2.955455946611501
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.015562659635230994,
+          "colorDifference": {
+            "meanAbsolute": 0.013287853400104898,
+            "maximumChannel": 0.5529411764705883,
+            "changedPixelFraction": 0.29441550925925924
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "slow-observatory/frame-00280.png",
+          "pngSha256": "abd79add92c65a41f2d212d0dad7a1ebdaa1efc2bd630ca0112b0c658c4e2405"
+        },
+        {
+          "index": 290,
+          "time": 290,
+          "worldTime": 290,
+          "pose": {
+            "x": -0.06476889344895027,
+            "y": 0.024038309352952987,
+            "logZoom": 3.0987629753361934
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.19999999999708962,
+          "meanEncodedLuminance": 0.016288363705828573,
+          "colorDifference": {
+            "meanAbsolute": 0.012442176909343985,
+            "maximumChannel": 0.49411764705882355,
+            "changedPixelFraction": 0.28414351851851855
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "slow-observatory/frame-00290.png",
+          "pngSha256": "d96b9580a506521f12cef1777b365781fa5d7171fe110effda3362630290c9e7"
+        },
+        {
+          "index": 300,
+          "time": 300,
+          "worldTime": 300,
+          "pose": {
+            "x": -0.06999999999999999,
+            "y": 0.02999999999999999,
+            "logZoom": 3.2
+          },
+          "width": 384,
+          "height": 216,
+          "completedDrawMs": 0.09999999999126885,
+          "meanEncodedLuminance": 0.01514403654343943,
+          "colorDifference": {
+            "meanAbsolute": 0.012104520949326233,
+            "maximumChannel": 0.5019607843137255,
+            "changedPixelFraction": 0.2859519675925926
+          },
+          "maskChangedPixels": null,
+          "glErrors": [],
+          "image": "slow-observatory/frame-00300.png",
+          "pngSha256": "5895afe9c58003e2bb63aa80f0518ca2d43bbff3354087db6644b14c03eaf3b8"
+        }
+      ],
+      "status": "captured",
+      "finalProfile": {
+        "kind": "lineimation-profile",
+        "version": 2,
+        "savedAt": "2026-12-08T23:50:33.265Z",
+        "explorer": {
+          "version": 2,
+          "presetId": "infinite-descent-v1",
+          "familyId": "filament-atlas-v1",
+          "presetIndex": 1,
+          "fractalMode": 8,
+          "cameraMode": 6,
+          "recoveredScene": 11,
+          "params": {
+            "zoomRate": 0.58,
+            "zoomBase": 0.2,
+            "centerX": -0.07,
+            "centerY": 0.03,
+            "panSpeed": 0.05,
+            "orbitRadius": 0.025,
+            "orbitSpeed": 0.15,
+            "cameraLag": 8,
+            "evolveSpeed": 0.48,
+            "internalRotation": 0.42,
+            "writheAmount": 0.34,
+            "writheScale": 5.5,
+            "writheSpeed": 0.48,
+            "sliceSpeed": 0.16,
+            "parameterOrbit": 0.08,
+            "breathe": 0.04,
+            "iterations": 46,
+            "power": 2,
+            "bailout": 12,
+            "fold": 1.12,
+            "lacunarity": 2,
+            "fractalScale": 1.15,
+            "silhouetteLock": 0.72,
+            "silhouetteSoftness": 0.04,
+            "shapeThreshold": 0.45,
+            "contourDensity": 48,
+            "contourStrength": 0.42,
+            "glow": 1.45,
+            "recoveredMix": 0.08,
+            "textureScale": 3.5,
+            "textureFlow": 0.21,
+            "grain": 0,
+            "chromatic": 0.008,
+            "banding": 0.34,
+            "palettePhase": 0.06,
+            "paletteSpeed": 0.08,
+            "saturation": 1.3,
+            "contrast": 1.12,
+            "exposure": 1.08,
+            "gamma": 0.98
+          },
+          "groupBaselines": {
+            "camera": {
+              "zoomRate": 0.58,
+              "zoomBase": 0.2,
+              "centerX": -0.07,
+              "centerY": 0.03,
+              "panSpeed": 0.05,
+              "orbitRadius": 0.025,
+              "orbitSpeed": 0.15,
+              "cameraLag": 8
+            },
+            "evolution": {
+              "evolveSpeed": 0.48,
+              "internalRotation": 0.42,
+              "writheAmount": 0.34,
+              "writheScale": 5.5,
+              "writheSpeed": 0.48,
+              "sliceSpeed": 0.16,
+              "parameterOrbit": 0.08,
+              "breathe": 0.04
+            },
+            "geometry": {
+              "iterations": 46,
+              "power": 2,
+              "bailout": 12,
+              "fold": 1.12,
+              "lacunarity": 2,
+              "fractalScale": 1.15,
+              "silhouetteLock": 0.72,
+              "silhouetteSoftness": 0.04,
+              "shapeThreshold": 0.45
+            },
+            "shader": {
+              "contourDensity": 48,
+              "contourStrength": 0.42,
+              "glow": 1.45,
+              "recoveredMix": 0.08,
+              "textureScale": 3.5,
+              "textureFlow": 0.21,
+              "grain": 0,
+              "chromatic": 0.008,
+              "banding": 0.34
+            },
+            "colour": {
+              "palettePhase": 0.06,
+              "paletteSpeed": 0.08,
+              "saturation": 1.3,
+              "contrast": 1.12,
+              "exposure": 1.08,
+              "gamma": 0.98
+            }
+          },
+          "groupFactors": {
+            "camera": 1,
+            "evolution": 1,
+            "geometry": 1,
+            "shader": 1,
+            "colour": 1
+          }
+        },
+        "navigation": {
+          "version": 2,
+          "simTime": 300,
+          "worldClockError": 0,
+          "cameraTime": 300,
+          "cameraClockError": 0,
+          "manual": {
+            "x": 0,
+            "y": 0,
+            "zoom": 0
+          },
+          "locked": false,
+          "paused": false,
+          "configuration": {
+            "cameraMode": 6,
+            "params": {
+              "zoomRate": 0.58,
+              "zoomBase": 0.2,
+              "centerX": -0.07,
+              "centerY": 0.03,
+              "panSpeed": 0.05,
+              "orbitRadius": 0.025,
+              "orbitSpeed": 0.15,
+              "cameraLag": 8
+            }
+          },
+          "pose": {
+            "x": -0.06999999999999999,
+            "y": 0.02999999999999999,
+            "logZoom": 3.2
+          },
+          "segment": {
+            "configuration": {
+              "cameraMode": 6,
+              "params": {
+                "zoomRate": 0.58,
+                "zoomBase": 0.2,
+                "centerX": -0.07,
+                "centerY": 0.03,
+                "panSpeed": 0.05,
+                "orbitRadius": 0.025,
+                "orbitSpeed": 0.15,
+                "cameraLag": 8
+              }
+            },
+            "phaseTime": 0,
+            "elapsed": 0,
+            "clockError": 0,
+            "offset": [
+              0,
+              0,
+              0
+            ],
+            "initial": [
+              [
+                -0.07,
+                0,
+                0,
+                0
+              ],
+              [
+                0.03,
+                0,
+                0,
+                0
+              ],
+              [
+                0.2,
+                0,
+                0,
+                0
+              ]
+            ]
+          },
+          "expedition": {
+            "version": 1,
+            "id": "slow-observatory-v2",
+            "duration": 300,
+            "intensity": 1,
+            "elapsed": 300,
+            "clockError": 0,
+            "status": "complete"
+          },
+          "route": {
+            "anchor": [
+              -0.07,
+              0.03,
+              0.2
+            ],
+            "originElapsed": 0,
+            "correctionElapsed": 300,
+            "clockError": 0,
+            "initial": [
+              [
+                -0.07,
+                0,
+                0,
+                0
+              ],
+              [
+                0.03,
+                0,
+                0,
+                0
+              ],
+              [
+                0.2,
+                0,
+                0,
+                0
+              ]
+            ]
+          }
+        },
+        "quality": {
+          "mode": "stable",
+          "samples": 2,
+          "resolutionScale": 1,
+          "material": "luminous"
+        },
+        "calmMotion": false,
+        "authoring": {
+          "id": "vault-descent-v2",
+          "duration": 240,
+          "intensity": 1
+        },
+        "texture": {
+          "kind": "recovered",
+          "recoveredScene": 11
+        }
+      }
+    }
+  ],
+  "browserErrors": [],
+  "device": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "shadingLanguage": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+    "vendor": "Google Inc. (Google)",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "highp": {
+      "precision": 23,
+      "rangeMin": 127,
+      "rangeMax": 127
+    }
+  },
+  "status": "captured"
+}

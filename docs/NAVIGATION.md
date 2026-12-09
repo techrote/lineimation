@@ -64,7 +64,7 @@ Each canonical v2 route uses a six-second acceleration ramp, a sustained cruise 
 
 The four v1 identifiers remain in `LEGACY_EXPEDITIONS` with their original whole-duration easing. `expeditionById(id)` resolves either generation; `EXPEDITIONS` exposes only the four current v2 routes for the normal control menu. A saved experimental v1 route therefore resumes its original motion instead of silently adopting a different trajectory.
 
-Starting or stopping while already moving adds a decaying correction that matches the incoming motion. A route edited close to completion can finish that correction smoothly while holding its authored endpoint; there is no forced wrap or automatic restart.
+Starting or stopping while already moving adds a decaying correction that matches the incoming motion. V2 entries include the analytic stopping-distance offset, so a forward-moving camera coasts into the route rather than briefly backing up toward the point where Start was pressed. This small entry coast is additional to the authored depth span. A return route finishes at its settled entry anchor; from a stationary start that is exactly the initial viewpoint. Paused and locked entries start from rest. A route edited close to completion can finish its correction smoothly while holding the authored endpoint; there is no forced wrap or automatic restart.
 
 ## Public integration API
 
@@ -139,4 +139,4 @@ For the recorded witness:
 - Worst matched-time coordinate discrepancy over seven modes and four cadence patterns: 1.8131 × 10^-11.
 - At 0.0001 octaves/second sampled 120 times/second, 2,400 successive steps had no zero or negative increments.
 - After a 10^9-second logical camera history, 120 additional 1/120-second advances produced exactly 0.75 additional logarithmic units at a rate of 0.75.
-- The navigation test suite includes 32 cases, including versioned expedition compatibility and bounded v2 cruise ramps. The exact runtime and source fingerprint used for the retained witness appear in its `source` record. Consult the exact-source CI result for the integrated application. Numerical tests remain separate from browser rendering qualification.
+- The navigation test suite includes 35 cases, including versioned expedition compatibility and bounded v2 cruise ramps and monotonic entry/stop regressions. The exact runtime and source fingerprint used for the retained witness appear in its `source` record. Consult the exact-source CI result for the integrated application. Numerical tests remain separate from browser rendering qualification.

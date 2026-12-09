@@ -199,7 +199,7 @@ test('disjoint GPU timing discards outstanding unavailable samples', () => {
   renderer.dispose();assert.equal(gl.live.queries.size,0);
 });
 
-test('RAF cadence, CPU submission and explicit synchronous completion stay separate', () => {
+test('RAF cadence, CPU submission and finish-call wall time stay separate', () => {
   const {canvas}=fakeCanvas(),renderer=new Renderer.Renderer(canvas),state=new Explorer.ExplorerState();
   renderer.markFrame(0);renderer.render(state,{},0);
   renderer.markFrame(20);renderer.render(state,{},.02,{finish:true});
@@ -208,7 +208,8 @@ test('RAF cadence, CPU submission and explicit synchronous completion stay separ
   assert.equal(d.achievedFPS,50);
   assert.equal(d.frameIntervals.count,2);
   assert.equal(d.cpuSubmission.count,3);
-  assert.equal(d.synchronousCompletion.count,1);
+  assert.equal(d.submitAndFinishCall.count,1);
+  assert.match(d.timingNotes.submitAndFinishCall,/not proof/);
   assert.equal(d.gpuDraw.count,0,'no timer extension cannot claim GPU timing');
   renderer.resetFrameClock();renderer.markFrame(100000);
   assert.equal(renderer.diagnostics().frameIntervals.count,2);

@@ -27,7 +27,7 @@ await captureNavigation(page, {
 });
 ```
 
-The supplied page must already have loaded `index.html?test=1`. The command-line entry opens that file directly and blocks runtime network requests. The helper restores the original application snapshot when capture finishes or fails.
+The supplied page must already have loaded `index.html?test=1`. The command-line entry opens that file directly and blocks runtime network requests. The helper restores the original serializable application profile when capture finishes or fails; custom image files follow the application's documented omission-and-reload behavior.
 
 ## Capture set
 
@@ -53,7 +53,7 @@ Each case writes `profile.json`, selected canvas PNGs, and `sequence.json`. The 
 
 The color diagnostics record encoded luminance, mean absolute RGB change, maximum channel change and changed-pixel fraction. A large pixel difference is evidence to inspect, not an automatic proof of a discontinuity: a sharply detailed continuous boundary can cross a pixel. The report deliberately retains the measured values without turning arbitrary thresholds into artistic acceptance.
 
-The stationary-interior case renders `draw.debug=1` separately. With silhouette lock at one and the camera fixed, the combined silhouette must remain byte-identical at every sample. Any changed mask pixel fails the capture and preserves the partial report. The helper also fails on WebGL error codes or browser page errors.
+The stationary-interior case renders `draw.debug=1` separately. With silhouette lock at one and the camera fixed, the combined silhouette must remain byte-identical at every sample. Any changed mask pixel fails the capture and preserves the partial report. Palette motion, texture flow, grain, chromatic shifts, banding and recovered material are disabled in this fixture, so color changes arise from the evolving geometric field. The capture also requires some actual color pixels to change; an accidentally frozen or blank world cannot satisfy the fixed-mask test by doing no work. The helper also fails on WebGL error codes or browser page errors.
 
 `completedDrawMs` measures the test hook's draw call with completion requested. It includes browser submission/completion costs and is not a presented frame interval. Do not convert it into an owner GPU FPS claim. Matched reference/candidate frame-time experiments belong to the separate renderer qualification harness.
 

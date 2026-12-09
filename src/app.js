@@ -13,6 +13,7 @@
   const testMode = new URLSearchParams(location.search).get('test') === '1';
   const DEFAULT_PRESET = 8;
   const clock = new Navigation.FrameClock();
+  const playbackDraw = Object.freeze({ diagnostics: false });
   let state = new Explorer.ExplorerState(DEFAULT_PRESET);
   let rig = new Navigation.CameraRig(state);
   let authoring = { id: Navigation.EXPEDITIONS[0].id, duration: 240, intensity: 1 };
@@ -342,7 +343,7 @@
     renderer.render(state,options.pose||rig.pose(pose),options.time===undefined?rig.simTime:options.time,
       {debug:options.debug||0,finish:options.finish===true});
     dirty=false;
-    return renderer.diagnostics();
+    return options.diagnostics === false ? undefined : renderer.diagnostics();
   }
   function updateReadouts(now,force=false) {
     if (!force&&now-uiTimestamp<250) return; uiTimestamp=now;
@@ -382,7 +383,7 @@
     else {
       rig.advance(step.dt);
       if (!rig.paused||dirty) {
-        try { renderer.markFrame(now); draw(); } catch (error) { fail(error); }
+        try { renderer.markFrame(now); draw(playbackDraw); } catch (error) { fail(error); }
       }
       updateReadouts(now);
     }

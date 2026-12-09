@@ -1,8 +1,8 @@
 {
   "schema": "lineimation.navigation-trajectories.v1",
   "source": {
-    "sha256": "561b9bcdf281580ed84464b70271853928462a4d9e79b23c19e084269b3ef3a6",
-    "gitBlobSha": "52c2d60a58fcc45e0e36b806fc02eb352e0cd061",
+    "sha256": "56fa8c78c6cc7f216f2c0dfcc097431701f55e328ca7ce2217e84b5679c99d87",
+    "gitBlobSha": "fef9b72ddde9e04a3de69c3ed85fc4569c8e46b0",
     "runtime": "Node v24.22.3"
   },
   "evidenceKind": "Pure JavaScript numerical trajectories. No GPU, browser rendering or physical performance claim.",

@@ -54,18 +54,21 @@ function vault(point, p, ph, moving, logZoom, resolutionY) {
   const angular = angle + 0.14 * p.parameterOrbit * Math.sin(depth + ph[2]);
   const ribs = Math.min(Math.abs(Math.sin(4 * angular)), Math.abs(Math.sin(depth * 0.5)));
   const rib = ridge(ribs, 0.035 + 0.008 * p.power);
-  let q = [Math.cos(8 * angular), Math.cos(depth)], tracery = 0, weight = 0.48, orbit = 0;
+  const buttress = ridge(ribs, 0.22 + 0.014 * p.power);
+  let q = [Math.cos(8 * angular), Math.cos(depth)], tracery = 0, coffers = 0, weight = 0.48, orbit = 0;
   for (let i = 0; i < Math.min(p.iterations, 12); i++) {
     q = [Math.abs(q[0]) - 0.48 - 0.035 * Math.sin(ph[1] + i), Math.abs(q[1]) - 0.43];
     q = rot(q, 0.31 + p.fold * 0.17 + 0.045 * Math.sin(ph[2] + i));
     q = q.map(x => Math.abs(fract(x * (2 + 0.12 * p.parameterOrbit * Math.sin(ph[1])) + 0.5) - 0.5) * 2);
-    tracery += weight * ridge(Math.abs(Math.max(...q) - 0.56), 0.055);
+    const bevel = Math.abs(Math.max(...q) - 0.56);
+    tracery += weight * ridge(bevel, 0.055);
+    coffers += weight * ridge(bevel, 0.17 + 0.018 * p.fold);
     orbit += weight * (q[0] + q[1]);
     weight *= 0.48;
   }
-  const score = 0.4 * (1 - resolved) + clamp(0.8 * rib + 0.8 * tracery, 0, 1) * resolved;
-  const energy = 0.3 * (1 - resolved) + (0.08 + 0.62 * tracery + 0.24 * rib) * resolved;
-  const signal = 15 * (1 - resolved) + (12 + 5 * Math.cos(depth) + 5 * orbit + 3 * Math.cos(8 * angular)) * resolved;
+  const score = 0.4 * (1 - resolved) + clamp(0.7 * buttress + 0.72 * coffers + 0.12 * tracery, 0, 1) * resolved;
+  const energy = 0.3 * (1 - resolved) + (0.1 + 0.38 * coffers + 0.3 * buttress + 0.3 * tracery + 0.14 * rib) * resolved;
+  const signal = 15 * (1 - resolved) + (10 + 5 * Math.cos(depth) + 5 * orbit + 5 * coffers + 3 * Math.cos(8 * angular)) * resolved;
   return { shape: mask(score, p), smoothIter: signal, trap: 1 - score, energy };
 }
 function foam(point, p, ph, moving) {
@@ -87,20 +90,21 @@ function foam(point, p, ph, moving) {
 function filaments(point, p, ph, moving, logZoom, resolutionY) {
   const [angle, depth, resolved] = chart(point, p, ph, moving, 0, logZoom, resolutionY);
   let q = [Math.sin(3 * angle + 0.65 * Math.sin(depth + ph[2])), Math.cos(depth + 0.65 * Math.sin(2 * angle - ph[1]))];
-  let strands = 0, envelope = 0, weight = 0.58, trap = 1;
+  let strands = 0, membrane = 0, envelope = 0, weight = 0.58, trap = 1;
   for (let i = 0; i < Math.min(p.iterations, 12); i++) {
     q = rot(q, 0.61 + p.fold * 0.11);
     const wx = 0.28 * Math.sin(q[1] * 2.1 + ph[1] + i), wy = 0.28 * Math.sin(q[0] * 2.3 - ph[2] - i * 0.7);
     q = [q[0] * (1.35 + p.fold * 0.07) + wx, q[1] * (1.35 + p.fold * 0.07) + wy];
     const d = Math.abs(Math.sin(q[0] * (1.1 + p.power * 0.16)) + 0.58 * Math.sin(q[1] * 2.2));
     strands += weight * ridge(d, 0.075 + 0.01 * p.parameterOrbit);
+    membrane += weight * ridge(d, 0.28 + 0.025 * p.fold);
     envelope += weight * Math.cos(q[0] + q[1]);
     trap = Math.min(trap, d);
     weight *= 0.62;
   }
-  const score = 0.38 * (1 - resolved) + clamp(strands * 1.25, 0, 1) * resolved;
-  const signal = 17 * (1 - resolved) + (17 + 7 * envelope + 3 * Math.sin(depth + 2 * angle)) * resolved;
-  const energy = 0.3 * (1 - resolved) + (0.06 + 0.72 * strands) * resolved;
+  const score = 0.38 * (1 - resolved) + clamp(membrane * 1.02 + strands * 0.35, 0, 1) * resolved;
+  const signal = 17 * (1 - resolved) + (13 + 7 * envelope + 4.5 * membrane + 3 * Math.sin(depth + 2 * angle)) * resolved;
+  const energy = 0.3 * (1 - resolved) + (0.08 + 0.52 * membrane + 0.42 * strands) * resolved;
   return { shape: mask(score, p), smoothIter: signal, trap, energy };
 }
 function crystal(point, p, ph, moving) {

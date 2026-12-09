@@ -1,0 +1,4372 @@
+{
+  "schema": 1,
+  "sourceCommit": "0d2e4afc16af9495606fc680080a567a2b62c29a",
+  "startedAt": "2026-12-08T23:49:19.430Z",
+  "width": 384,
+  "height": 216,
+  "purpose": "Real WebGL2 compilation, deterministic rendered pixels and resource lifecycle; software browser evidence is separate from owner GPU qualification.",
+  "cases": [
+    {
+      "name": "family-0-compiles-renders-finite",
+      "status": "pass",
+      "pass": true,
+      "visible": {
+        "min": 2,
+        "max": 169,
+        "mean": 70.97671521347736,
+        "uniqueColoursUpTo4096": 4096,
+        "checksum": "dc6c413b"
+      },
+      "finiteGuard": {
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "uniqueColoursUpTo4096": 1,
+        "checksum": "677e0dc5"
+      },
+      "configuration": {
+        "explorer": {
+          "version": 2,
+          "presetId": "fixed-silhouette-writher-v1",
+          "familyId": "recursive-bloom-v1",
+          "presetIndex": 0,
+          "fractalMode": 0,
+          "cameraMode": 5,
+          "recoveredScene": 4,
+          "params": {
+            "zoomRate": 0.16,
+            "zoomBase": 1.1,
+            "centerX": 0,
+            "centerY": 0,
+            "panSpeed": 0.04,
+            "orbitRadius": 0.04,
+            "orbitSpeed": 0.22,
+            "cameraLag": 7,
+            "evolveSpeed": 0.8,
+            "internalRotation": 1.45,
+            "writheAmount": 0.72,
+            "writheScale": 4.2,
+            "writheSpeed": 0.9,
+            "sliceSpeed": 0.32,
+            "parameterOrbit": 0.18,
+            "breathe": 0.12,
+            "iterations": 38,
+            "power": 2.1,
+            "bailout": 8,
+            "fold": 0.82,
+            "lacunarity": 2.05,
+            "fractalScale": 1,
+            "silhouetteLock": 1,
+            "silhouetteSoftness": 0.055,
+            "shapeThreshold": 0.48,
+            "contourDensity": 34,
+            "contourStrength": 0.36,
+            "glow": 1.25,
+            "recoveredMix": 0,
+            "textureScale": 2.4,
+            "textureFlow": 0.16,
+            "grain": 0,
+            "chromatic": 0.006,
+            "banding": 0.18,
+            "palettePhase": -0.28,
+            "paletteSpeed": 0.12,
+            "saturation": 1.22,
+            "contrast": 1.06,
+            "exposure": 1.02,
+            "gamma": 1
+          },
+          "groupBaselines": {
+            "camera": {
+              "zoomRate": 0.16,
+              "zoomBase": 1.1,
+              "centerX": 0,
+              "centerY": 0,
+              "panSpeed": 0.04,
+              "orbitRadius": 0.04,
+              "orbitSpeed": 0.22,
+              "cameraLag": 7
+            },
+            "evolution": {
+              "evolveSpeed": 0.8,
+              "internalRotation": 1.45,
+              "writheAmount": 0.72,
+              "writheScale": 4.2,
+              "writheSpeed": 0.9,
+              "sliceSpeed": 0.32,
+              "parameterOrbit": 0.18,
+              "breathe": 0.12
+            },
+            "geometry": {
+              "iterations": 38,
+              "power": 2.1,
+              "bailout": 8,
+              "fold": 0.82,
+              "lacunarity": 2.05,
+              "fractalScale": 1,
+              "silhouetteLock": 1,
+              "silhouetteSoftness": 0.055,
+              "shapeThreshold": 0.48
+            },
+            "shader": {
+              "contourDensity": 34,
+              "contourStrength": 0.36,
+              "glow": 1.25,
+              "recoveredMix": 0.28,
+              "textureScale": 2.4,
+              "textureFlow": 0.16,
+              "grain": 0.18,
+              "chromatic": 0.006,
+              "banding": 0.18
+            },
+            "colour": {
+              "palettePhase": -0.28,
+              "paletteSpeed": 0.12,
+              "saturation": 1.22,
+              "contrast": 1.06,
+              "exposure": 1.02,
+              "gamma": 1
+            }
+          },
+          "groupFactors": {
+            "camera": 1,
+            "evolution": 1,
+            "geometry": 1,
+            "shader": 1,
+            "colour": 1
+          }
+        },
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "logZoom": 1.1
+        },
+        "time": 3.25
+      },
+      "glError": 0
+    },
+    {
+      "name": "family-1-compiles-renders-finite",
+      "status": "pass",
+      "pass": true,
+      "visible": {
+        "min": 0,
+        "max": 173,
+        "mean": 48.11134018132716,
+        "uniqueColoursUpTo4096": 4096,
+        "checksum": "acbbb14e"
+      },
+      "finiteGuard": {
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "uniqueColoursUpTo4096": 1,
+        "checksum": "677e0dc5"
+      },
+      "configuration": {
+        "explorer": {
+          "version": 2,
+          "presetId": "julia-gyroscope-v1",
+          "familyId": "julia-flow-v1",
+          "presetIndex": 3,
+          "fractalMode": 1,
+          "cameraMode": 2,
+          "recoveredScene": 2,
+          "params": {
+            "zoomRate": 0.22,
+            "zoomBase": 0.8,
+            "centerX": 0.05,
+            "centerY": 0,
+            "panSpeed": 0.06,
+            "orbitRadius": 0.11,
+            "orbitSpeed": 0.34,
+            "cameraLag": 6,
+            "evolveSpeed": 0.76,
+            "internalRotation": 1.9,
+            "writheAmount": 0.58,
+            "writheScale": 3.6,
+            "writheSpeed": 1.15,
+            "sliceSpeed": 0.72,
+            "parameterOrbit": 0.36,
+            "breathe": 0.16,
+            "iterations": 64,
+            "power": 2,
+            "bailout": 16,
+            "fold": 0.4,
+            "lacunarity": 2.2,
+            "fractalScale": 1,
+            "silhouetteLock": 0.96,
+            "silhouetteSoftness": 0.03,
+            "shapeThreshold": 0.58,
+            "contourDensity": 58,
+            "contourStrength": 0.5,
+            "glow": 1.65,
+            "recoveredMix": 0,
+            "textureScale": 4,
+            "textureFlow": 0.34,
+            "grain": 0,
+            "chromatic": 0.01,
+            "banding": 0.12,
+            "palettePhase": -0.62,
+            "paletteSpeed": 0.18,
+            "saturation": 1.36,
+            "contrast": 1.15,
+            "exposure": 1.1,
+            "gamma": 0.96
+          },
+          "groupBaselines": {
+            "camera": {
+              "zoomRate": 0.22,
+              "zoomBase": 0.8,
+              "centerX": 0.05,
+              "centerY": 0,
+              "panSpeed": 0.06,
+              "orbitRadius": 0.11,
+              "orbitSpeed": 0.34,
+              "cameraLag": 6
+            },
+            "evolution": {
+              "evolveSpeed": 0.76,
+              "internalRotation": 1.9,
+              "writheAmount": 0.58,
+              "writheScale": 3.6,
+              "writheSpeed": 1.15,
+              "sliceSpeed": 0.72,
+              "parameterOrbit": 0.36,
+              "breathe": 0.16
+            },
+            "geometry": {
+              "iterations": 64,
+              "power": 2,
+              "bailout": 16,
+              "fold": 0.4,
+              "lacunarity": 2.2,
+              "fractalScale": 1,
+              "silhouetteLock": 0.96,
+              "silhouetteSoftness": 0.03,
+              "shapeThreshold": 0.58
+            },
+            "shader": {
+              "contourDensity": 58,
+              "contourStrength": 0.5,
+              "glow": 1.65,
+              "recoveredMix": 0.18,
+              "textureScale": 4,
+              "textureFlow": 0.34,
+              "grain": 0.24,
+              "chromatic": 0.01,
+              "banding": 0.12
+            },
+            "colour": {
+              "palettePhase": -0.62,
+              "paletteSpeed": 0.18,
+              "saturation": 1.36,
+              "contrast": 1.15,
+              "exposure": 1.1,
+              "gamma": 0.96
+            }
+          },
+          "groupFactors": {
+            "camera": 1,
+            "evolution": 1,
+            "geometry": 1,
+            "shader": 1,
+            "colour": 1
+          }
+        },
+        "pose": {
+          "x": 0.05,
+          "y": 0,
+          "logZoom": 0.8
+        },
+        "time": 3.25
+      },
+      "glError": 0
+    },
+    {
+      "name": "family-2-compiles-renders-finite",
+      "status": "pass",
+      "pass": true,
+      "visible": {
+        "min": 0,
+        "max": 174,
+        "mean": 56.62194573045267,
+        "uniqueColoursUpTo4096": 4096,
+        "checksum": "c10eb255"
+      },
+      "finiteGuard": {
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "uniqueColoursUpTo4096": 1,
+        "checksum": "677e0dc5"
+      },
+      "configuration": {
+        "explorer": {
+          "version": 2,
+          "presetId": "mandelbrot-pilot-v1",
+          "familyId": "mandelbrot-orbit-v1",
+          "presetIndex": 6,
+          "fractalMode": 2,
+          "cameraMode": 4,
+          "recoveredScene": 9,
+          "params": {
+            "zoomRate": 0.31,
+            "zoomBase": 1.6,
+            "centerX": -0.743,
+            "centerY": 0.132,
+            "panSpeed": 0.04,
+            "orbitRadius": 0.025,
+            "orbitSpeed": 0.17,
+            "cameraLag": 9,
+            "evolveSpeed": 0.36,
+            "internalRotation": 0.28,
+            "writheAmount": 0.18,
+            "writheScale": 6.4,
+            "writheSpeed": 0.32,
+            "sliceSpeed": 0.12,
+            "parameterOrbit": 0.04,
+            "breathe": 0.02,
+            "iterations": 96,
+            "power": 2,
+            "bailout": 24,
+            "fold": 0.08,
+            "lacunarity": 2,
+            "fractalScale": 1,
+            "silhouetteLock": 0.84,
+            "silhouetteSoftness": 0.02,
+            "shapeThreshold": 0.63,
+            "contourDensity": 72,
+            "contourStrength": 0.58,
+            "glow": 1.1,
+            "recoveredMix": 0,
+            "textureScale": 6.5,
+            "textureFlow": 0.12,
+            "grain": 0,
+            "chromatic": 0.004,
+            "banding": 0.06,
+            "palettePhase": 0.46,
+            "paletteSpeed": 0.04,
+            "saturation": 1.2,
+            "contrast": 1.24,
+            "exposure": 1.06,
+            "gamma": 0.96
+          },
+          "groupBaselines": {
+            "camera": {
+              "zoomRate": 0.31,
+              "zoomBase": 1.6,
+              "centerX": -0.743,
+              "centerY": 0.132,
+              "panSpeed": 0.04,
+              "orbitRadius": 0.025,
+              "orbitSpeed": 0.17,
+              "cameraLag": 9
+            },
+            "evolution": {
+              "evolveSpeed": 0.36,
+              "internalRotation": 0.28,
+              "writheAmount": 0.18,
+              "writheScale": 6.4,
+              "writheSpeed": 0.32,
+              "sliceSpeed": 0.12,
+              "parameterOrbit": 0.04,
+              "breathe": 0.02
+            },
+            "geometry": {
+              "iterations": 96,
+              "power": 2,
+              "bailout": 24,
+              "fold": 0.08,
+              "lacunarity": 2,
+              "fractalScale": 1,
+              "silhouetteLock": 0.84,
+              "silhouetteSoftness": 0.02,
+              "shapeThreshold": 0.63
+            },
+            "shader": {
+              "contourDensity": 72,
+              "contourStrength": 0.58,
+              "glow": 1.1,
+              "recoveredMix": 0.14,
+              "textureScale": 6.5,
+              "textureFlow": 0.12,
+              "grain": 0.12,
+              "chromatic": 0.004,
+              "banding": 0.06
+            },
+            "colour": {
+              "palettePhase": 0.46,
+              "paletteSpeed": 0.04,
+              "saturation": 1.2,
+              "contrast": 1.24,
+              "exposure": 1.06,
+              "gamma": 0.96
+            }
+          },
+          "groupFactors": {
+            "camera": 1,
+            "evolution": 1,
+            "geometry": 1,
+            "shader": 1,
+            "colour": 1
+          }
+        },
+        "pose": {
+          "x": -0.743,
+          "y": 0.132,
+          "logZoom": 1.6
+        },
+        "time": 3.25
+      },
+      "glError": 0
+    },
+    {
+      "name": "family-3-compiles-renders-finite",
+      "status": "pass",
+      "pass": true,
+      "visible": {
+        "min": 0,
+        "max": 157,
+        "mean": 24.890199009773664,
+        "uniqueColoursUpTo4096": 4096,
+        "checksum": "3ab0939d"
+      },
+      "finiteGuard": {
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "uniqueColoursUpTo4096": 1,
+        "checksum": "677e0dc5"
+      },
+      "configuration": {
+        "explorer": {
+          "version": 2,
+          "presetId": "tricorn-estuary-v1",
+          "familyId": "tricorn-v1",
+          "presetIndex": 16,
+          "fractalMode": 3,
+          "cameraMode": 4,
+          "recoveredScene": 18,
+          "params": {
+            "zoomRate": 0,
+            "zoomBase": 0.45,
+            "centerX": -0.05,
+            "centerY": 0.02,
+            "panSpeed": 0.08,
+            "orbitRadius": 0.05,
+            "orbitSpeed": 0.035,
+            "cameraLag": 6,
+            "evolveSpeed": 0.18,
+            "internalRotation": 0.035,
+            "writheAmount": 0.07,
+            "writheScale": 3.2,
+            "writheSpeed": 0.22,
+            "sliceSpeed": 0.16,
+            "parameterOrbit": 0.12,
+            "breathe": 0.06,
+            "iterations": 72,
+            "power": 2,
+            "bailout": 16,
+            "fold": 0,
+            "lacunarity": 2.65,
+            "fractalScale": 0.9,
+            "silhouetteLock": 0.8,
+            "silhouetteSoftness": 0.045,
+            "shapeThreshold": 0.25,
+            "contourDensity": 38,
+            "contourStrength": 0.2,
+            "glow": 0.75,
+            "recoveredMix": 0,
+            "textureScale": 2.4,
+            "textureFlow": 0.06,
+            "grain": 0,
+            "chromatic": 0.002,
+            "banding": 0,
+            "palettePhase": 0.48,
+            "paletteSpeed": 0.012,
+            "saturation": 1.16,
+            "contrast": 1.1,
+            "exposure": 1,
+            "gamma": 1.05
+          },
+          "groupBaselines": {
+            "camera": {
+              "zoomRate": 0,
+              "zoomBase": 0.45,
+              "centerX": -0.05,
+              "centerY": 0.02,
+              "panSpeed": 0.08,
+              "orbitRadius": 0.05,
+              "orbitSpeed": 0.035,
+              "cameraLag": 6
+            },
+            "evolution": {
+              "evolveSpeed": 0.18,
+              "internalRotation": 0.035,
+              "writheAmount": 0.07,
+              "writheScale": 3.2,
+              "writheSpeed": 0.22,
+              "sliceSpeed": 0.16,
+              "parameterOrbit": 0.12,
+              "breathe": 0.06
+            },
+            "geometry": {
+              "iterations": 72,
+              "power": 2,
+              "bailout": 16,
+              "fold": 0,
+              "lacunarity": 2.65,
+              "fractalScale": 0.9,
+              "silhouetteLock": 0.8,
+              "silhouetteSoftness": 0.045,
+              "shapeThreshold": 0.25
+            },
+            "shader": {
+              "contourDensity": 38,
+              "contourStrength": 0.2,
+              "glow": 0.75,
+              "recoveredMix": 0,
+              "textureScale": 2.4,
+              "textureFlow": 0.06,
+              "grain": 0,
+              "chromatic": 0.002,
+              "banding": 0
+            },
+            "colour": {
+              "palettePhase": 0.48,
+              "paletteSpeed": 0.012,
+              "saturation": 1.16,
+              "contrast": 1.1,
+              "exposure": 1,
+              "gamma": 1.05
+            }
+          },
+          "groupFactors": {
+            "camera": 1,
+            "evolution": 1,
+            "geometry": 1,
+            "shader": 1,
+            "colour": 1
+          }
+        },
+        "pose": {
+          "x": -0.05,
+          "y": 0.02,
+          "logZoom": 0.45
+        },
+        "time": 3.25
+      },
+      "glError": 0
+    },
+    {
+      "name": "family-4-compiles-renders-finite",
+      "status": "pass",
+      "pass": true,
+      "visible": {
+        "min": 1,
+        "max": 172,
+        "mean": 20.39777038323045,
+        "uniqueColoursUpTo4096": 4096,
+        "checksum": "164b273b"
+      },
+      "finiteGuard": {
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "uniqueColoursUpTo4096": 1,
+        "checksum": "677e0dc5"
+      },
+      "configuration": {
+        "explorer": {
+          "version": 2,
+          "presetId": "burning-ship-current-v1",
+          "familyId": "burning-ship-v1",
+          "presetIndex": 7,
+          "fractalMode": 4,
+          "cameraMode": 3,
+          "recoveredScene": 26,
+          "params": {
+            "zoomRate": 0.27,
+            "zoomBase": 1.2,
+            "centerX": -1.75,
+            "centerY": -0.045,
+            "panSpeed": 0.05,
+            "orbitRadius": 0.035,
+            "orbitSpeed": 0.2,
+            "cameraLag": 8,
+            "evolveSpeed": 0.62,
+            "internalRotation": -0.64,
+            "writheAmount": 0.42,
+            "writheScale": 5.2,
+            "writheSpeed": 0.66,
+            "sliceSpeed": -0.22,
+            "parameterOrbit": 0.1,
+            "breathe": 0.05,
+            "iterations": 78,
+            "power": 2,
+            "bailout": 18,
+            "fold": 0.2,
+            "lacunarity": 2,
+            "fractalScale": 1,
+            "silhouetteLock": 0.78,
+            "silhouetteSoftness": 0.025,
+            "shapeThreshold": 0.6,
+            "contourDensity": 66,
+            "contourStrength": 0.54,
+            "glow": 1.45,
+            "recoveredMix": 0,
+            "textureScale": 4.7,
+            "textureFlow": -0.2,
+            "grain": 0,
+            "chromatic": 0.009,
+            "banding": 0.16,
+            "palettePhase": -0.4,
+            "paletteSpeed": 0.09,
+            "saturation": 1.38,
+            "contrast": 1.16,
+            "exposure": 1.12,
+            "gamma": 0.95
+          },
+          "groupBaselines": {
+            "camera": {
+              "zoomRate": 0.27,
+              "zoomBase": 1.2,
+              "centerX": -1.75,
+              "centerY": -0.045,
+              "panSpeed": 0.05,
+              "orbitRadius": 0.035,
+              "orbitSpeed": 0.2,
+              "cameraLag": 8
+            },
+            "evolution": {
+              "evolveSpeed": 0.62,
+              "internalRotation": -0.64,
+              "writheAmount": 0.42,
+              "writheScale": 5.2,
+              "writheSpeed": 0.66,
+              "sliceSpeed": -0.22,
+              "parameterOrbit": 0.1,
+              "breathe": 0.05
+            },
+            "geometry": {
+              "iterations": 78,
+              "power": 2,
+              "bailout": 18,
+              "fold": 0.2,
+              "lacunarity": 2,
+              "fractalScale": 1,
+              "silhouetteLock": 0.78,
+              "silhouetteSoftness": 0.025,
+              "shapeThreshold": 0.6
+            },
+            "shader": {
+              "contourDensity": 66,
+              "contourStrength": 0.54,
+              "glow": 1.45,
+              "recoveredMix": 0.26,
+              "textureScale": 4.7,
+              "textureFlow": -0.2,
+              "grain": 0.2,
+              "chromatic": 0.009,
+              "banding": 0.16
+            },
+            "colour": {
+              "palettePhase": -0.4,
+              "paletteSpeed": 0.09,
+              "saturation": 1.38,
+              "contrast": 1.16,
+              "exposure": 1.12,
+              "gamma": 0.95
+            }
+          },
+          "groupFactors": {
+            "camera": 1,
+            "evolution": 1,
+            "geometry": 1,
+            "shader": 1,
+            "colour": 1
+          }
+        },
+        "pose": {
+          "x": -1.75,
+          "y": -0.045,
+          "logZoom": 1.2
+        },
+        "time": 3.25
+      },
+      "glError": 0
+    },
+    {
+      "name": "family-5-compiles-renders-finite",
+      "status": "pass",
+      "pass": true,
+      "visible": {
+        "min": 2,
+        "max": 184,
+        "mean": 99.50559413580247,
+        "uniqueColoursUpTo4096": 4096,
+        "checksum": "6d39a675"
+      },
+      "finiteGuard": {
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "uniqueColoursUpTo4096": 1,
+        "checksum": "677e0dc5"
+      },
+      "configuration": {
+        "explorer": {
+          "version": 2,
+          "presetId": "folded-tunnel-v1",
+          "familyId": "folded-lattice-v1",
+          "presetIndex": 5,
+          "fractalMode": 5,
+          "cameraMode": 3,
+          "recoveredScene": 23,
+          "params": {
+            "zoomRate": 0.46,
+            "zoomBase": 1.4,
+            "centerX": 0,
+            "centerY": 0,
+            "panSpeed": 0.18,
+            "orbitRadius": 0.12,
+            "orbitSpeed": 0.46,
+            "cameraLag": 5,
+            "evolveSpeed": 0.88,
+            "internalRotation": 1.2,
+            "writheAmount": 0.46,
+            "writheScale": 4.4,
+            "writheSpeed": 0.92,
+            "sliceSpeed": 0.44,
+            "parameterOrbit": 0.22,
+            "breathe": 0.1,
+            "iterations": 30,
+            "power": 2,
+            "bailout": 14,
+            "fold": 1.8,
+            "lacunarity": 1.82,
+            "fractalScale": 1.22,
+            "silhouetteLock": 0.62,
+            "silhouetteSoftness": 0.04,
+            "shapeThreshold": 0.42,
+            "contourDensity": 64,
+            "contourStrength": 0.44,
+            "glow": 1.18,
+            "recoveredMix": 0,
+            "textureScale": 5.2,
+            "textureFlow": 0.42,
+            "grain": 0,
+            "chromatic": 0.014,
+            "banding": 0.2,
+            "palettePhase": -0.12,
+            "paletteSpeed": 0.14,
+            "saturation": 1.26,
+            "contrast": 1.2,
+            "exposure": 1.02,
+            "gamma": 0.94
+          },
+          "groupBaselines": {
+            "camera": {
+              "zoomRate": 0.46,
+              "zoomBase": 1.4,
+              "centerX": 0,
+              "centerY": 0,
+              "panSpeed": 0.18,
+              "orbitRadius": 0.12,
+              "orbitSpeed": 0.46,
+              "cameraLag": 5
+            },
+            "evolution": {
+              "evolveSpeed": 0.88,
+              "internalRotation": 1.2,
+              "writheAmount": 0.46,
+              "writheScale": 4.4,
+              "writheSpeed": 0.92,
+              "sliceSpeed": 0.44,
+              "parameterOrbit": 0.22,
+              "breathe": 0.1
+            },
+            "geometry": {
+              "iterations": 30,
+              "power": 2,
+              "bailout": 14,
+              "fold": 1.8,
+              "lacunarity": 1.82,
+              "fractalScale": 1.22,
+              "silhouetteLock": 0.62,
+              "silhouetteSoftness": 0.04,
+              "shapeThreshold": 0.42
+            },
+            "shader": {
+              "contourDensity": 64,
+              "contourStrength": 0.44,
+              "glow": 1.18,
+              "recoveredMix": 0.22,
+              "textureScale": 5.2,
+              "textureFlow": 0.42,
+              "grain": 0.28,
+              "chromatic": 0.014,
+              "banding": 0.2
+            },
+            "colour": {
+              "palettePhase": -0.12,
+              "paletteSpeed": 0.14,
+              "saturation": 1.26,
+              "contrast": 1.2,
+              "exposure": 1.02,
+              "gamma": 0.94
+            }
+          },
+          "groupFactors": {
+            "camera": 1,
+            "evolution": 1,
+            "geometry": 1,
+            "shader": 1,
+            "colour": 1
+          }
+        },
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "logZoom": 1.4
+        },
+        "time": 3.25
+      },
+      "glError": 0
+    },
+    {
+      "name": "family-6-compiles-renders-finite",
+      "status": "pass",
+      "pass": true,
+      "visible": {
+        "min": 1,
+        "max": 152,
+        "mean": 16.590189364711936,
+        "uniqueColoursUpTo4096": 4096,
+        "checksum": "4b5bddb7"
+      },
+      "finiteGuard": {
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "uniqueColoursUpTo4096": 1,
+        "checksum": "677e0dc5"
+      },
+      "configuration": {
+        "explorer": {
+          "version": 2,
+          "presetId": "vault-of-tides-v1",
+          "familyId": "recursive-vault-v1",
+          "presetIndex": 8,
+          "fractalMode": 6,
+          "cameraMode": 0,
+          "recoveredScene": 11,
+          "params": {
+            "zoomRate": 0.085,
+            "zoomBase": 0.2,
+            "centerX": 0,
+            "centerY": 0,
+            "panSpeed": 0.08,
+            "orbitRadius": 0.045,
+            "orbitSpeed": 0.11,
+            "cameraLag": 6,
+            "evolveSpeed": 0.35,
+            "internalRotation": 0.18,
+            "writheAmount": 0.24,
+            "writheScale": 3.2,
+            "writheSpeed": 0.22,
+            "sliceSpeed": 0.16,
+            "parameterOrbit": 0.12,
+            "breathe": 0.06,
+            "iterations": 12,
+            "power": 3.2,
+            "bailout": 12,
+            "fold": 1.8,
+            "lacunarity": 2.7,
+            "fractalScale": 1,
+            "silhouetteLock": 0.35,
+            "silhouetteSoftness": 0.045,
+            "shapeThreshold": 0.26,
+            "contourDensity": 22,
+            "contourStrength": 0.22,
+            "glow": 1.2,
+            "recoveredMix": 0,
+            "textureScale": 2.4,
+            "textureFlow": 0.06,
+            "grain": 0,
+            "chromatic": 0.002,
+            "banding": 0,
+            "palettePhase": 0.18,
+            "paletteSpeed": 0.012,
+            "saturation": 1.16,
+            "contrast": 1.1,
+            "exposure": 1,
+            "gamma": 1.05
+          },
+          "groupBaselines": {
+            "camera": {
+              "zoomRate": 0.085,
+              "zoomBase": 0.2,
+              "centerX": 0,
+              "centerY": 0,
+              "panSpeed": 0.08,
+              "orbitRadius": 0.045,
+              "orbitSpeed": 0.11,
+              "cameraLag": 6
+            },
+            "evolution": {
+              "evolveSpeed": 0.35,
+              "internalRotation": 0.18,
+              "writheAmount": 0.24,
+              "writheScale": 3.2,
+              "writheSpeed": 0.22,
+              "sliceSpeed": 0.16,
+              "parameterOrbit": 0.12,
+              "breathe": 0.06
+            },
+            "geometry": {
+              "iterations": 12,
+              "power": 2.4,
+              "bailout": 12,
+              "fold": 1.45,
+              "lacunarity": 2.8,
+              "fractalScale": 1,
+              "silhouetteLock": 0.35,
+              "silhouetteSoftness": 0.045,
+              "shapeThreshold": 0.38
+            },
+            "shader": {
+              "contourDensity": 22,
+              "contourStrength": 0.22,
+              "glow": 1.2,
+              "recoveredMix": 0,
+              "textureScale": 2.4,
+              "textureFlow": 0.06,
+              "grain": 0,
+              "chromatic": 0.002,
+              "banding": 0
+            },
+            "colour": {
+              "palettePhase": 0.18,
+              "paletteSpeed": 0.012,
+              "saturation": 1.16,
+              "contrast": 1.1,
+              "exposure": 1,
+              "gamma": 1.05
+            }
+          },
+          "groupFactors": {
+            "camera": 1,
+            "evolution": 1,
+            "geometry": 1,
+            "shader": 1,
+            "colour": 1
+          }
+        },
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "logZoom": 0.17
+        },
+        "time": 3.25
+      },
+      "glError": 0
+    },
+    {
+      "name": "family-7-compiles-renders-finite",
+      "status": "pass",
+      "pass": true,
+      "visible": {
+        "min": 0,
+        "max": 151,
+        "mean": 11.504235789609053,
+        "uniqueColoursUpTo4096": 4096,
+        "checksum": "bdc7fbf5"
+      },
+      "finiteGuard": {
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "uniqueColoursUpTo4096": 1,
+        "checksum": "677e0dc5"
+      },
+      "configuration": {
+        "explorer": {
+          "version": 2,
+          "presetId": "inversion-garden-v1",
+          "familyId": "inversion-foam-v1",
+          "presetIndex": 12,
+          "fractalMode": 7,
+          "cameraMode": 4,
+          "recoveredScene": 9,
+          "params": {
+            "zoomRate": 0,
+            "zoomBase": -0.65,
+            "centerX": 0,
+            "centerY": 0,
+            "panSpeed": 0.08,
+            "orbitRadius": 0.24,
+            "orbitSpeed": 0.075,
+            "cameraLag": 6,
+            "evolveSpeed": 0.35,
+            "internalRotation": 0.12,
+            "writheAmount": 0.16,
+            "writheScale": 3.2,
+            "writheSpeed": 0.22,
+            "sliceSpeed": 0.16,
+            "parameterOrbit": 0.12,
+            "breathe": 0.06,
+            "iterations": 14,
+            "power": 2,
+            "bailout": 12,
+            "fold": 0.6,
+            "lacunarity": 2.65,
+            "fractalScale": 1.25,
+            "silhouetteLock": 0.35,
+            "silhouetteSoftness": 0.045,
+            "shapeThreshold": 0.34,
+            "contourDensity": 22,
+            "contourStrength": 0.16,
+            "glow": 0.8,
+            "recoveredMix": 0,
+            "textureScale": 2.4,
+            "textureFlow": 0.06,
+            "grain": 0,
+            "chromatic": 0.002,
+            "banding": 0,
+            "palettePhase": 0.9,
+            "paletteSpeed": 0.012,
+            "saturation": 1.16,
+            "contrast": 1.1,
+            "exposure": 1,
+            "gamma": 1.05
+          },
+          "groupBaselines": {
+            "camera": {
+              "zoomRate": 0,
+              "zoomBase": -0.65,
+              "centerX": 0,
+              "centerY": 0,
+              "panSpeed": 0.08,
+              "orbitRadius": 0.24,
+              "orbitSpeed": 0.075,
+              "cameraLag": 6
+            },
+            "evolution": {
+              "evolveSpeed": 0.35,
+              "internalRotation": 0.12,
+              "writheAmount": 0.16,
+              "writheScale": 3.2,
+              "writheSpeed": 0.22,
+              "sliceSpeed": 0.16,
+              "parameterOrbit": 0.12,
+              "breathe": 0.06
+            },
+            "geometry": {
+              "iterations": 14,
+              "power": 2.2,
+              "bailout": 12,
+              "fold": 0.65,
+              "lacunarity": 2.65,
+              "fractalScale": 1.25,
+              "silhouetteLock": 0.35,
+              "silhouetteSoftness": 0.045,
+              "shapeThreshold": 0.32
+            },
+            "shader": {
+              "contourDensity": 22,
+              "contourStrength": 0.16,
+              "glow": 0.8,
+              "recoveredMix": 0,
+              "textureScale": 2.4,
+              "textureFlow": 0.06,
+              "grain": 0,
+              "chromatic": 0.002,
+              "banding": 0
+            },
+            "colour": {
+              "palettePhase": 0.9,
+              "paletteSpeed": 0.012,
+              "saturation": 1.16,
+              "contrast": 1.1,
+              "exposure": 1,
+              "gamma": 1.05
+            }
+          },
+          "groupFactors": {
+            "camera": 1,
+            "evolution": 1,
+            "geometry": 1,
+            "shader": 1,
+            "colour": 1
+          }
+        },
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "logZoom": -0.3
+        },
+        "time": 3.25
+      },
+      "glError": 0
+    },
+    {
+      "name": "family-8-compiles-renders-finite",
+      "status": "pass",
+      "pass": true,
+      "visible": {
+        "min": 0,
+        "max": 156,
+        "mean": 10.797341177983538,
+        "uniqueColoursUpTo4096": 4096,
+        "checksum": "cc563755"
+      },
+      "finiteGuard": {
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "uniqueColoursUpTo4096": 1,
+        "checksum": "677e0dc5"
+      },
+      "configuration": {
+        "explorer": {
+          "version": 2,
+          "presetId": "filament-canopy-v1",
+          "familyId": "filament-atlas-v1",
+          "presetIndex": 10,
+          "fractalMode": 8,
+          "cameraMode": 3,
+          "recoveredScene": 8,
+          "params": {
+            "zoomRate": 0.065,
+            "zoomBase": 0.2,
+            "centerX": 0,
+            "centerY": 0,
+            "panSpeed": 0.05,
+            "orbitRadius": 0.09,
+            "orbitSpeed": 0.11,
+            "cameraLag": 6,
+            "evolveSpeed": 0.35,
+            "internalRotation": 0.12,
+            "writheAmount": 0.38,
+            "writheScale": 3.8,
+            "writheSpeed": 0.22,
+            "sliceSpeed": 0.16,
+            "parameterOrbit": 0.12,
+            "breathe": 0.06,
+            "iterations": 12,
+            "power": 2.4,
+            "bailout": 12,
+            "fold": 1.25,
+            "lacunarity": 2.7,
+            "fractalScale": 1,
+            "silhouetteLock": 0.35,
+            "silhouetteSoftness": 0.045,
+            "shapeThreshold": 0.28,
+            "contourDensity": 12,
+            "contourStrength": 0.12,
+            "glow": 1.1,
+            "recoveredMix": 0,
+            "textureScale": 2.4,
+            "textureFlow": 0.06,
+            "grain": 0,
+            "chromatic": 0.002,
+            "banding": 0,
+            "palettePhase": 0.74,
+            "paletteSpeed": 0.012,
+            "saturation": 1.16,
+            "contrast": 1.1,
+            "exposure": 1,
+            "gamma": 1.05
+          },
+          "groupBaselines": {
+            "camera": {
+              "zoomRate": 0.065,
+              "zoomBase": 0.2,
+              "centerX": 0,
+              "centerY": 0,
+              "panSpeed": 0.05,
+              "orbitRadius": 0.09,
+              "orbitSpeed": 0.11,
+              "cameraLag": 6
+            },
+            "evolution": {
+              "evolveSpeed": 0.35,
+              "internalRotation": 0.12,
+              "writheAmount": 0.38,
+              "writheScale": 3.8,
+              "writheSpeed": 0.22,
+              "sliceSpeed": 0.16,
+              "parameterOrbit": 0.12,
+              "breathe": 0.06
+            },
+            "geometry": {
+              "iterations": 12,
+              "power": 2.2,
+              "bailout": 12,
+              "fold": 0.7,
+              "lacunarity": 2.25,
+              "fractalScale": 1,
+              "silhouetteLock": 0.35,
+              "silhouetteSoftness": 0.045,
+              "shapeThreshold": 0.34
+            },
+            "shader": {
+              "contourDensity": 12,
+              "contourStrength": 0.12,
+              "glow": 1.1,
+              "recoveredMix": 0,
+              "textureScale": 2.4,
+              "textureFlow": 0.06,
+              "grain": 0,
+              "chromatic": 0.002,
+              "banding": 0
+            },
+            "colour": {
+              "palettePhase": 0.74,
+              "paletteSpeed": 0.012,
+              "saturation": 1.16,
+              "contrast": 1.1,
+              "exposure": 1,
+              "gamma": 1.05
+            }
+          },
+          "groupFactors": {
+            "camera": 1,
+            "evolution": 1,
+            "geometry": 1,
+            "shader": 1,
+            "colour": 1
+          }
+        },
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "logZoom": 0.17
+        },
+        "time": 3.25
+      },
+      "glError": 0
+    },
+    {
+      "name": "family-9-compiles-renders-finite",
+      "status": "pass",
+      "pass": true,
+      "visible": {
+        "min": 0,
+        "max": 157,
+        "mean": 32.68776523919753,
+        "uniqueColoursUpTo4096": 3400,
+        "checksum": "91aed131"
+      },
+      "finiteGuard": {
+        "min": 0,
+        "max": 0,
+        "mean": 0,
+        "uniqueColoursUpTo4096": 1,
+        "checksum": "677e0dc5"
+      },
+      "configuration": {
+        "explorer": {
+          "version": 2,
+          "presetId": "mineral-cathedral-v1",
+          "familyId": "crystal-fold-v1",
+          "presetIndex": 14,
+          "fractalMode": 9,
+          "cameraMode": 4,
+          "recoveredScene": 23,
+          "params": {
+            "zoomRate": 0,
+            "zoomBase": -0.4,
+            "centerX": 0,
+            "centerY": 0,
+            "panSpeed": 0.08,
+            "orbitRadius": 0.18,
+            "orbitSpeed": 0.08,
+            "cameraLag": 6,
+            "evolveSpeed": 0.35,
+            "internalRotation": 0.12,
+            "writheAmount": 0.12,
+            "writheScale": 3.2,
+            "writheSpeed": 0.22,
+            "sliceSpeed": 0.16,
+            "parameterOrbit": 0.12,
+            "breathe": 0.06,
+            "iterations": 24,
+            "power": 2,
+            "bailout": 12,
+            "fold": 1.5,
+            "lacunarity": 2.65,
+            "fractalScale": 1.2,
+            "silhouetteLock": 0.35,
+            "silhouetteSoftness": 0.045,
+            "shapeThreshold": 0.4,
+            "contourDensity": 28,
+            "contourStrength": 0.22,
+            "glow": 0.95,
+            "recoveredMix": 0,
+            "textureScale": 2.4,
+            "textureFlow": 0.06,
+            "grain": 0,
+            "chromatic": 0.002,
+            "banding": 0,
+            "palettePhase": 0.35,
+            "paletteSpeed": 0.012,
+            "saturation": 1.16,
+            "contrast": 1.25,
+            "exposure": 1,
+            "gamma": 1.05
+          },
+          "groupBaselines": {
+            "camera": {
+              "zoomRate": 0,
+              "zoomBase": -0.4,
+              "centerX": 0,
+              "centerY": 0,
+              "panSpeed": 0.08,
+              "orbitRadius": 0.18,
+              "orbitSpeed": 0.08,
+              "cameraLag": 6
+            },
+            "evolution": {
+              "evolveSpeed": 0.35,
+              "internalRotation": 0.12,
+              "writheAmount": 0.12,
+              "writheScale": 3.2,
+              "writheSpeed": 0.22,
+              "sliceSpeed": 0.16,
+              "parameterOrbit": 0.12,
+              "breathe": 0.06
+            },
+            "geometry": {
+              "iterations": 20,
+              "power": 2.8,
+              "bailout": 12,
+              "fold": 0.9,
+              "lacunarity": 2.65,
+              "fractalScale": 1.2,
+              "silhouetteLock": 0.35,
+              "silhouetteSoftness": 0.045,
+              "shapeThreshold": 0.66
+            },
+            "shader": {
+              "contourDensity": 28,
+              "contourStrength": 0.22,
+              "glow": 0.95,
+              "recoveredMix": 0,
+              "textureScale": 2.4,
+              "textureFlow": 0.06,
+              "grain": 0,
+              "chromatic": 0.002,
+              "banding": 0
+            },
+            "colour": {
+              "palettePhase": 0.35,
+              "paletteSpeed": 0.012,
+              "saturation": 1.16,
+              "contrast": 1.25,
+              "exposure": 1,
+              "gamma": 1.05
+            }
+          },
+          "groupFactors": {
+            "camera": 1,
+            "evolution": 1,
+            "geometry": 1,
+            "shader": 1,
+            "colour": 1
+          }
+        },
+        "pose": {
+          "x": 0,
+          "y": 0,
+          "logZoom": -1
+        },
+        "time": 3.25
+      },
+      "glError": 0
+    },
+    {
+      "name": "original-six-reference-agrees-with-exact-original-shader",
+      "status": "pass",
+      "pass": true,
+      "comparisons": [
+        {
+          "mode": 0,
+          "meanAbsoluteError": 0,
+          "maxChannelError": 0,
+          "changedPixels": 0,
+          "fractionOver4": 0
+        },
+        {
+          "mode": 1,
+          "meanAbsoluteError": 0,
+          "maxChannelError": 0,
+          "changedPixels": 0,
+          "fractionOver4": 0
+        },
+        {
+          "mode": 2,
+          "meanAbsoluteError": 0,
+          "maxChannelError": 0,
+          "changedPixels": 0,
+          "fractionOver4": 0
+        },
+        {
+          "mode": 3,
+          "meanAbsoluteError": 0,
+          "maxChannelError": 0,
+          "changedPixels": 0,
+          "fractionOver4": 0
+        },
+        {
+          "mode": 4,
+          "meanAbsoluteError": 0,
+          "maxChannelError": 0,
+          "changedPixels": 0,
+          "fractionOver4": 0
+        },
+        {
+          "mode": 5,
+          "meanAbsoluteError": 0,
+          "maxChannelError": 0,
+          "changedPixels": 0,
+          "fractionOver4": 0
+        }
+      ]
+    },
+    {
+      "name": "family-0-specialization-equivalence",
+      "status": "pass",
+      "pass": true,
+      "comparison": {
+        "meanAbsoluteError": 0.000004018775720164609,
+        "maxChannelError": 1,
+        "changedPixels": 1,
+        "fractionOver4": 0
+      }
+    },
+    {
+      "name": "family-2-specialization-equivalence",
+      "status": "pass",
+      "pass": true,
+      "comparison": {
+        "meanAbsoluteError": 0,
+        "maxChannelError": 0,
+        "changedPixels": 0,
+        "fractionOver4": 0
+      }
+    },
+    {
+      "name": "family-6-specialization-equivalence",
+      "status": "pass",
+      "pass": true,
+      "comparison": {
+        "meanAbsoluteError": 0,
+        "maxChannelError": 0,
+        "changedPixels": 0,
+        "fractionOver4": 0
+      }
+    },
+    {
+      "name": "family-7-specialization-equivalence",
+      "status": "pass",
+      "pass": true,
+      "comparison": {
+        "meanAbsoluteError": 0,
+        "maxChannelError": 0,
+        "changedPixels": 0,
+        "fractionOver4": 0
+      }
+    },
+    {
+      "name": "family-8-specialization-equivalence",
+      "status": "pass",
+      "pass": true,
+      "comparison": {
+        "meanAbsoluteError": 0,
+        "maxChannelError": 0,
+        "changedPixels": 0,
+        "fractionOver4": 0
+      }
+    },
+    {
+      "name": "family-9-specialization-equivalence",
+      "status": "pass",
+      "pass": true,
+      "comparison": {
+        "meanAbsoluteError": 0,
+        "maxChannelError": 0,
+        "changedPixels": 0,
+        "fractionOver4": 0
+      }
+    },
+    {
+      "name": "family-6-locked-mask-and-visible-background",
+      "status": "pass",
+      "pass": true,
+      "maskDifference": {
+        "meanAbsoluteError": 0,
+        "maxChannelError": 0,
+        "changedPixels": 0,
+        "fractionOver4": 0
+      },
+      "outside": 64675,
+      "inside": 10338,
+      "outsideMaximumError": 0,
+      "interiorEvolution": {
+        "meanAbsoluteError": 3.649349762088477,
+        "maxChannelError": 145,
+        "changedPixels": 16943,
+        "fractionOver4": 0.1453269675925926
+      }
+    },
+    {
+      "name": "family-7-locked-mask-and-visible-background",
+      "status": "pass",
+      "pass": true,
+      "maskDifference": {
+        "meanAbsoluteError": 0,
+        "maxChannelError": 0,
+        "changedPixels": 0,
+        "fractionOver4": 0
+      },
+      "outside": 70159,
+      "inside": 9757,
+      "outsideMaximumError": 0,
+      "interiorEvolution": {
+        "meanAbsoluteError": 3.883443447788066,
+        "maxChannelError": 145,
+        "changedPixels": 12277,
+        "fractionOver4": 0.1304374035493827
+      }
+    },
+    {
+      "name": "family-8-locked-mask-and-visible-background",
+      "status": "pass",
+      "pass": true,
+      "maskDifference": {
+        "meanAbsoluteError": 0,
+        "maxChannelError": 0,
+        "changedPixels": 0,
+        "fractionOver4": 0
+      },
+      "outside": 68590,
+      "inside": 8389,
+      "outsideMaximumError": 0,
+      "interiorEvolution": {
+        "meanAbsoluteError": 2.3710575810185186,
+        "maxChannelError": 124,
+        "changedPixels": 13077,
+        "fractionOver4": 0.1185619212962963
+      }
+    },
+    {
+      "name": "family-9-locked-mask-and-visible-background",
+      "status": "pass",
+      "pass": true,
+      "maskDifference": {
+        "meanAbsoluteError": 0,
+        "maxChannelError": 0,
+        "changedPixels": 0,
+        "fractionOver4": 0
+      },
+      "outside": 63158,
+      "inside": 19568,
+      "outsideMaximumError": 0,
+      "interiorEvolution": {
+        "meanAbsoluteError": 4.669061856995885,
+        "maxChannelError": 151,
+        "changedPixels": 19665,
+        "fractionOver4": 0.20474054783950618
+      }
+    },
+    {
+      "name": "family-6-scale-seam-ratio-1.15",
+      "status": "pass",
+      "pass": true,
+      "exactPeriod": {
+        "meanAbsoluteError": 0,
+        "maxChannelError": 0,
+        "changedPixels": 0,
+        "fractionOver4": 0
+      },
+      "seam": {
+        "meanAbsoluteError": 0.08331323945473251,
+        "maxChannelError": 12,
+        "changedPixels": 10285,
+        "fractionOver4": 0.0005907600308641976
+      },
+      "period": 0.2016338611696504,
+      "epsilon": 0.000001
+    },
+    {
+      "name": "family-6-scale-seam-ratio-2.7",
+      "status": "pass",
+      "pass": true,
+      "exactPeriod": {
+        "meanAbsoluteError": 0,
+        "maxChannelError": 0,
+        "changedPixels": 0,
+        "fractionOver4": 0
+      },
+      "seam": {
+        "meanAbsoluteError": 0.03266460905349794,
+        "maxChannelError": 4,
+        "changedPixels": 5654,
+        "fractionOver4": 0
+      },
+      "period": 1.4329594072761063,
+      "epsilon": 0.000001
+    },
+    {
+      "name": "family-8-scale-seam-ratio-1.15",
+      "status": "pass",
+      "pass": true,
+      "exactPeriod": {
+        "meanAbsoluteError": 0,
+        "maxChannelError": 0,
+        "changedPixels": 0,
+        "fractionOver4": 0
+      },
+      "seam": {
+        "meanAbsoluteError": 0.002435378086419753,
+        "maxChannelError": 1,
+        "changedPixels": 576,
+        "fractionOver4": 0
+      },
+      "period": 0.2016338611696504,
+      "epsilon": 0.000001
+    },
+    {
+      "name": "family-8-scale-seam-ratio-2.7",
+      "status": "pass",
+      "pass": true,
+      "exactPeriod": {
+        "meanAbsoluteError": 0,
+        "maxChannelError": 0,
+        "changedPixels": 0,
+        "fractionOver4": 0
+      },
+      "seam": {
+        "meanAbsoluteError": 0.0010569380144032922,
+        "maxChannelError": 1,
+        "changedPixels": 263,
+        "fractionOver4": 0
+      },
+      "period": 1.4329594072761063,
+      "epsilon": 0.000001
+    },
+    {
+      "name": "negative-control-original-modulo-scale-reset-is-visible",
+      "status": "pass",
+      "pass": true,
+      "expectedFailureMode": "Original modulo zoom remaps the entire viewport at a period boundary.",
+      "jump": {
+        "meanAbsoluteError": 109.47563416280865,
+        "maxChannelError": 246,
+        "changedPixels": 82322,
+        "fractionOver4": 0.9145568094135802
+      }
+    },
+    {
+      "name": "antialiasing-2-samples-compiles",
+      "status": "pass",
+      "pass": true,
+      "pixels": {
+        "min": 0,
+        "max": 152,
+        "mean": 11.000450102880658,
+        "uniqueColoursUpTo4096": 4096,
+        "checksum": "b1647461"
+      },
+      "error": 0
+    },
+    {
+      "name": "antialiasing-4-samples-compiles",
+      "status": "pass",
+      "pass": true,
+      "pixels": {
+        "min": 0,
+        "max": 152,
+        "mean": 10.996150012860083,
+        "uniqueColoursUpTo4096": 4096,
+        "checksum": "1239f855"
+      },
+      "error": 0
+    },
+    {
+      "name": "odd-sized-exact-center-pixels-and-resize-roundtrip",
+      "status": "pass",
+      "pass": true,
+      "guards": [
+        {
+          "mode": 6,
+          "maximumInvalidSignal": 0
+        },
+        {
+          "mode": 7,
+          "maximumInvalidSignal": 0
+        },
+        {
+          "mode": 8,
+          "maximumInvalidSignal": 0
+        },
+        {
+          "mode": 9,
+          "maximumInvalidSignal": 0
+        }
+      ],
+      "roundtrip": {
+        "meanAbsoluteError": 0,
+        "maxChannelError": 0,
+        "changedPixels": 0,
+        "fractionOver4": 0
+      },
+      "note": "Odd dimensions place one fragment exactly at the chart origin."
+    },
+    {
+      "name": "family-6-slow-flight-continuity",
+      "status": "pass",
+      "pass": true,
+      "changes": [
+        {
+          "meanAbsoluteError": 0.3864454732510288,
+          "maxChannelError": 41,
+          "changedPixels": 17538,
+          "fractionOver4": 0.022195698302469136
+        },
+        {
+          "meanAbsoluteError": 0.39039191100823045,
+          "maxChannelError": 68,
+          "changedPixels": 17461,
+          "fractionOver4": 0.023353105709876542
+        },
+        {
+          "meanAbsoluteError": 0.39151716820987653,
+          "maxChannelError": 38,
+          "changedPixels": 17423,
+          "fractionOver4": 0.023316936728395063
+        },
+        {
+          "meanAbsoluteError": 0.39418965406378603,
+          "maxChannelError": 48,
+          "changedPixels": 17553,
+          "fractionOver4": 0.023389274691358024
+        },
+        {
+          "meanAbsoluteError": 0.39831291795267487,
+          "maxChannelError": 58,
+          "changedPixels": 17577,
+          "fractionOver4": 0.023823302469135804
+        },
+        {
+          "meanAbsoluteError": 0.3949853716563786,
+          "maxChannelError": 47,
+          "changedPixels": 17525,
+          "fractionOver4": 0.023980034722222224
+        },
+        {
+          "meanAbsoluteError": 0.3841748649691358,
+          "maxChannelError": 43,
+          "changedPixels": 17402,
+          "fractionOver4": 0.02296730324074074
+        },
+        {
+          "meanAbsoluteError": 0.39354664994855965,
+          "maxChannelError": 39,
+          "changedPixels": 17532,
+          "fractionOver4": 0.02390769675925926
+        },
+        {
+          "meanAbsoluteError": 0.3970992476851852,
+          "maxChannelError": 51,
+          "changedPixels": 17435,
+          "fractionOver4": 0.023726851851851853
+        },
+        {
+          "meanAbsoluteError": 0.3918828768004115,
+          "maxChannelError": 50,
+          "changedPixels": 17490,
+          "fractionOver4": 0.023413387345679014
+        },
+        {
+          "meanAbsoluteError": 0.39547968106995884,
+          "maxChannelError": 62,
+          "changedPixels": 17471,
+          "fractionOver4": 0.024112654320987654
+        },
+        {
+          "meanAbsoluteError": 0.39484069573045266,
+          "maxChannelError": 38,
+          "changedPixels": 17552,
+          "fractionOver4": 0.023823302469135804
+        },
+        {
+          "meanAbsoluteError": 0.3970992476851852,
+          "maxChannelError": 50,
+          "changedPixels": 17479,
+          "fractionOver4": 0.02407648533950617
+        },
+        {
+          "meanAbsoluteError": 0.39124791023662553,
+          "maxChannelError": 43,
+          "changedPixels": 17481,
+          "fractionOver4": 0.023461612654320986
+        },
+        {
+          "meanAbsoluteError": 0.3900824652777778,
+          "maxChannelError": 50,
+          "changedPixels": 17343,
+          "fractionOver4": 0.023931809413580248
+        },
+        {
+          "meanAbsoluteError": 0.3887482317386831,
+          "maxChannelError": 38,
+          "changedPixels": 17381,
+          "fractionOver4": 0.02361834490740741
+        },
+        {
+          "meanAbsoluteError": 0.39359487525720166,
+          "maxChannelError": 51,
+          "changedPixels": 17363,
+          "fractionOver4": 0.023582175925925927
+        },
+        {
+          "meanAbsoluteError": 0.3970510223765432,
+          "maxChannelError": 48,
+          "changedPixels": 17457,
+          "fractionOver4": 0.023413387345679014
+        },
+        {
+          "meanAbsoluteError": 0.3879203639403292,
+          "maxChannelError": 45,
+          "changedPixels": 17386,
+          "fractionOver4": 0.023220486111111112
+        },
+        {
+          "meanAbsoluteError": 0.3935667438271605,
+          "maxChannelError": 52,
+          "changedPixels": 17463,
+          "fractionOver4": 0.02378713348765432
+        },
+        {
+          "meanAbsoluteError": 0.3940972222222222,
+          "maxChannelError": 50,
+          "changedPixels": 17546,
+          "fractionOver4": 0.023883584104938273
+        },
+        {
+          "meanAbsoluteError": 0.39628343621399176,
+          "maxChannelError": 57,
+          "changedPixels": 17453,
+          "fractionOver4": 0.023196373456790122
+        },
+        {
+          "meanAbsoluteError": 0.3973242991255144,
+          "maxChannelError": 66,
+          "changedPixels": 17417,
+          "fractionOver4": 0.024293499228395063
+        },
+        {
+          "meanAbsoluteError": 0.38933899176954734,
+          "maxChannelError": 37,
+          "changedPixels": 17436,
+          "fractionOver4": 0.023148148148148147
+        },
+        {
+          "meanAbsoluteError": 0.39197530864197533,
+          "maxChannelError": 40,
+          "changedPixels": 17553,
+          "fractionOver4": 0.023702739197530864
+        },
+        {
+          "meanAbsoluteError": 0.3946196630658436,
+          "maxChannelError": 35,
+          "changedPixels": 17416,
+          "fractionOver4": 0.024197048611111112
+        },
+        {
+          "meanAbsoluteError": 0.3954756622942387,
+          "maxChannelError": 36,
+          "changedPixels": 17440,
+          "fractionOver4": 0.023714795524691357
+        },
+        {
+          "meanAbsoluteError": 0.39381188914609055,
+          "maxChannelError": 59,
+          "changedPixels": 17520,
+          "fractionOver4": 0.023823302469135804
+        },
+        {
+          "meanAbsoluteError": 0.38964039994855965,
+          "maxChannelError": 59,
+          "changedPixels": 17396,
+          "fractionOver4": 0.023582175925925927
+        },
+        {
+          "meanAbsoluteError": 0.3926906507201646,
+          "maxChannelError": 51,
+          "changedPixels": 17346,
+          "fractionOver4": 0.02366657021604938
+        },
+        {
+          "meanAbsoluteError": 0.39185474537037035,
+          "maxChannelError": 52,
+          "changedPixels": 17295,
+          "fractionOver4": 0.023292824074074073
+        }
+      ],
+      "total": {
+        "meanAbsoluteError": 4.236348218878601,
+        "maxChannelError": 137,
+        "changedPixels": 27923,
+        "fractionOver4": 0.20187114197530864
+      },
+      "rateOctavesPerSecond": 0.012,
+      "frames": [
+        {
+          "sample": 0,
+          "cameraTime": 0,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.17
+          },
+          "checksum": "223b7cf9"
+        },
+        {
+          "sample": 1,
+          "cameraTime": 0.016666666666666666,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.17020000000000002
+          },
+          "checksum": "33e73f4d"
+        },
+        {
+          "sample": 2,
+          "cameraTime": 0.03333333333333333,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.17040000000000002
+          },
+          "checksum": "fd9b01eb"
+        },
+        {
+          "sample": 3,
+          "cameraTime": 0.05,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.1706
+          },
+          "checksum": "ad0f3dcd"
+        },
+        {
+          "sample": 4,
+          "cameraTime": 0.06666666666666667,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.1708
+          },
+          "checksum": "df0f9f3e"
+        },
+        {
+          "sample": 5,
+          "cameraTime": 0.08333333333333333,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.171
+          },
+          "checksum": "b0c24305"
+        },
+        {
+          "sample": 6,
+          "cameraTime": 0.1,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.17120000000000002
+          },
+          "checksum": "f0caf81e"
+        },
+        {
+          "sample": 7,
+          "cameraTime": 0.11666666666666667,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.17140000000000002
+          },
+          "checksum": "85c789bb"
+        },
+        {
+          "sample": 8,
+          "cameraTime": 0.13333333333333333,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.1716
+          },
+          "checksum": "12655a1a"
+        },
+        {
+          "sample": 9,
+          "cameraTime": 0.15,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.1718
+          },
+          "checksum": "33084605"
+        },
+        {
+          "sample": 10,
+          "cameraTime": 0.16666666666666666,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.17200000000000001
+          },
+          "checksum": "43a55936"
+        },
+        {
+          "sample": 11,
+          "cameraTime": 0.18333333333333332,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.17220000000000002
+          },
+          "checksum": "df40e43e"
+        },
+        {
+          "sample": 12,
+          "cameraTime": 0.2,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.17240000000000003
+          },
+          "checksum": "435b3c13"
+        },
+        {
+          "sample": 13,
+          "cameraTime": 0.21666666666666667,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.1726
+          },
+          "checksum": "b9075c48"
+        },
+        {
+          "sample": 14,
+          "cameraTime": 0.23333333333333334,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.1728
+          },
+          "checksum": "4576d3ef"
+        },
+        {
+          "sample": 15,
+          "cameraTime": 0.25,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.17300000000000001
+          },
+          "checksum": "4eed7664"
+        },
+        {
+          "sample": 16,
+          "cameraTime": 0.26666666666666666,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.17320000000000002
+          },
+          "checksum": "7aa4121b"
+        },
+        {
+          "sample": 17,
+          "cameraTime": 0.2833333333333333,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.1734
+          },
+          "checksum": "319ee8ce"
+        },
+        {
+          "sample": 18,
+          "cameraTime": 0.3,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.1736
+          },
+          "checksum": "514c2ebf"
+        },
+        {
+          "sample": 19,
+          "cameraTime": 0.31666666666666665,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.1738
+          },
+          "checksum": "d9cbbe02"
+        },
+        {
+          "sample": 20,
+          "cameraTime": 0.3333333333333333,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.17400000000000002
+          },
+          "checksum": "697d96"
+        },
+        {
+          "sample": 21,
+          "cameraTime": 0.35,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.17420000000000002
+          },
+          "checksum": "8d52ba7a"
+        },
+        {
+          "sample": 22,
+          "cameraTime": 0.36666666666666664,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.1744
+          },
+          "checksum": "2ca0b79a"
+        },
+        {
+          "sample": 23,
+          "cameraTime": 0.3833333333333333,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.1746
+          },
+          "checksum": "cbcbc0d1"
+        },
+        {
+          "sample": 24,
+          "cameraTime": 0.4,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.1748
+          },
+          "checksum": "6ee6bc3d"
+        },
+        {
+          "sample": 25,
+          "cameraTime": 0.4166666666666667,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.17500000000000002
+          },
+          "checksum": "59302675"
+        },
+        {
+          "sample": 26,
+          "cameraTime": 0.43333333333333335,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.17520000000000002
+          },
+          "checksum": "c841897b"
+        },
+        {
+          "sample": 27,
+          "cameraTime": 0.45,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.1754
+          },
+          "checksum": "212f08de"
+        },
+        {
+          "sample": 28,
+          "cameraTime": 0.4666666666666667,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.1756
+          },
+          "checksum": "ae2f8473"
+        },
+        {
+          "sample": 29,
+          "cameraTime": 0.48333333333333334,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.1758
+          },
+          "checksum": "65531620"
+        },
+        {
+          "sample": 30,
+          "cameraTime": 0.5,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.17600000000000002
+          },
+          "checksum": "44ad3410"
+        },
+        {
+          "sample": 31,
+          "cameraTime": 0.5166666666666666,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.17620000000000002
+          },
+          "checksum": "63db4948"
+        }
+      ],
+      "configuration": {
+        "version": 2,
+        "presetId": "vault-of-tides-v1",
+        "familyId": "recursive-vault-v1",
+        "presetIndex": 8,
+        "fractalMode": 6,
+        "cameraMode": 0,
+        "recoveredScene": 11,
+        "params": {
+          "zoomRate": 0.085,
+          "zoomBase": 0.2,
+          "centerX": 0,
+          "centerY": 0,
+          "panSpeed": 0.08,
+          "orbitRadius": 0.045,
+          "orbitSpeed": 0.11,
+          "cameraLag": 6,
+          "evolveSpeed": 0.35,
+          "internalRotation": 0.18,
+          "writheAmount": 0.24,
+          "writheScale": 3.2,
+          "writheSpeed": 0.22,
+          "sliceSpeed": 0.16,
+          "parameterOrbit": 0.12,
+          "breathe": 0.06,
+          "iterations": 12,
+          "power": 3.2,
+          "bailout": 12,
+          "fold": 1.8,
+          "lacunarity": 2.7,
+          "fractalScale": 1,
+          "silhouetteLock": 0.35,
+          "silhouetteSoftness": 0.045,
+          "shapeThreshold": 0.26,
+          "contourDensity": 22,
+          "contourStrength": 0.22,
+          "glow": 1.2,
+          "recoveredMix": 0,
+          "textureScale": 2.4,
+          "textureFlow": 0.06,
+          "grain": 0,
+          "chromatic": 0.002,
+          "banding": 0,
+          "palettePhase": 0.18,
+          "paletteSpeed": 0.012,
+          "saturation": 1.16,
+          "contrast": 1.1,
+          "exposure": 1,
+          "gamma": 1.05
+        },
+        "groupBaselines": {
+          "camera": {
+            "zoomRate": 0.085,
+            "zoomBase": 0.2,
+            "centerX": 0,
+            "centerY": 0,
+            "panSpeed": 0.08,
+            "orbitRadius": 0.045,
+            "orbitSpeed": 0.11,
+            "cameraLag": 6
+          },
+          "evolution": {
+            "evolveSpeed": 0.35,
+            "internalRotation": 0.18,
+            "writheAmount": 0.24,
+            "writheScale": 3.2,
+            "writheSpeed": 0.22,
+            "sliceSpeed": 0.16,
+            "parameterOrbit": 0.12,
+            "breathe": 0.06
+          },
+          "geometry": {
+            "iterations": 12,
+            "power": 2.4,
+            "bailout": 12,
+            "fold": 1.45,
+            "lacunarity": 2.8,
+            "fractalScale": 1,
+            "silhouetteLock": 0.35,
+            "silhouetteSoftness": 0.045,
+            "shapeThreshold": 0.38
+          },
+          "shader": {
+            "contourDensity": 22,
+            "contourStrength": 0.22,
+            "glow": 1.2,
+            "recoveredMix": 0,
+            "textureScale": 2.4,
+            "textureFlow": 0.06,
+            "grain": 0,
+            "chromatic": 0.002,
+            "banding": 0
+          },
+          "colour": {
+            "palettePhase": 0.18,
+            "paletteSpeed": 0.012,
+            "saturation": 1.16,
+            "contrast": 1.1,
+            "exposure": 1,
+            "gamma": 1.05
+          }
+        },
+        "groupFactors": {
+          "camera": 1,
+          "evolution": 1,
+          "geometry": 1,
+          "shader": 1,
+          "colour": 1
+        }
+      },
+      "interpretation": "World evolution held fixed; only a 0.012-octave/second camera path advances."
+    },
+    {
+      "name": "family-8-slow-flight-continuity",
+      "status": "pass",
+      "pass": true,
+      "changes": [
+        {
+          "meanAbsoluteError": 0.12766444830246915,
+          "maxChannelError": 23,
+          "changedPixels": 11628,
+          "fractionOver4": 0.003918306327160494
+        },
+        {
+          "meanAbsoluteError": 0.12959747942386832,
+          "maxChannelError": 35,
+          "changedPixels": 11525,
+          "fractionOver4": 0.004123263888888889
+        },
+        {
+          "meanAbsoluteError": 0.12874549897119342,
+          "maxChannelError": 24,
+          "changedPixels": 11628,
+          "fractionOver4": 0.004050925925925926
+        },
+        {
+          "meanAbsoluteError": 0.12676424254115226,
+          "maxChannelError": 32,
+          "changedPixels": 11659,
+          "fractionOver4": 0.003845968364197531
+        },
+        {
+          "meanAbsoluteError": 0.12664367926954734,
+          "maxChannelError": 30,
+          "changedPixels": 11508,
+          "fractionOver4": 0.0038580246913580245
+        },
+        {
+          "meanAbsoluteError": 0.12743537808641975,
+          "maxChannelError": 35,
+          "changedPixels": 11490,
+          "fractionOver4": 0.0036651234567901233
+        },
+        {
+          "meanAbsoluteError": 0.12710985725308643,
+          "maxChannelError": 27,
+          "changedPixels": 11560,
+          "fractionOver4": 0.0038097993827160494
+        },
+        {
+          "meanAbsoluteError": 0.1280984760802469,
+          "maxChannelError": 26,
+          "changedPixels": 11552,
+          "fractionOver4": 0.004002700617283951
+        },
+        {
+          "meanAbsoluteError": 0.1283838091563786,
+          "maxChannelError": 26,
+          "changedPixels": 11557,
+          "fractionOver4": 0.004026813271604938
+        },
+        {
+          "meanAbsoluteError": 0.1276242605452675,
+          "maxChannelError": 26,
+          "changedPixels": 11584,
+          "fractionOver4": 0.003966531635802469
+        },
+        {
+          "meanAbsoluteError": 0.12848025977366256,
+          "maxChannelError": 23,
+          "changedPixels": 11625,
+          "fractionOver4": 0.003942418981481482
+        },
+        {
+          "meanAbsoluteError": 0.1283154899691358,
+          "maxChannelError": 24,
+          "changedPixels": 11618,
+          "fractionOver4": 0.004087094907407407
+        },
+        {
+          "meanAbsoluteError": 0.12764837319958847,
+          "maxChannelError": 29,
+          "changedPixels": 11575,
+          "fractionOver4": 0.0038821373456790122
+        },
+        {
+          "meanAbsoluteError": 0.12775286136831276,
+          "maxChannelError": 17,
+          "changedPixels": 11714,
+          "fractionOver4": 0.0037254050925925927
+        },
+        {
+          "meanAbsoluteError": 0.12912728266460904,
+          "maxChannelError": 25,
+          "changedPixels": 11691,
+          "fractionOver4": 0.003833912037037037
+        },
+        {
+          "meanAbsoluteError": 0.1279980066872428,
+          "maxChannelError": 25,
+          "changedPixels": 11629,
+          "fractionOver4": 0.0037856867283950616
+        },
+        {
+          "meanAbsoluteError": 0.12852848508230452,
+          "maxChannelError": 25,
+          "changedPixels": 11584,
+          "fractionOver4": 0.004135320216049383
+        },
+        {
+          "meanAbsoluteError": 0.12923980838477367,
+          "maxChannelError": 33,
+          "changedPixels": 11629,
+          "fractionOver4": 0.004207658179012345
+        },
+        {
+          "meanAbsoluteError": 0.1283516589506173,
+          "maxChannelError": 19,
+          "changedPixels": 11608,
+          "fractionOver4": 0.004111207561728395
+        },
+        {
+          "meanAbsoluteError": 0.1295773855452675,
+          "maxChannelError": 25,
+          "changedPixels": 11691,
+          "fractionOver4": 0.004087094907407407
+        },
+        {
+          "meanAbsoluteError": 0.12787744341563786,
+          "maxChannelError": 27,
+          "changedPixels": 11595,
+          "fractionOver4": 0.0040750385802469135
+        },
+        {
+          "meanAbsoluteError": 0.1275760352366255,
+          "maxChannelError": 19,
+          "changedPixels": 11590,
+          "fractionOver4": 0.003966531635802469
+        },
+        {
+          "meanAbsoluteError": 0.12727462705761317,
+          "maxChannelError": 21,
+          "changedPixels": 11637,
+          "fractionOver4": 0.0037856867283950616
+        },
+        {
+          "meanAbsoluteError": 0.1275117348251029,
+          "maxChannelError": 33,
+          "changedPixels": 11555,
+          "fractionOver4": 0.0037254050925925927
+        },
+        {
+          "meanAbsoluteError": 0.12829941486625515,
+          "maxChannelError": 28,
+          "changedPixels": 11597,
+          "fractionOver4": 0.0039544753086419755
+        },
+        {
+          "meanAbsoluteError": 0.1267481674382716,
+          "maxChannelError": 23,
+          "changedPixels": 11557,
+          "fractionOver4": 0.0037133487654320988
+        },
+        {
+          "meanAbsoluteError": 0.1283637152777778,
+          "maxChannelError": 23,
+          "changedPixels": 11607,
+          "fractionOver4": 0.004026813271604938
+        },
+        {
+          "meanAbsoluteError": 0.12754790380658437,
+          "maxChannelError": 33,
+          "changedPixels": 11484,
+          "fractionOver4": 0.004219714506172839
+        },
+        {
+          "meanAbsoluteError": 0.12757201646090535,
+          "maxChannelError": 22,
+          "changedPixels": 11509,
+          "fractionOver4": 0.004219714506172839
+        },
+        {
+          "meanAbsoluteError": 0.12788949974279834,
+          "maxChannelError": 21,
+          "changedPixels": 11571,
+          "fractionOver4": 0.004207658179012345
+        },
+        {
+          "meanAbsoluteError": 0.1260328253600823,
+          "maxChannelError": 20,
+          "changedPixels": 11463,
+          "fractionOver4": 0.004195601851851852
+        }
+      ],
+      "total": {
+        "meanAbsoluteError": 3.406229906121399,
+        "maxChannelError": 132,
+        "changedPixels": 23702,
+        "fractionOver4": 0.19599971064814814
+      },
+      "rateOctavesPerSecond": 0.012,
+      "frames": [
+        {
+          "sample": 0,
+          "cameraTime": 0,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.17
+          },
+          "checksum": "7855c405"
+        },
+        {
+          "sample": 1,
+          "cameraTime": 0.016666666666666666,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.17020000000000002
+          },
+          "checksum": "44714ee2"
+        },
+        {
+          "sample": 2,
+          "cameraTime": 0.03333333333333333,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.17040000000000002
+          },
+          "checksum": "5459f066"
+        },
+        {
+          "sample": 3,
+          "cameraTime": 0.05,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.1706
+          },
+          "checksum": "5983772e"
+        },
+        {
+          "sample": 4,
+          "cameraTime": 0.06666666666666667,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.1708
+          },
+          "checksum": "5958cf25"
+        },
+        {
+          "sample": 5,
+          "cameraTime": 0.08333333333333333,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.171
+          },
+          "checksum": "cac44c62"
+        },
+        {
+          "sample": 6,
+          "cameraTime": 0.1,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.17120000000000002
+          },
+          "checksum": "8467eba8"
+        },
+        {
+          "sample": 7,
+          "cameraTime": 0.11666666666666667,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.17140000000000002
+          },
+          "checksum": "b1084bbd"
+        },
+        {
+          "sample": 8,
+          "cameraTime": 0.13333333333333333,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.1716
+          },
+          "checksum": "38714edc"
+        },
+        {
+          "sample": 9,
+          "cameraTime": 0.15,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.1718
+          },
+          "checksum": "7a4fed4"
+        },
+        {
+          "sample": 10,
+          "cameraTime": 0.16666666666666666,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.17200000000000001
+          },
+          "checksum": "a956b287"
+        },
+        {
+          "sample": 11,
+          "cameraTime": 0.18333333333333332,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.17220000000000002
+          },
+          "checksum": "58be9a71"
+        },
+        {
+          "sample": 12,
+          "cameraTime": 0.2,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.17240000000000003
+          },
+          "checksum": "3f35559a"
+        },
+        {
+          "sample": 13,
+          "cameraTime": 0.21666666666666667,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.1726
+          },
+          "checksum": "4a6e03f9"
+        },
+        {
+          "sample": 14,
+          "cameraTime": 0.23333333333333334,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.1728
+          },
+          "checksum": "4eaab766"
+        },
+        {
+          "sample": 15,
+          "cameraTime": 0.25,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.17300000000000001
+          },
+          "checksum": "2d0785fb"
+        },
+        {
+          "sample": 16,
+          "cameraTime": 0.26666666666666666,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.17320000000000002
+          },
+          "checksum": "e5280113"
+        },
+        {
+          "sample": 17,
+          "cameraTime": 0.2833333333333333,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.1734
+          },
+          "checksum": "318bb2a3"
+        },
+        {
+          "sample": 18,
+          "cameraTime": 0.3,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.1736
+          },
+          "checksum": "1eea7fae"
+        },
+        {
+          "sample": 19,
+          "cameraTime": 0.31666666666666665,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.1738
+          },
+          "checksum": "e20c2870"
+        },
+        {
+          "sample": 20,
+          "cameraTime": 0.3333333333333333,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.17400000000000002
+          },
+          "checksum": "34519b8b"
+        },
+        {
+          "sample": 21,
+          "cameraTime": 0.35,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.17420000000000002
+          },
+          "checksum": "58032085"
+        },
+        {
+          "sample": 22,
+          "cameraTime": 0.36666666666666664,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.1744
+          },
+          "checksum": "df445736"
+        },
+        {
+          "sample": 23,
+          "cameraTime": 0.3833333333333333,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.1746
+          },
+          "checksum": "1700ddd6"
+        },
+        {
+          "sample": 24,
+          "cameraTime": 0.4,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.1748
+          },
+          "checksum": "2379976f"
+        },
+        {
+          "sample": 25,
+          "cameraTime": 0.4166666666666667,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.17500000000000002
+          },
+          "checksum": "f6d785c8"
+        },
+        {
+          "sample": 26,
+          "cameraTime": 0.43333333333333335,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.17520000000000002
+          },
+          "checksum": "d581ca19"
+        },
+        {
+          "sample": 27,
+          "cameraTime": 0.45,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.1754
+          },
+          "checksum": "c0e5a722"
+        },
+        {
+          "sample": 28,
+          "cameraTime": 0.4666666666666667,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.1756
+          },
+          "checksum": "962c7fb2"
+        },
+        {
+          "sample": 29,
+          "cameraTime": 0.48333333333333334,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.1758
+          },
+          "checksum": "ac06a138"
+        },
+        {
+          "sample": 30,
+          "cameraTime": 0.5,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.17600000000000002
+          },
+          "checksum": "ff63c88b"
+        },
+        {
+          "sample": 31,
+          "cameraTime": 0.5166666666666666,
+          "worldTime": 0,
+          "pose": {
+            "x": 0,
+            "y": 0,
+            "logZoom": 0.17620000000000002
+          },
+          "checksum": "a5e5d766"
+        }
+      ],
+      "configuration": {
+        "version": 2,
+        "presetId": "filament-canopy-v1",
+        "familyId": "filament-atlas-v1",
+        "presetIndex": 10,
+        "fractalMode": 8,
+        "cameraMode": 3,
+        "recoveredScene": 8,
+        "params": {
+          "zoomRate": 0.065,
+          "zoomBase": 0.2,
+          "centerX": 0,
+          "centerY": 0,
+          "panSpeed": 0.05,
+          "orbitRadius": 0.09,
+          "orbitSpeed": 0.11,
+          "cameraLag": 6,
+          "evolveSpeed": 0.35,
+          "internalRotation": 0.12,
+          "writheAmount": 0.38,
+          "writheScale": 3.8,
+          "writheSpeed": 0.22,
+          "sliceSpeed": 0.16,
+          "parameterOrbit": 0.12,
+          "breathe": 0.06,
+          "iterations": 12,
+          "power": 2.4,
+          "bailout": 12,
+          "fold": 1.25,
+          "lacunarity": 2.7,
+          "fractalScale": 1,
+          "silhouetteLock": 0.35,
+          "silhouetteSoftness": 0.045,
+          "shapeThreshold": 0.28,
+          "contourDensity": 12,
+          "contourStrength": 0.12,
+          "glow": 1.1,
+          "recoveredMix": 0,
+          "textureScale": 2.4,
+          "textureFlow": 0.06,
+          "grain": 0,
+          "chromatic": 0.002,
+          "banding": 0,
+          "palettePhase": 0.74,
+          "paletteSpeed": 0.012,
+          "saturation": 1.16,
+          "contrast": 1.1,
+          "exposure": 1,
+          "gamma": 1.05
+        },
+        "groupBaselines": {
+          "camera": {
+            "zoomRate": 0.065,
+            "zoomBase": 0.2,
+            "centerX": 0,
+            "centerY": 0,
+            "panSpeed": 0.05,
+            "orbitRadius": 0.09,
+            "orbitSpeed": 0.11,
+            "cameraLag": 6
+          },
+          "evolution": {
+            "evolveSpeed": 0.35,
+            "internalRotation": 0.12,
+            "writheAmount": 0.38,
+            "writheScale": 3.8,
+            "writheSpeed": 0.22,
+            "sliceSpeed": 0.16,
+            "parameterOrbit": 0.12,
+            "breathe": 0.06
+          },
+          "geometry": {
+            "iterations": 12,
+            "power": 2.2,
+            "bailout": 12,
+            "fold": 0.7,
+            "lacunarity": 2.25,
+            "fractalScale": 1,
+            "silhouetteLock": 0.35,
+            "silhouetteSoftness": 0.045,
+            "shapeThreshold": 0.34
+          },
+          "shader": {
+            "contourDensity": 12,
+            "contourStrength": 0.12,
+            "glow": 1.1,
+            "recoveredMix": 0,
+            "textureScale": 2.4,
+            "textureFlow": 0.06,
+            "grain": 0,
+            "chromatic": 0.002,
+            "banding": 0
+          },
+          "colour": {
+            "palettePhase": 0.74,
+            "paletteSpeed": 0.012,
+            "saturation": 1.16,
+            "contrast": 1.1,
+            "exposure": 1,
+            "gamma": 1.05
+          }
+        },
+        "groupFactors": {
+          "camera": 1,
+          "evolution": 1,
+          "geometry": 1,
+          "shader": 1,
+          "colour": 1
+        }
+      },
+      "interpretation": "World evolution held fixed; only a 0.012-octave/second camera path advances."
+    },
+    {
+      "name": "extreme-parameter-corners-stay-finite",
+      "status": "pass",
+      "pass": true,
+      "cases": [
+        {
+          "mode": 0,
+          "corner": "min",
+          "maximumInvalidSignal": 0
+        },
+        {
+          "mode": 0,
+          "corner": "max",
+          "maximumInvalidSignal": 0
+        },
+        {
+          "mode": 1,
+          "corner": "min",
+          "maximumInvalidSignal": 0
+        },
+        {
+          "mode": 1,
+          "corner": "max",
+          "maximumInvalidSignal": 0
+        },
+        {
+          "mode": 5,
+          "corner": "min",
+          "maximumInvalidSignal": 0
+        },
+        {
+          "mode": 5,
+          "corner": "max",
+          "maximumInvalidSignal": 0
+        },
+        {
+          "mode": 6,
+          "corner": "min",
+          "maximumInvalidSignal": 0
+        },
+        {
+          "mode": 6,
+          "corner": "max",
+          "maximumInvalidSignal": 0
+        },
+        {
+          "mode": 7,
+          "corner": "min",
+          "maximumInvalidSignal": 0
+        },
+        {
+          "mode": 7,
+          "corner": "max",
+          "maximumInvalidSignal": 0
+        },
+        {
+          "mode": 8,
+          "corner": "min",
+          "maximumInvalidSignal": 0
+        },
+        {
+          "mode": 8,
+          "corner": "max",
+          "maximumInvalidSignal": 0
+        },
+        {
+          "mode": 9,
+          "corner": "min",
+          "maximumInvalidSignal": 0
+        },
+        {
+          "mode": 9,
+          "corner": "max",
+          "maximumInvalidSignal": 0
+        }
+      ]
+    },
+    {
+      "name": "tracked-resources-remain-bounded-after-switching-and-texture-upload",
+      "status": "pass",
+      "pass": true,
+      "before": {
+        "textures": 1,
+        "programs": 4,
+        "timerQueries": 6,
+        "pendingQueries": 0,
+        "timingCapacity": 600,
+        "textureUploads": 2,
+        "textureAllocations": 2,
+        "retainedTextureBytes": 9216
+      },
+      "after": {
+        "textures": 1,
+        "programs": 4,
+        "timerQueries": 6,
+        "pendingQueries": 6,
+        "timingCapacity": 600,
+        "textureUploads": 32,
+        "textureAllocations": 2,
+        "retainedTextureBytes": 9216
+      },
+      "interpretation": "Counts describe owned WebGL objects and retained texture bytes; not total driver/GPU memory."
+    },
+    {
+      "name": "context-loss-rebuilds-identical-frame",
+      "status": "pass",
+      "pass": true,
+      "difference": {
+        "meanAbsoluteError": 0,
+        "maxChannelError": 0,
+        "changedPixels": 0,
+        "fractionOver4": 0
+      },
+      "diagnostics": {
+        "device": {
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "vendor": "Google Inc. (Google)",
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "shadingLanguage": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+          "fragmentHighp": 23,
+          "gpuTimer": true
+        },
+        "quality": {
+          "mode": "stable",
+          "samples": 1,
+          "resolutionScale": 1,
+          "material": "luminous"
+        },
+        "specialized": false,
+        "effectiveSamples": 1,
+        "width": 384,
+        "height": 216,
+        "scale": {
+          "policy": "log-periodic",
+          "renderLogZoom": 0.17,
+          "worldPerScreen": 2.2,
+          "period": 1.4329594072761063,
+          "depthLimited": false,
+          "depthLimit": null
+        },
+        "frameCount": 208,
+        "achievedFPS": null,
+        "frameIntervals": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "mean": null,
+          "max": null
+        },
+        "cpuSubmission": {
+          "count": 208,
+          "p50": 0.09999999999854481,
+          "p95": 0.19999999999708962,
+          "p99": 0.7999999999956344,
+          "mean": 0.0908653846153916,
+          "max": 1
+        },
+        "gpuDraw": {
+          "count": 122,
+          "p50": 67.498242,
+          "p95": 160.964482,
+          "p99": 482.395519,
+          "mean": 84.19492453278689,
+          "max": 1070.207522
+        },
+        "synchronousCompletion": {
+          "count": 208,
+          "p50": 0.09999999999854481,
+          "p95": 0.3000000000029104,
+          "p99": 0.8000000000029104,
+          "mean": 0.12932692307700003,
+          "max": 2.3000000000029104
+        },
+        "compileHistory": [
+          {
+            "key": "stable:1:luminous",
+            "milliseconds": 10
+          },
+          {
+            "key": "reference:1:legacy",
+            "milliseconds": 6.5
+          },
+          {
+            "key": "stable:1:luminous:family0",
+            "milliseconds": 7.5
+          },
+          {
+            "key": "stable:1:luminous:family2",
+            "milliseconds": 6.400000000001455
+          },
+          {
+            "key": "stable:1:luminous:family6",
+            "milliseconds": 9.69999999999709
+          },
+          {
+            "key": "stable:1:luminous",
+            "milliseconds": 1.9000000000014552
+          },
+          {
+            "key": "stable:1:luminous:family7",
+            "milliseconds": 10.400000000001455
+          },
+          {
+            "key": "stable:1:luminous:family8",
+            "milliseconds": 8.19999999999709
+          },
+          {
+            "key": "stable:1:luminous:family9",
+            "milliseconds": 7.700000000004366
+          },
+          {
+            "key": "reference:1:legacy",
+            "milliseconds": 1.4000000000014552
+          },
+          {
+            "key": "stable:2:luminous",
+            "milliseconds": 9.400000000001455
+          },
+          {
+            "key": "stable:4:luminous",
+            "milliseconds": 13
+          },
+          {
+            "key": "stable:1:luminous",
+            "milliseconds": 1.7000000000043656
+          },
+          {
+            "key": "stable:1:luminous",
+            "milliseconds": 2
+          }
+        ],
+        "shaderErrors": [],
+        "contextLosses": 1,
+        "contextRestores": 1,
+        "lost": false,
+        "inputCorrections": 0,
+        "timerDisjoints": 0,
+        "resources": {
+          "textures": 1,
+          "programs": 1,
+          "timerQueries": 1,
+          "pendingQueries": 1,
+          "timingCapacity": 600,
+          "textureUploads": 33,
+          "textureAllocations": 3,
+          "retainedTextureBytes": 9216
+        }
+      }
+    },
+    {
+      "name": "deliberate-invalid-shader-is-rejected-and-log-retained",
+      "status": "pass",
+      "pass": true,
+      "expected": true,
+      "errors": [
+        {
+          "stage": "fragment",
+          "log": "ERROR: 0:2: 'this' : Illegal use of reserved word\nERROR: 0:2: 'this' : syntax error\n\u0000"
+        }
+      ]
+    }
+  ],
+  "console": [
+    {
+      "type": "warning",
+      "text": "[.WebGL-0x3bbc0015bc00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "type": "warning",
+      "text": "[.WebGL-0x3bbc0015bc00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "type": "warning",
+      "text": "[.WebGL-0x3bbc0015bc00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    }
+  ],
+  "pageErrors": [],
+  "complete": true,
+  "browser": {
+    "kind": "chromium",
+    "version": "151.0.7922.34",
+    "playwright": "1.62.1",
+    "softwareRequested": true
+  },
+  "device": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "Google Inc. (Google)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "shadingLanguage": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+    "fragmentHighp": 23,
+    "gpuTimer": true
+  },
+  "sequences": [
+    {
+      "mode": 6,
+      "time": 0,
+      "file": "sequence-family-6-t000.png"
+    },
+    {
+      "mode": 6,
+      "time": 15,
+      "file": "sequence-family-6-t015.png"
+    },
+    {
+      "mode": 6,
+      "time": 30,
+      "file": "sequence-family-6-t030.png"
+    },
+    {
+      "mode": 6,
+      "time": 60,
+      "file": "sequence-family-6-t060.png"
+    },
+    {
+      "mode": 8,
+      "time": 0,
+      "file": "sequence-family-8-t000.png"
+    },
+    {
+      "mode": 8,
+      "time": 15,
+      "file": "sequence-family-8-t015.png"
+    },
+    {
+      "mode": 8,
+      "time": 30,
+      "file": "sequence-family-8-t030.png"
+    },
+    {
+      "mode": 8,
+      "time": 60,
+      "file": "sequence-family-8-t060.png"
+    }
+  ],
+  "benchmarks": [
+    {
+      "mode": 0,
+      "rendererMode": "reference",
+      "material": "legacy",
+      "role": "matched-reference",
+      "width": 1920,
+      "height": 1080,
+      "quality": {
+        "mode": "reference",
+        "samples": 1,
+        "resolutionScale": 1,
+        "material": "legacy"
+      },
+      "synchronousSubmitAndFinishMs": {
+        "count": 24,
+        "p50": 0.09999999999854481,
+        "p95": 0.19999999999708962,
+        "p99": 2.1999999999970896,
+        "min": 0,
+        "max": 2.3000000000029104,
+        "mean": 0.23749999999987872
+      },
+      "diagnostics": {
+        "device": {
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "vendor": "Google Inc. (Google)",
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "shadingLanguage": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+          "fragmentHighp": 23,
+          "gpuTimer": true
+        },
+        "quality": {
+          "mode": "reference",
+          "samples": 1,
+          "resolutionScale": 1,
+          "material": "legacy"
+        },
+        "specialized": false,
+        "effectiveSamples": 1,
+        "width": 1920,
+        "height": 1080,
+        "scale": {
+          "policy": "legacy-modulo",
+          "renderLogZoom": 0,
+          "worldPerScreen": 2.2,
+          "period": 1.0356239097307212,
+          "depthLimited": false,
+          "depthLimit": null
+        },
+        "frameCount": 250,
+        "achievedFPS": null,
+        "frameIntervals": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "mean": null,
+          "max": null
+        },
+        "cpuSubmission": {
+          "count": 24,
+          "p50": 0,
+          "p95": 0.09999999999854481,
+          "p99": 0.10000000000582077,
+          "mean": 0.024999999999939366,
+          "max": 0.10000000000582077
+        },
+        "gpuDraw": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "mean": null,
+          "max": null
+        },
+        "synchronousCompletion": {
+          "count": 24,
+          "p50": 0,
+          "p95": 2.1999999999970896,
+          "p99": 2.3000000000029104,
+          "mean": 0.2333333333332727,
+          "max": 2.3000000000029104
+        },
+        "compileHistory": [
+          {
+            "key": "stable:1:luminous",
+            "milliseconds": 10
+          },
+          {
+            "key": "reference:1:legacy",
+            "milliseconds": 6.5
+          },
+          {
+            "key": "stable:1:luminous:family0",
+            "milliseconds": 7.5
+          },
+          {
+            "key": "stable:1:luminous:family2",
+            "milliseconds": 6.400000000001455
+          },
+          {
+            "key": "stable:1:luminous:family6",
+            "milliseconds": 9.69999999999709
+          },
+          {
+            "key": "stable:1:luminous",
+            "milliseconds": 1.9000000000014552
+          },
+          {
+            "key": "stable:1:luminous:family7",
+            "milliseconds": 10.400000000001455
+          },
+          {
+            "key": "stable:1:luminous:family8",
+            "milliseconds": 8.19999999999709
+          },
+          {
+            "key": "stable:1:luminous:family9",
+            "milliseconds": 7.700000000004366
+          },
+          {
+            "key": "reference:1:legacy",
+            "milliseconds": 1.4000000000014552
+          },
+          {
+            "key": "stable:2:luminous",
+            "milliseconds": 9.400000000001455
+          },
+          {
+            "key": "stable:4:luminous",
+            "milliseconds": 13
+          },
+          {
+            "key": "stable:1:luminous",
+            "milliseconds": 1.7000000000043656
+          },
+          {
+            "key": "stable:1:luminous",
+            "milliseconds": 2
+          },
+          {
+            "key": "reference:1:legacy",
+            "milliseconds": 0.8000000000029104
+          },
+          {
+            "key": "stable:1:legacy",
+            "milliseconds": 9.599999999998545
+          }
+        ],
+        "shaderErrors": [
+          {
+            "stage": "fragment",
+            "log": "ERROR: 0:2: 'this' : Illegal use of reserved word\nERROR: 0:2: 'this' : syntax error\n\u0000"
+          }
+        ],
+        "contextLosses": 1,
+        "contextRestores": 1,
+        "lost": false,
+        "inputCorrections": 0,
+        "timerDisjoints": 0,
+        "resources": {
+          "textures": 1,
+          "programs": 3,
+          "timerQueries": 6,
+          "pendingQueries": 6,
+          "timingCapacity": 600,
+          "textureUploads": 33,
+          "textureAllocations": 3,
+          "retainedTextureBytes": 9216
+        }
+      },
+      "interpretation": "Synchronous GPU-completion wall time; not achieved RAF FPS and not physical owner hardware."
+    },
+    {
+      "mode": 0,
+      "rendererMode": "stable",
+      "material": "legacy",
+      "role": "matched-candidate",
+      "width": 1920,
+      "height": 1080,
+      "quality": {
+        "mode": "stable",
+        "samples": 1,
+        "resolutionScale": 1,
+        "material": "legacy"
+      },
+      "synchronousSubmitAndFinishMs": {
+        "count": 24,
+        "p50": 0,
+        "p95": 0.19999999999708962,
+        "p99": 2.6999999999970896,
+        "min": 0,
+        "max": 3.099999999998545,
+        "mean": 0.28750000000006065
+      },
+      "diagnostics": {
+        "device": {
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "vendor": "Google Inc. (Google)",
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "shadingLanguage": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+          "fragmentHighp": 23,
+          "gpuTimer": true
+        },
+        "quality": {
+          "mode": "stable",
+          "samples": 1,
+          "resolutionScale": 1,
+          "material": "legacy"
+        },
+        "specialized": false,
+        "effectiveSamples": 1,
+        "width": 1920,
+        "height": 1080,
+        "scale": {
+          "policy": "bounded",
+          "renderLogZoom": 0,
+          "worldPerScreen": 2.2,
+          "period": null,
+          "depthLimited": false,
+          "depthLimit": 14
+        },
+        "frameCount": 282,
+        "achievedFPS": null,
+        "frameIntervals": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "mean": null,
+          "max": null
+        },
+        "cpuSubmission": {
+          "count": 24,
+          "p50": 0,
+          "p95": 0.10000000000582077,
+          "p99": 0.10000000000582077,
+          "mean": 0.033333333333757764,
+          "max": 0.10000000000582077
+        },
+        "gpuDraw": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "mean": null,
+          "max": null
+        },
+        "synchronousCompletion": {
+          "count": 24,
+          "p50": 0,
+          "p95": 2.6999999999970896,
+          "p99": 3.099999999998545,
+          "mean": 0.28750000000006065,
+          "max": 3.099999999998545
+        },
+        "compileHistory": [
+          {
+            "key": "stable:1:luminous",
+            "milliseconds": 10
+          },
+          {
+            "key": "reference:1:legacy",
+            "milliseconds": 6.5
+          },
+          {
+            "key": "stable:1:luminous:family0",
+            "milliseconds": 7.5
+          },
+          {
+            "key": "stable:1:luminous:family2",
+            "milliseconds": 6.400000000001455
+          },
+          {
+            "key": "stable:1:luminous:family6",
+            "milliseconds": 9.69999999999709
+          },
+          {
+            "key": "stable:1:luminous",
+            "milliseconds": 1.9000000000014552
+          },
+          {
+            "key": "stable:1:luminous:family7",
+            "milliseconds": 10.400000000001455
+          },
+          {
+            "key": "stable:1:luminous:family8",
+            "milliseconds": 8.19999999999709
+          },
+          {
+            "key": "stable:1:luminous:family9",
+            "milliseconds": 7.700000000004366
+          },
+          {
+            "key": "reference:1:legacy",
+            "milliseconds": 1.4000000000014552
+          },
+          {
+            "key": "stable:2:luminous",
+            "milliseconds": 9.400000000001455
+          },
+          {
+            "key": "stable:4:luminous",
+            "milliseconds": 13
+          },
+          {
+            "key": "stable:1:luminous",
+            "milliseconds": 1.7000000000043656
+          },
+          {
+            "key": "stable:1:luminous",
+            "milliseconds": 2
+          },
+          {
+            "key": "reference:1:legacy",
+            "milliseconds": 0.8000000000029104
+          },
+          {
+            "key": "stable:1:legacy",
+            "milliseconds": 9.599999999998545
+          }
+        ],
+        "shaderErrors": [
+          {
+            "stage": "fragment",
+            "log": "ERROR: 0:2: 'this' : Illegal use of reserved word\nERROR: 0:2: 'this' : syntax error\n\u0000"
+          }
+        ],
+        "contextLosses": 1,
+        "contextRestores": 1,
+        "lost": false,
+        "inputCorrections": 0,
+        "timerDisjoints": 0,
+        "resources": {
+          "textures": 1,
+          "programs": 3,
+          "timerQueries": 6,
+          "pendingQueries": 6,
+          "timingCapacity": 600,
+          "textureUploads": 33,
+          "textureAllocations": 3,
+          "retainedTextureBytes": 9216
+        }
+      },
+      "interpretation": "Synchronous GPU-completion wall time; not achieved RAF FPS and not physical owner hardware."
+    },
+    {
+      "mode": 6,
+      "rendererMode": "stable",
+      "material": "luminous",
+      "role": "new-family",
+      "width": 1920,
+      "height": 1080,
+      "quality": {
+        "mode": "stable",
+        "samples": 1,
+        "resolutionScale": 1,
+        "material": "luminous"
+      },
+      "synchronousSubmitAndFinishMs": {
+        "count": 24,
+        "p50": 0,
+        "p95": 0.09999999999854481,
+        "p99": 0.10000000000582077,
+        "min": 0,
+        "max": 0.10000000000582077,
+        "mean": 0.041666666666666664
+      },
+      "diagnostics": {
+        "device": {
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "vendor": "Google Inc. (Google)",
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "shadingLanguage": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+          "fragmentHighp": 23,
+          "gpuTimer": true
+        },
+        "quality": {
+          "mode": "stable",
+          "samples": 1,
+          "resolutionScale": 1,
+          "material": "luminous"
+        },
+        "specialized": false,
+        "effectiveSamples": 1,
+        "width": 1920,
+        "height": 1080,
+        "scale": {
+          "policy": "log-periodic",
+          "renderLogZoom": 0.17,
+          "worldPerScreen": 2.2,
+          "period": 1.4329594072761063,
+          "depthLimited": false,
+          "depthLimit": null
+        },
+        "frameCount": 314,
+        "achievedFPS": null,
+        "frameIntervals": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "mean": null,
+          "max": null
+        },
+        "cpuSubmission": {
+          "count": 24,
+          "p50": 0,
+          "p95": 0.10000000000582077,
+          "p99": 0.10000000000582077,
+          "mean": 0.025000000000242533,
+          "max": 0.10000000000582077
+        },
+        "gpuDraw": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "mean": null,
+          "max": null
+        },
+        "synchronousCompletion": {
+          "count": 24,
+          "p50": 0,
+          "p95": 0.10000000000582077,
+          "p99": 0.10000000000582077,
+          "mean": 0.029166666666848567,
+          "max": 0.10000000000582077
+        },
+        "compileHistory": [
+          {
+            "key": "stable:1:luminous",
+            "milliseconds": 10
+          },
+          {
+            "key": "reference:1:legacy",
+            "milliseconds": 6.5
+          },
+          {
+            "key": "stable:1:luminous:family0",
+            "milliseconds": 7.5
+          },
+          {
+            "key": "stable:1:luminous:family2",
+            "milliseconds": 6.400000000001455
+          },
+          {
+            "key": "stable:1:luminous:family6",
+            "milliseconds": 9.69999999999709
+          },
+          {
+            "key": "stable:1:luminous",
+            "milliseconds": 1.9000000000014552
+          },
+          {
+            "key": "stable:1:luminous:family7",
+            "milliseconds": 10.400000000001455
+          },
+          {
+            "key": "stable:1:luminous:family8",
+            "milliseconds": 8.19999999999709
+          },
+          {
+            "key": "stable:1:luminous:family9",
+            "milliseconds": 7.700000000004366
+          },
+          {
+            "key": "reference:1:legacy",
+            "milliseconds": 1.4000000000014552
+          },
+          {
+            "key": "stable:2:luminous",
+            "milliseconds": 9.400000000001455
+          },
+          {
+            "key": "stable:4:luminous",
+            "milliseconds": 13
+          },
+          {
+            "key": "stable:1:luminous",
+            "milliseconds": 1.7000000000043656
+          },
+          {
+            "key": "stable:1:luminous",
+            "milliseconds": 2
+          },
+          {
+            "key": "reference:1:legacy",
+            "milliseconds": 0.8000000000029104
+          },
+          {
+            "key": "stable:1:legacy",
+            "milliseconds": 9.599999999998545
+          }
+        ],
+        "shaderErrors": [
+          {
+            "stage": "fragment",
+            "log": "ERROR: 0:2: 'this' : Illegal use of reserved word\nERROR: 0:2: 'this' : syntax error\n\u0000"
+          }
+        ],
+        "contextLosses": 1,
+        "contextRestores": 1,
+        "lost": false,
+        "inputCorrections": 0,
+        "timerDisjoints": 0,
+        "resources": {
+          "textures": 1,
+          "programs": 3,
+          "timerQueries": 6,
+          "pendingQueries": 6,
+          "timingCapacity": 600,
+          "textureUploads": 33,
+          "textureAllocations": 3,
+          "retainedTextureBytes": 9216
+        }
+      },
+      "interpretation": "Synchronous GPU-completion wall time; not achieved RAF FPS and not physical owner hardware."
+    },
+    {
+      "mode": 8,
+      "rendererMode": "stable",
+      "material": "luminous",
+      "role": "new-family",
+      "width": 1920,
+      "height": 1080,
+      "quality": {
+        "mode": "stable",
+        "samples": 1,
+        "resolutionScale": 1,
+        "material": "luminous"
+      },
+      "synchronousSubmitAndFinishMs": {
+        "count": 24,
+        "p50": 0,
+        "p95": 0.10000000000582077,
+        "p99": 0.10000000000582077,
+        "min": 0,
+        "max": 1.5999999999985448,
+        "mean": 0.10833333333357587
+      },
+      "diagnostics": {
+        "device": {
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "vendor": "Google Inc. (Google)",
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "shadingLanguage": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+          "fragmentHighp": 23,
+          "gpuTimer": true
+        },
+        "quality": {
+          "mode": "stable",
+          "samples": 1,
+          "resolutionScale": 1,
+          "material": "luminous"
+        },
+        "specialized": false,
+        "effectiveSamples": 1,
+        "width": 1920,
+        "height": 1080,
+        "scale": {
+          "policy": "log-periodic",
+          "renderLogZoom": 0.17,
+          "worldPerScreen": 2.2,
+          "period": 1.4329594072761063,
+          "depthLimited": false,
+          "depthLimit": null
+        },
+        "frameCount": 346,
+        "achievedFPS": null,
+        "frameIntervals": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "mean": null,
+          "max": null
+        },
+        "cpuSubmission": {
+          "count": 24,
+          "p50": 0,
+          "p95": 0.10000000000582077,
+          "p99": 0.10000000000582077,
+          "mean": 0.029166666666848567,
+          "max": 0.10000000000582077
+        },
+        "gpuDraw": {
+          "count": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "mean": null,
+          "max": null
+        },
+        "synchronousCompletion": {
+          "count": 24,
+          "p50": 0,
+          "p95": 0.10000000000582077,
+          "p99": 1.5999999999985448,
+          "mean": 0.10416666666696983,
+          "max": 1.5999999999985448
+        },
+        "compileHistory": [
+          {
+            "key": "stable:1:luminous",
+            "milliseconds": 10
+          },
+          {
+            "key": "reference:1:legacy",
+            "milliseconds": 6.5
+          },
+          {
+            "key": "stable:1:luminous:family0",
+            "milliseconds": 7.5
+          },
+          {
+            "key": "stable:1:luminous:family2",
+            "milliseconds": 6.400000000001455
+          },
+          {
+            "key": "stable:1:luminous:family6",
+            "milliseconds": 9.69999999999709
+          },
+          {
+            "key": "stable:1:luminous",
+            "milliseconds": 1.9000000000014552
+          },
+          {
+            "key": "stable:1:luminous:family7",
+            "milliseconds": 10.400000000001455
+          },
+          {
+            "key": "stable:1:luminous:family8",
+            "milliseconds": 8.19999999999709
+          },
+          {
+            "key": "stable:1:luminous:family9",
+            "milliseconds": 7.700000000004366
+          },
+          {
+            "key": "reference:1:legacy",
+            "milliseconds": 1.4000000000014552
+          },
+          {
+            "key": "stable:2:luminous",
+            "milliseconds": 9.400000000001455
+          },
+          {
+            "key": "stable:4:luminous",
+            "milliseconds": 13
+          },
+          {
+            "key": "stable:1:luminous",
+            "milliseconds": 1.7000000000043656
+          },
+          {
+            "key": "stable:1:luminous",
+            "milliseconds": 2
+          },
+          {
+            "key": "reference:1:legacy",
+            "milliseconds": 0.8000000000029104
+          },
+          {
+            "key": "stable:1:legacy",
+            "milliseconds": 9.599999999998545
+          }
+        ],
+        "shaderErrors": [
+          {
+            "stage": "fragment",
+            "log": "ERROR: 0:2: 'this' : Illegal use of reserved word\nERROR: 0:2: 'this' : syntax error\n\u0000"
+          }
+        ],
+        "contextLosses": 1,
+        "contextRestores": 1,
+        "lost": false,
+        "inputCorrections": 0,
+        "timerDisjoints": 0,
+        "resources": {
+          "textures": 1,
+          "programs": 3,
+          "timerQueries": 6,
+          "pendingQueries": 6,
+          "timingCapacity": 600,
+          "textureUploads": 33,
+          "textureAllocations": 3,
+          "retainedTextureBytes": 9216
+        }
+      },
+      "interpretation": "Synchronous GPU-completion wall time; not achieved RAF FPS and not physical owner hardware."
+    }
+  ],
+  "matchedBenchmarkImageError": {
+    "comparison": {
+      "meanAbsoluteError": 0.004921071244855967,
+      "maxChannelError": 26,
+      "changedPixels": 12051,
+      "fractionOver4": 0.0005637538580246914
+    },
+    "configuration": {
+      "version": 2,
+      "presetId": "fixed-silhouette-writher-v1",
+      "familyId": "recursive-bloom-v1",
+      "presetIndex": 0,
+      "fractalMode": 0,
+      "cameraMode": 5,
+      "recoveredScene": 4,
+      "params": {
+        "zoomRate": 0.16,
+        "zoomBase": 1.1,
+        "centerX": 0,
+        "centerY": 0,
+        "panSpeed": 0.04,
+        "orbitRadius": 0.04,
+        "orbitSpeed": 0.22,
+        "cameraLag": 7,
+        "evolveSpeed": 0.8,
+        "internalRotation": 1.45,
+        "writheAmount": 0.72,
+        "writheScale": 4.2,
+        "writheSpeed": 0.9,
+        "sliceSpeed": 0.32,
+        "parameterOrbit": 0.18,
+        "breathe": 0.12,
+        "iterations": 38,
+        "power": 2.1,
+        "bailout": 8,
+        "fold": 0.82,
+        "lacunarity": 2.05,
+        "fractalScale": 1,
+        "silhouetteLock": 1,
+        "silhouetteSoftness": 0.055,
+        "shapeThreshold": 0.48,
+        "contourDensity": 0,
+        "contourStrength": 0.36,
+        "glow": 1.25,
+        "recoveredMix": 0,
+        "textureScale": 2.4,
+        "textureFlow": 0.16,
+        "grain": 0,
+        "chromatic": 0.006,
+        "banding": 0.18,
+        "palettePhase": -0.28,
+        "paletteSpeed": 0.12,
+        "saturation": 1.22,
+        "contrast": 1.06,
+        "exposure": 1.02,
+        "gamma": 1
+      },
+      "groupBaselines": {
+        "camera": {
+          "zoomRate": 0.16,
+          "zoomBase": 1.1,
+          "centerX": 0,
+          "centerY": 0,
+          "panSpeed": 0.04,
+          "orbitRadius": 0.04,
+          "orbitSpeed": 0.22,
+          "cameraLag": 7
+        },
+        "evolution": {
+          "evolveSpeed": 0.8,
+          "internalRotation": 1.45,
+          "writheAmount": 0.72,
+          "writheScale": 4.2,
+          "writheSpeed": 0.9,
+          "sliceSpeed": 0.32,
+          "parameterOrbit": 0.18,
+          "breathe": 0.12
+        },
+        "geometry": {
+          "iterations": 38,
+          "power": 2.1,
+          "bailout": 8,
+          "fold": 0.82,
+          "lacunarity": 2.05,
+          "fractalScale": 1,
+          "silhouetteLock": 1,
+          "silhouetteSoftness": 0.055,
+          "shapeThreshold": 0.48
+        },
+        "shader": {
+          "contourDensity": 34,
+          "contourStrength": 0.36,
+          "glow": 1.25,
+          "recoveredMix": 0.28,
+          "textureScale": 2.4,
+          "textureFlow": 0.16,
+          "grain": 0.18,
+          "chromatic": 0.006,
+          "banding": 0.18
+        },
+        "colour": {
+          "palettePhase": -0.28,
+          "paletteSpeed": 0.12,
+          "saturation": 1.22,
+          "contrast": 1.06,
+          "exposure": 1.02,
+          "gamma": 1
+        }
+      },
+      "groupFactors": {
+        "camera": 1,
+        "evolution": 1,
+        "geometry": 1,
+        "shader": 1,
+        "colour": 1
+      }
+    },
+    "pose": {
+      "x": 0,
+      "y": 0,
+      "logZoom": 0
+    },
+    "note": "Matched scene, 1920×1080 and one sample; zero contours/grain/texture remove intentional material differences. This comparison covers the renderer, not the entire application."
+  },
+  "finalDiagnostics": {
+    "device": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "vendor": "Google Inc. (Google)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "shadingLanguage": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+      "fragmentHighp": 23,
+      "gpuTimer": true
+    },
+    "quality": {
+      "mode": "stable",
+      "samples": 1,
+      "resolutionScale": 1,
+      "material": "luminous"
+    },
+    "specialized": false,
+    "effectiveSamples": 1,
+    "width": 1920,
+    "height": 1080,
+    "scale": {
+      "policy": "log-periodic",
+      "renderLogZoom": 0.17,
+      "worldPerScreen": 2.2,
+      "period": 1.4329594072761063,
+      "depthLimited": false,
+      "depthLimit": null
+    },
+    "frameCount": 346,
+    "achievedFPS": null,
+    "frameIntervals": {
+      "count": 0,
+      "p50": null,
+      "p95": null,
+      "p99": null,
+      "mean": null,
+      "max": null
+    },
+    "cpuSubmission": {
+      "count": 24,
+      "p50": 0,
+      "p95": 0.10000000000582077,
+      "p99": 0.10000000000582077,
+      "mean": 0.029166666666848567,
+      "max": 0.10000000000582077
+    },
+    "gpuDraw": {
+      "count": 0,
+      "p50": null,
+      "p95": null,
+      "p99": null,
+      "mean": null,
+      "max": null
+    },
+    "synchronousCompletion": {
+      "count": 24,
+      "p50": 0,
+      "p95": 0.10000000000582077,
+      "p99": 1.5999999999985448,
+      "mean": 0.10416666666696983,
+      "max": 1.5999999999985448
+    },
+    "compileHistory": [
+      {
+        "key": "stable:1:luminous",
+        "milliseconds": 10
+      },
+      {
+        "key": "reference:1:legacy",
+        "milliseconds": 6.5
+      },
+      {
+        "key": "stable:1:luminous:family0",
+        "milliseconds": 7.5
+      },
+      {
+        "key": "stable:1:luminous:family2",
+        "milliseconds": 6.400000000001455
+      },
+      {
+        "key": "stable:1:luminous:family6",
+        "milliseconds": 9.69999999999709
+      },
+      {
+        "key": "stable:1:luminous",
+        "milliseconds": 1.9000000000014552
+      },
+      {
+        "key": "stable:1:luminous:family7",
+        "milliseconds": 10.400000000001455
+      },
+      {
+        "key": "stable:1:luminous:family8",
+        "milliseconds": 8.19999999999709
+      },
+      {
+        "key": "stable:1:luminous:family9",
+        "milliseconds": 7.700000000004366
+      },
+      {
+        "key": "reference:1:legacy",
+        "milliseconds": 1.4000000000014552
+      },
+      {
+        "key": "stable:2:luminous",
+        "milliseconds": 9.400000000001455
+      },
+      {
+        "key": "stable:4:luminous",
+        "milliseconds": 13
+      },
+      {
+        "key": "stable:1:luminous",
+        "milliseconds": 1.7000000000043656
+      },
+      {
+        "key": "stable:1:luminous",
+        "milliseconds": 2
+      },
+      {
+        "key": "reference:1:legacy",
+        "milliseconds": 0.8000000000029104
+      },
+      {
+        "key": "stable:1:legacy",
+        "milliseconds": 9.599999999998545
+      }
+    ],
+    "shaderErrors": [
+      {
+        "stage": "fragment",
+        "log": "ERROR: 0:2: 'this' : Illegal use of reserved word\nERROR: 0:2: 'this' : syntax error\n\u0000"
+      }
+    ],
+    "contextLosses": 1,
+    "contextRestores": 1,
+    "lost": false,
+    "inputCorrections": 0,
+    "timerDisjoints": 0,
+    "resources": {
+      "textures": 1,
+      "programs": 3,
+      "timerQueries": 6,
+      "pendingQueries": 6,
+      "timingCapacity": 600,
+      "textureUploads": 33,
+      "textureAllocations": 3,
+      "retainedTextureBytes": 9216
+    }
+  },
+  "disposedResources": {
+    "textures": 0,
+    "programs": 0,
+    "timerQueries": 0,
+    "pendingQueries": 0,
+    "timingCapacity": 600,
+    "textureUploads": 33,
+    "textureAllocations": 3,
+    "retainedTextureBytes": 0
+  },
+  "finishedAt": "2026-12-08T23:50:11.725Z",
+  "passed": true
+}

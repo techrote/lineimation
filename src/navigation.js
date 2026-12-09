@@ -31,7 +31,9 @@
   ]);
 
   const EXPEDITIONS = Object.freeze(LEGACY_EXPEDITIONS.map(item => Object.freeze({
-    ...item, id: item.id.replace('-v1', '-v2'), pathVersion: 2, rampSeconds: 6
+    ...item, id: item.id.replace('-v1', '-v2'), pathVersion: 2, rampSeconds: 6,
+    description: item.id === 'tidal-return-v1'
+      ? 'A six-minute descent and return to its settled entry anchor, without a loop reset.' : item.description
   })));
 
   function clamp(value, min, max) { return Math.max(min, Math.min(max, value)); }
@@ -185,6 +187,18 @@
       clock: new CompensatedClock(elapsed, error), model, rate,
       coefficients: correction(initial, model.map(item => evaluateAxis(item, 0, rate)), rate) };
   }
+  function continuingSegment(config, phaseTime, initial) {
+    const rate = config.params.cameraLag * 4;
+    const particular = targetModel(config, phaseTime).map(item => evaluateAxis(item, 0, rate));
+    const offset = initial.map((row, i) => {
+      const q = particular[i];
+      const coast = 3 * (row[1] - q[1]) / rate + 3 * (row[2] - q[2]) / (rate * rate) +
+        (row[3] - q[3]) / (rate * rate * rate);
+      return row[0] + coast - q[0];
+    });
+    return makeSegment(config, phaseTime, offset, initial);
+  }
+
   function segmentMotion(segment) {
     const t = segment.clock.value;
     return addCorrection(segment.model.map(item => evaluateAxis(item, t, segment.rate)), segment.coefficients, t, segment.rate);
@@ -399,8 +413,15 @@
     recenter() { this.manual = { x: 0, y: 0, zoom: 0 }; return this.pose(); }
     reset(state = this._config) { Object.assign(this, new CameraRig(state, { paused: this.paused })); return this.pose(); }
     startExpedition(id, options = {}) {
-      const initial = this._motion(); this.expedition.start(id, options);
-      this._route = { anchor: initial.map(row => row[0]) }; this._setRouteCorrection(initial); return this.pose();
+      const sampled = this._motion();
+      const initial = this.paused || this.locked ? stationary(motionPosition(sampled)) : sampled;
+      this.expedition.start(id, options);
+      const rate = this._config.params.cameraLag * 4;
+      // V2 entries coast into their route instead of moving forward then
+      // decaying backward toward the point where Start was pressed.
+      const anchor = initial.map(row => row[0] + (this.expedition.id.endsWith('-v2')
+        ? 3 * row[1] / rate + 3 * row[2] / (rate * rate) + row[3] / (rate * rate * rate) : 0));
+      this._route = { anchor }; this._setRouteCorrection(initial); return this.pose();
     }
     _setRouteCorrection(initial) {
       const particular = this.expedition.sampleMotion();
@@ -413,8 +434,9 @@
     }
     stopExpedition() {
       if (!this._route) { this.expedition.stop(); return this.pose(); }
-      const initial = this._motion(), raw = targetModel(this._config, this.cameraTime).map(item => evaluateAxis(item, 0)[0]);
-      this._segment = makeSegment(this._config, this.cameraTime, initial.map((row, i) => row[0] - raw[i]), initial);
+      const sampled = this._motion();
+      const initial = this.paused || this.locked ? stationary(motionPosition(sampled)) : sampled;
+      this._segment = continuingSegment(this._config, this.cameraTime, initial);
       this.expedition.stop(); this._route = null; return this.pose();
     }
     seekExpedition(elapsed) {

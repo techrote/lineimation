@@ -349,7 +349,7 @@
     if (!force&&now-uiTimestamp<250) return; uiTimestamp=now;
     const current=rig.pose(pose),scale=Geometry.scaleInfo(state.fractalMode,current.logZoom,state.params.lacunarity,renderer.quality.mode==='reference');
     const d=renderer.diagnostics();
-    els.fpsReadout.textContent=rig.paused?'paused':d.achievedFPS===null?'warming up':d.achievedFPS.toFixed(1)+' fps';
+    els.fpsReadout.textContent=rig.paused?'paused':d.achievedFPS===null?'warming up':d.achievedFPS.toFixed(1)+' RAF draws/s';
     els.zoomReadout.textContent='depth 2^'+current.logZoom.toFixed(3)+(rig.locked?' · CAMERA LOCKED':'')+(scale.depthLimited?' · DEPTH LIMIT — FRAME FAMILY to return':'');
     els.modeReadout.textContent=Explorer.FRACTAL_MODES[state.fractalMode]+' · '+Explorer.CAMERA_MODES[state.cameraMode];
     els.silhouetteReadout.textContent='Boundary lock '+Math.round(state.params.silhouetteLock*100)+'% · '+(rig.locked?'camera held':'camera free')+' · '+scale.policy;
@@ -364,7 +364,7 @@
     const ms=(window)=>window.count?window.p50.toFixed(2)+' / '+window.p95.toFixed(2)+' / '+window.p99.toFixed(2)+' ms':'no samples';
     els.diagnosticsReadout.textContent=[
       d.width+' × '+d.height+' · '+d.effectiveSamples+' sample(s) · scale '+d.quality.resolutionScale,
-      'frame interval p50/p95/p99: '+ms(d.frameIntervals),
+      'submission cadence p50/p95/p99: '+ms(d.frameIntervals),
       'CPU submission p50/p95/p99: '+ms(d.cpuSubmission),
       'GPU draw p50/p95/p99: '+(d.device.gpuTimer?ms(d.gpuDraw):'timer unavailable'),
       'compile/link: '+(d.compileHistory.at(-1)?.milliseconds.toFixed(2)||'—')+' ms',

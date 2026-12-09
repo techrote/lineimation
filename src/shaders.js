@@ -328,6 +328,11 @@ uniform vec3 uPaletteTime;`);
       source = replaceOnce(source, 'float rp = pow(r, p);', `// Keep the final escape step finite, including high-power inputs.
   if (abs(p - 2.0) < 1e-7) return vec2(z.x * z.x - z.y * z.y, 2.0 * z.x * z.y);
   float rp = exp2(min(60.0, log2(r) * p));`);
+      // Mesa can produce a nonfinite result for this exponential inside the
+      // bloom recurrence at extreme finite coordinates. Its bounded tail is
+      // below 1.81e-35, far below any supported display/material precision.
+      source = replaceOnce(source, 'exp(-5.5 * ring)', 'exp(-min(80.0, 5.5 * ring))');
+      source = replaceOnce(source, 'exp(-trap * 9.0)', 'exp(-min(80.0, trap * 9.0))');
       source = replaceOnce(source, 'float angle = t * uInternalRotation + 0.18 * sin(local * 0.37);', 'float angle = uDomainPhases.x + 0.18 * sin(uDomainPhases.y);');
       source = replaceOnce(source, 'p.y * s + t * uWritheSpeed +', 'p.y * s + uDomainPhases.z +');
       source = replaceOnce(source, 'p.x * s * 0.91 - t * uWritheSpeed * 0.83 +', 'p.x * s * 0.91 - uDomainPhases.w +');

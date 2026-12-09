@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "sourceCommit": "e807278cf0d2615b69f976f162802cfcae0bb51c",
+  "startedAt": "2026-12-09T00:42:13.129Z",
+  "finishedAt": "2026-12-09T00:42:43.936Z",
+  "width": 640,
+  "height": 360,
+  "frames": 16,
+  "purpose": "Matched generic versus family-specialized shader study; explicit one-sample quality and pixel readback. Production default remains unchanged.",
+  "parity": [
+    {
+      "mode": 0,
+      "family": "recursive-bloom-v1",
+      "difference": {
+        "meanAbsoluteError": 0,
+        "maxChannelError": 0,
+        "changedPixels": 0,
+        "fractionOver4": 0
+      },
+      "glError": 0,
+      "genericChecksum": "f54ae61e",
+      "specializedChecksum": "f54ae61e",
+      "pass": true
+    },
+    {
+      "mode": 1,
+      "family": "julia-flow-v1",
+      "difference": {
+        "meanAbsoluteError": 0,
+        "maxChannelError": 0,
+        "changedPixels": 0,
+        "fractionOver4": 0
+      },
+      "glError": 0,
+      "genericChecksum": "d9cc1f6b",
+      "specializedChecksum": "d9cc1f6b",
+      "pass": true
+    },
+    {
+      "mode": 2,
+      "family": "mandelbrot-orbit-v1",
+      "difference": {
+        "meanAbsoluteError": 0,
+        "maxChannelError": 0,
+        "changedPixels": 0,
+        "fractionOver4": 0
+      },
+      "glError": 0,
+      "genericChecksum": "e41dd54c",
+      "specializedChecksum": "e41dd54c",
+      "pass": true
+    },
+    {
+      "mode": 3,
+      "family": "tricorn-v1",
+      "difference": {
+        "meanAbsoluteError": 0,
+        "maxChannelError": 0,
+        "changedPixels": 0,
+        "fractionOver4": 0
+      },
+      "glError": 0,
+      "genericChecksum": "14b1b771",
+      "specializedChecksum": "14b1b771",
+      "pass": true
+    },
+    {
+      "mode": 4,
+      "family": "burning-ship-v1",
+      "difference": {
+        "meanAbsoluteError": 0,
+        "maxChannelError": 0,
+        "changedPixels": 0,
+        "fractionOver4": 0
+      },
+      "glError": 0,
+      "genericChecksum": "6d81dede",
+      "specializedChecksum": "6d81dede",
+      "pass": true
+    },
+    {
+      "mode": 5,
+      "family": "folded-lattice-v1",
+      "difference": {
+        "meanAbsoluteError": 0,
+        "maxChannelError": 0,
+        "changedPixels": 0,
+        "fractionOver4": 0
+      },
+      "glError": 0,
+      "genericChecksum": "6176b79f",
+      "specializedChecksum": "6176b79f",
+      "pass": true
+    },
+    {
+      "mode": 6,
+      "family": "recursive-vault-v1",
+      "difference": {
+        "meanAbsoluteError": 0,
+        "maxChannelError": 0,
+        "changedPixels": 0,
+        "fractionOver4": 0
+      },
+      "glError": 0,
+      "genericChecksum": "3059d3fd",
+      "specializedChecksum": "3059d3fd",
+      "pass": true
+    },
+    {
+      "mode": 7,
+      "family": "inversion-foam-v1",
+      "difference": {
+        "meanAbsoluteError": 0,
+        "maxChannelError": 0,
+        "changedPixels": 0,
+        "fractionOver4": 0
+      },
+      "glError": 0,
+      "genericChecksum": "b5fb1b59",
+      "specializedChecksum": "b5fb1b59",
+      "pass": true
+    },
+    {
+      "mode": 8,
+      "family": "filament-atlas-v1",
+      "difference": {
+        "meanAbsoluteError": 0,
+        "maxChannelError": 0,
+        "changedPixels": 0,
+        "fractionOver4": 0
+      },
+      "glError": 0,
+      "genericChecksum": "c81b38ac",
+      "specializedChecksum": "c81b38ac",
+      "pass": true
+    },
+    {
+      "mode": 9,
+      "family": "crystal-fold-v1",
+      "difference": {
+        "meanAbsoluteError": 0,
+        "maxChannelError": 0,
+        "changedPixels": 0,
+        "fractionOver4": 0
+      },
+      "glError": 0,
+      "genericChecksum": "bb8348a4",
+      "specializedChecksum": "bb8348a4",
+      "pass": true
+    }
+  ],
+  "comparisons": [
+    {
+      "mode": 0,
+      "genericP50Ms": 247.60000000000582,
+      "specializedP50Ms": 137.5,
+      "specializedOverGeneric": 0.5553311793214732,
+      "genericGpuP50Ms": 245.342979,
+      "specializedGpuP50Ms": 135.556023,
+      "genericCompileMs": 1.5,
+      "specializedCompileMs": 1.1999999999825377
+    },
+    {
+      "mode": 6,
+      "genericP50Ms": 189.60000000000582,
+      "specializedP50Ms": 100.80000000001746,
+      "specializedOverGeneric": 0.5316455696203289,
+      "genericGpuP50Ms": 187.607367,
+      "specializedGpuP50Ms": 99.105732,
+      "genericCompileMs": 1.6000000000058208,
+      "specializedCompileMs": 1.3000000000174623
+    },
+    {
+      "mode": 8,
+      "genericP50Ms": 189.5,
+      "specializedP50Ms": 100.69999999998254,
+      "specializedOverGeneric": 0.5313984168864514,
+      "genericGpuP50Ms": 187.766887,
+      "specializedGpuP50Ms": 98.894474,
+      "genericCompileMs": 1.3999999999941792,
+      "specializedCompileMs": 3.3999999999941792
+    }
+  ],
+  "browser": {
+    "kind": "chromium",
+    "version": "151.0.7922.34",
+    "playwright": "1.62.1",
+    "softwareRequested": true
+  },
+  "runtimeSourceHashes": {
+    "src/curves.js": "fa125c475e2505b5278d307422911e43144da9443883fa11930d242b10319859",
+    "src/core.js": "3a557dd7de9d414419f636b06d4df79bd3fd8302e88f36679d79257acc81e01a",
+    "src/geometry.js": "976801b74efcc328351aa234fe04b81c11fdee1390d7c18284264275c07e0821",
+    "src/collection.js": "74d43e10fad5cf6ba8ab9e0cfd80863859e749c534da7f3cf4a1e45d902f7c49",
+    "src/explorer-core.js": "0e72cd70f140ff327f50388d18289e1a279e1967307fc168ce562fd851a3de4b",
+    "src/navigation.js": "56fa8c78c6cc7f216f2c0dfcc097431701f55e328ca7ce2217e84b5679c99d87",
+    "src/shaders.js": "e13d5ee5e94603e4e969c8689fbacee734d39ee0fd1f07c34dbc8749684f724d",
+    "src/render-pipeline.js": "a95d7b5f8d140a660e83308e2d5bdde9a53b5ab8ff489391b5cf0eecbe139c46",
+    "src/session.js": "eb59e059447a48e9b961c11f6370a8835b7dfee96c92cc96674151c5082fd3fa"
+  },
+  "passed": true,
+  "run": "https://github.com/techrote/lineimation/actions/runs/48197750769",
+  "artifact": "https://github.com/techrote/lineimation/actions/runs/48197750769/artifacts/16232789761",
+  "artifactSha256": "b3079e7636694825d235d8728cbc5b89712c7f60e01c996c108057f368d78a7c",
+  "limitations": "Sixteen completed readback samples per setup at 640\u00d7360 on hosted SwiftShader. All ten family parity images are byte-exact at the recorded states. No physical GPU performance claim; longer 1920\u00d71080 production qualification remains separate."
+}

@@ -198,7 +198,7 @@ async function qualify() {
     await check('actual-background-tab-visibility-observation', async () => {
       const another=await context.newPage();await another.goto('about:blank');await another.bringToFront();
       const hidden=await page.evaluate(()=>document.hidden);await another.close();await page.bringToFront();
-      return hidden?{documentHiddenObserved:true}:{unsupported:true,reason:'This headless browser keeps the test document visible; numeric suspension-gap and explicit visibility-event contracts are tested separately.'};
+      return hidden?{documentHiddenObserved:true}:{unsupported:true,reason:'This browser automation environment did not expose the inactive document as hidden. Actual hidden-tab suspension remains unqualified; FrameClock hidden-state and elapsed-gap behavior have separate numeric tests.'};
     });
     await check('stale-saved-state-falls-back-with-visible-status', async () => {
       await page.evaluate(()=>localStorage.setItem(LineimationSession.STORAGE_KEY,'{"version":999}'));

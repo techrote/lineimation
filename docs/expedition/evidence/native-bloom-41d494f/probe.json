@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "evidenceKind": "Actual native GLES 3 on a surfaceless Mesa context; not Firefox/WebGL qualification.",
+  "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "version": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+  "sourceCommit": "41d494f453e942239ea44d5b4d9a9ea684ca29ec",
+  "trackedChanges": [],
+  "parameters": {
+    "zoomRate": 2.5,
+    "zoomBase": 12,
+    "centerX": 2.5,
+    "centerY": 2,
+    "panSpeed": 2.5,
+    "orbitRadius": 1.5,
+    "orbitSpeed": 3,
+    "cameraLag": 20,
+    "evolveSpeed": 4,
+    "internalRotation": 5,
+    "writheAmount": 2.5,
+    "writheScale": 12,
+    "writheSpeed": 5,
+    "sliceSpeed": 4,
+    "parameterOrbit": 1.5,
+    "breathe": 1.5,
+    "iterations": 128,
+    "power": 12,
+    "bailout": 64,
+    "fold": 2.5,
+    "lacunarity": 4.5,
+    "fractalScale": 4,
+    "silhouetteLock": 1,
+    "silhouetteSoftness": 0.35,
+    "shapeThreshold": 0.95,
+    "contourDensity": 120,
+    "contourStrength": 1,
+    "glow": 3,
+    "recoveredMix": 1,
+    "textureScale": 12,
+    "textureFlow": 3,
+    "grain": 1.5,
+    "chromatic": 0.08,
+    "banding": 1.5,
+    "palettePhase": 2,
+    "paletteSpeed": 2,
+    "saturation": 2.5,
+    "contrast": 2.5,
+    "exposure": 3,
+    "gamma": 2.2
+  },
+  "uniforms": {
+    "uResolution": [
+      2,
+      2
+    ],
+    "uTime": 10000000,
+    "uCenter": [
+      1000000,
+      -1000000
+    ],
+    "uLogZoom": 14,
+    "uFractalMode": 0,
+    "uIterations": 128,
+    "uDebugMode": 4,
+    "uDetail": 0,
+    "uDomainPhases": [
+      0.9713475704193115,
+      0.991235613822937,
+      0.9713475704193115,
+      0.8690503239631653
+    ],
+    "uEvolutionPhases": [
+      4.546989440917969,
+      4.546989440917969,
+      2.5545740127563477,
+      2.5545740127563477
+    ],
+    "uParameterPhases": [
+      2.411548376083374,
+      0.6952402591705322,
+      2.1254968643188477,
+      3.4226720333099365
+    ],
+    "uMaterialPhases": [
+      1,
+      1.9397816686250735e-11,
+      2.533733606338501,
+      2.7075436115264893
+    ],
+    "uPaletteTime": [
+      8.594108202863993e-10,
+      8.94881002633241e-10,
+      2.7737093177826466e-10
+    ],
+    "uGeometryPhases": [
+      4.49536447194582,
+      4.852928638992573,
+      4.852928638992573,
+      4.49536447194582
+    ],
+    "uZoomRate": 2.5,
+    "uZoomBase": 12,
+    "uCenterX": 2.5,
+    "uCenterY": 2,
+    "uPanSpeed": 2.5,
+    "uOrbitRadius": 1.5,
+    "uOrbitSpeed": 3,
+    "uCameraLag": 20,
+    "uEvolveSpeed": 4,
+    "uInternalRotation": 5,
+    "uWritheAmount": 2.5,
+    "uWritheScale": 12,
+    "uWritheSpeed": 5,
+    "uSliceSpeed": 4,
+    "uParameterOrbit": 1.5,
+    "uBreathe": 1.5,
+    "uPower": 12,
+    "uBailout": 64,
+    "uFold": 2.5,
+    "uLacunarity": 4.5,
+    "uFractalScale": 4,
+    "uSilhouetteLock": 1,
+    "uSilhouetteSoftness": 0.35,
+    "uShapeThreshold": 0.95,
+    "uContourDensity": 120,
+    "uContourStrength": 1,
+    "uGlow": 3,
+    "uRecoveredMix": 1,
+    "uTextureScale": 12,
+    "uTextureFlow": 3,
+    "uGrain": 1.5,
+    "uChromatic": 0.08,
+    "uBanding": 1.5,
+    "uPalettePhase": 2,
+    "uPaletteSpeed": 2,
+    "uSaturation": 2.5,
+    "uContrast": 2.5,
+    "uExposure": 3,
+    "uGamma": 2.2
+  },
+  "cases": [
+    {
+      "name": "bounded-generic",
+      "shaderSha256": "cba4754dde0ae89c49b44691136b68cd47e738a0e576d1cdcbd08ec369ab2a60",
+      "rgba": [
+        0,
+        0,
+        0,
+        255
+      ],
+      "finite": true,
+      "glError": 0
+    },
+    {
+      "name": "bounded-specialized",
+      "shaderSha256": "a4943f961e77e31274bc2f05d3e47bdceb386404e1449e00f4bfcc53bf07431c",
+      "rgba": [
+        0,
+        0,
+        0,
+        255
+      ],
+      "finite": true,
+      "glError": 0
+    },
+    {
+      "name": "unbounded-negative-control",
+      "shaderSha256": "214f85b6b574ad858169491056754df09ac6e2d353150fa4975da7264dfa278e",
+      "rgba": [
+        255,
+        0,
+        255,
+        255
+      ],
+      "finite": false,
+      "glError": 0
+    },
+    {
+      "name": "energy-only-bound",
+      "shaderSha256": "fd6dbb9bbb9a3e8f3cd0f25ff292ff7b4e0d057a0302d9ddda7bf29917ae28dd",
+      "rgba": [
+        0,
+        0,
+        0,
+        255
+      ],
+      "finite": true,
+      "glError": 0
+    },
+    {
+      "name": "shape-only-bound",
+      "shaderSha256": "0d39ffcae5a61aa7b93915430a1163220f9f6c32dd8ba15ae933a28fa77750da",
+      "rgba": [
+        255,
+        0,
+        255,
+        255
+      ],
+      "finite": false,
+      "glError": 0
+    }
+  ]
+}

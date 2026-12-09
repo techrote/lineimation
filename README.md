@@ -39,13 +39,13 @@ Choose one of four authored routes and press **START ROUTE**. Routes last four t
 
 ## Rendering
 
-Select Stable or Reference, one/two/four samples, luminous or original grading, and an explicit resolution scale. No automatic quality reduction is hidden in the frame rate. Diagnostics distinguish achieved frame cadence, CPU submission, asynchronous GPU time when available, synchronous qualification time, compile time, resolution and bounded resource counts.
+Select Stable or Reference, one/two/four samples, luminous or original grading, and an explicit resolution scale. No automatic quality reduction is hidden in the frame rate. Diagnostics distinguish RAF submission cadence, CPU submission, asynchronous GPU time when available, compile time, resolution and bounded resource counts. The browser qualification harness separately measures frames completed by pixel readback; neither metric establishes physical display presentation.
 
 The recovered 28-scene/frame-ring subsystem remains optional material. Local images can replace that material. Image files are never silently embedded in browser storage or exported profiles; restored profiles use the selected recovered texture and report the omission.
 
 ## Development and evidence
 
-Node 18+ is development-only:
+Node is development-only; CI uses Node 22:
 
 ```text
 npm test
@@ -55,4 +55,4 @@ python3 scripts/package-evaluator.py
 
 Browser qualification additionally uses development-only Playwright. CI compiles and renders real WebGL2, retains deterministic frames and camera sequences, and packages an evaluator from the exact checked-out source. Software browser results remain separate from Windows 11 / TITAN RTX / Firefox owner qualification.
 
-See [navigation](docs/NAVIGATION.md), [geometry](docs/GEOMETRY.md), [sequence protocol](docs/BROWSER-SEQUENCES.md), and [source intake](docs/expedition/INTAKE.md). The original [recovery boundary](docs/RECOVERY.md) remains authoritative. The forensic `recovered` artifact is unchanged and checked by SHA-256 in every `npm test`.
+Start with the [collection and control guide](docs/EXPEDITION-COLLECTION.md) and [owner evaluation](docs/OWNER-EVALUATION.md). The technical contracts cover [navigation](docs/NAVIGATION.md), [geometry](docs/GEOMETRY.md), [rendering](docs/RENDERING.md), [sequences](docs/BROWSER-SEQUENCES.md), [gallery capture](docs/GALLERY-CAPTURE.md), and [source intake](docs/expedition/INTAKE.md). The original [recovery boundary](docs/RECOVERY.md) remains authoritative. The forensic `recovered` artifact is unchanged and checked by SHA-256 in every `npm test`.

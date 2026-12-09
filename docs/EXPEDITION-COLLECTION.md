@@ -13,8 +13,8 @@ selected while you edit, steer, pause or run an optional route.
 
 | Experience | Geometry | Ordinary camera | What to explore |
 | --- | --- | --- | --- |
-| Vault of Tides | Recursive vault | Continuous inward | Architectural ribs in a repeating logarithmic chart; change fold and lacunarity to reshape the architecture. |
-| Spiral Reliquary | Recursive vault | Orbit dive | An off-centre survey; compare its moving internal rotation with a held camera. |
+| Vault of Tides | Recursive vault | Continuous inward | Architectural ribs in a repeating logarithmic chart; Power changes the rib organization while fold and lacunarity reshape its nested structure. |
+| Spiral Reliquary | Recursive vault | Orbit dive | An off-centre survey with a higher angular harmonic blend; compare its moving internal rotation with a held camera. |
 | Filament Canopy | Filament atlas | Flythrough | Branching ridges and domain deformation; writhe changes the interior without replacing the family. |
 | Pelagic Membrane | Filament atlas | Continuous outward | Broad structures emerging during ascent; reverse the camera direction independently of recurrence evolution. |
 | Inversion Garden | Inversion foam | Lissajous | A bounded cellular landscape; use lateral steering to inspect the circle-inversion cells. |

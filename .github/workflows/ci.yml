@@ -35,6 +35,9 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Matched family specialization experiment
         run: node scripts/benchmark-specialization.js
+      - name: Matched palette footprint experiment
+        if: always()
+        run: node scripts/experiment-palette-filter.js
       - name: Curated exploration gallery
         if: always()
         env:

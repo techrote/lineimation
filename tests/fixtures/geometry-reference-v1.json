@@ -369,7 +369,207 @@
         "trap": 0.0451027496117038,
         "energy": 0.24302616646488673
       }
+    },
+    {
+      "caseId": "vault-harmonic-1.6-0.13,0.47",
+      "mode": 6,
+      "point": [
+        0.13,
+        0.47
+      ],
+      "parameters": {
+        "power": 1.6,
+        "fold": 1.2,
+        "lacunarity": 2,
+        "iterations": 12
+      },
+      "options": {
+        "time": 37.25,
+        "logZoom": 0.37,
+        "moving": true
+      },
+      "field": {
+        "shape": 0,
+        "smoothIter": 13.96515535494072,
+        "trap": 0.778728760178364,
+        "energy": 0.2244650695582819
+      }
+    },
+    {
+      "caseId": "vault-harmonic-1.6--0.72,0.31",
+      "mode": 6,
+      "point": [
+        -0.72,
+        0.31
+      ],
+      "parameters": {
+        "power": 1.6,
+        "fold": 1.2,
+        "lacunarity": 2,
+        "iterations": 12
+      },
+      "options": {
+        "time": 37.25,
+        "logZoom": 0.37,
+        "moving": true
+      },
+      "field": {
+        "shape": 1,
+        "smoothIter": 15.314917762738785,
+        "trap": 0.0000033598766344677955,
+        "energy": 0.6132897537989916
+      }
+    },
+    {
+      "caseId": "vault-harmonic-1.6--0.8,1e-7",
+      "mode": 6,
+      "point": [
+        -0.8,
+        1e-7
+      ],
+      "parameters": {
+        "power": 1.6,
+        "fold": 1.2,
+        "lacunarity": 2,
+        "iterations": 12
+      },
+      "options": {
+        "time": 37.25,
+        "logZoom": 0.37,
+        "moving": true
+      },
+      "field": {
+        "shape": 0,
+        "smoothIter": 6.086204634170932,
+        "trap": 0.957023110042269,
+        "energy": 0.12375055673393777
+      }
+    },
+    {
+      "caseId": "vault-harmonic-1.6-0.19,-0.8",
+      "mode": 6,
+      "point": [
+        0.19,
+        -0.8
+      ],
+      "parameters": {
+        "power": 1.6,
+        "fold": 1.2,
+        "lacunarity": 2,
+        "iterations": 12
+      },
+      "options": {
+        "time": 37.25,
+        "logZoom": 0.37,
+        "moving": true
+      },
+      "field": {
+        "shape": 0,
+        "smoothIter": 15.715497777598792,
+        "trap": 0.7077416048435651,
+        "energy": 0.26451951313170874
+      }
+    },
+    {
+      "caseId": "vault-harmonic-4.4-0.13,0.47",
+      "mode": 6,
+      "point": [
+        0.13,
+        0.47
+      ],
+      "parameters": {
+        "power": 4.4,
+        "fold": 1.2,
+        "lacunarity": 2,
+        "iterations": 12
+      },
+      "options": {
+        "time": 37.25,
+        "logZoom": 0.37,
+        "moving": true
+      },
+      "field": {
+        "shape": 1,
+        "smoothIter": 15.009746713819732,
+        "trap": 0.3267483397631331,
+        "energy": 0.48075106729572087
+      }
+    },
+    {
+      "caseId": "vault-harmonic-4.4--0.72,0.31",
+      "mode": 6,
+      "point": [
+        -0.72,
+        0.31
+      ],
+      "parameters": {
+        "power": 4.4,
+        "fold": 1.2,
+        "lacunarity": 2,
+        "iterations": 12
+      },
+      "options": {
+        "time": 37.25,
+        "logZoom": 0.37,
+        "moving": true
+      },
+      "field": {
+        "shape": 1,
+        "smoothIter": 15.063344532608467,
+        "trap": 0.14623582107341737,
+        "energy": 0.5808699386733731
+      }
+    },
+    {
+      "caseId": "vault-harmonic-4.4--0.8,1e-7",
+      "mode": 6,
+      "point": [
+        -0.8,
+        1e-7
+      ],
+      "parameters": {
+        "power": 4.4,
+        "fold": 1.2,
+        "lacunarity": 2,
+        "iterations": 12
+      },
+      "options": {
+        "time": 37.25,
+        "logZoom": 0.37,
+        "moving": true
+      },
+      "field": {
+        "shape": 0,
+        "smoothIter": 14.473132642974617,
+        "trap": 0.7771283802302019,
+        "energy": 0.21793478455431192
+      }
+    },
+    {
+      "caseId": "vault-harmonic-4.4-0.19,-0.8",
+      "mode": 6,
+      "point": [
+        0.19,
+        -0.8
+      ],
+      "parameters": {
+        "power": 4.4,
+        "fold": 1.2,
+        "lacunarity": 2,
+        "iterations": 12
+      },
+      "options": {
+        "time": 37.25,
+        "logZoom": 0.37,
+        "moving": true
+      },
+      "field": {
+        "shape": 0,
+        "smoothIter": 15.986394175056516,
+        "trap": 0.7958402508898101,
+        "energy": 0.2092363032145422
+      }
     }
   ],
-  "revision": "resolved-cell-walls-2026-12-09"
+  "revision": "integer-harmonic-vault-2026-12-09"
 }

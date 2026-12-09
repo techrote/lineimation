@@ -97,7 +97,9 @@
     constructor(canvas, options = {}) {
       if (!canvas || typeof canvas.getContext !== 'function') throw new TypeError('Renderer needs a canvas.');
       this.canvas = canvas; this.options = options; this.quality = normalizeQuality(options.quality);
-      this.specializeFamilies = Boolean(options.specializeFamilies);
+      // Pixel-equivalent family compilation removes unused geometric branches.
+      // The explicit false option and setSpecialization(false) retain a generic reference.
+      this.specializeFamilies = options.specializeFamilies !== false;
       this.gl = options.gl || canvas.getContext('webgl2', {
         alpha:false, antialias:false, preserveDrawingBuffer:true, powerPreference:'high-performance'
       });
@@ -360,7 +362,8 @@
         width:this.canvas.width,height:this.canvas.height,scale:{...this.scale},frameCount:this.frameCount,
         achievedFPS:cadence.mean>0?1000/cadence.mean:null,frameIntervals:cadence,cpuSubmission:this.cpuTimes.summary(),
         gpuDraw:this.gpuTimes.summary(),submitAndFinishCall:this.completionTimes.summary(),
-        timingNotes:{submitAndFinishCall:'CPU wall time through gl.finish(); not proof of backend GPU completion. Qualification uses explicit pixel readback.'},
+        timingNotes:{submitAndFinishCall:'CPU wall time through gl.finish(); not proof of backend GPU completion. Qualification uses explicit pixel readback.',
+          frameIntervals:'RAF timestamps at draw submission; achievedFPS describes submitted draws, not GPU completion or physical presentation.'},
         compileHistory:this.compileHistory.map(entry=>({...entry})),shaderErrors:this.shaderErrors.map(entry=>({...entry})),
         contextLosses:this.contextLosses,contextRestores:this.contextRestores,lost:this.lost,inputCorrections:this.inputCorrections,
         timerDisjoints:this.disjointCount,

@@ -78,6 +78,24 @@ test('quality normalization is bounded, explicit and rejects unsupported modes',
   assert.deepEqual(Renderer.normalizeQuality(null),Renderer.normalizeQuality());
 });
 
+test('production family specialization retains an explicit generic compilation option', () => {
+  const state=new Explorer.ExplorerState(0);
+  const production=new Renderer.Renderer(fakeCanvas().canvas);
+  production.render(state,{},0);
+  assert.equal(production.diagnostics().specialized,true);
+  assert.match(production.diagnostics().compileHistory[0].key,/family0$/);
+  production.setSpecialization(false);production.render(state,{},0);
+  assert.equal(production.diagnostics().specialized,false);
+  production.dispose();
+  const generic=new Renderer.Renderer(fakeCanvas().canvas,{specializeFamilies:false});
+  generic.render(state,{},0);
+  assert.equal(generic.diagnostics().specialized,false);
+  assert.ok(!generic.diagnostics().compileHistory[0].key.includes('family'));
+  generic.setQuality({mode:'reference'});generic.setSpecialization(true);generic.render(state,{},0);
+  assert.equal(generic.diagnostics().specialized,false,'the original reference remains its original uniform family selector');
+  generic.dispose();
+});
+
 test('original shader literals remain byte-identical to the resolved main source', () => {
   // Extracted independently from fe5c44c0acca8bd400584eb1e151eeb30512a822:src/app.js.
   const digest = source => crypto.createHash('sha256').update(source).digest('hex');

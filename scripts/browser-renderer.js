@@ -136,10 +136,11 @@ async function qualify() {
           dispose() { gl.deleteProgram(program); gl.deleteTexture(image); gl.getExtension('WEBGL_lose_context')?.loseContext(); }
         };
       }
-      async function benchmark({ mode, rendererMode, material, frames, scheduling }) {
+      async function benchmark({ mode, rendererMode, material, frames, scheduling, specialized = true }) {
         const gl = renderer.gl, fixture = fixtures[mode], probe = new Uint8Array(4);
         const durations = [], completedAt = [], rafTimestamps = [], pixelSamples = [], errors = [];
         let checksum = 2166136261, opaqueReadbacks = 0, successfulDraws = 0;
+        renderer.setSpecialization(specialized);
         renderer.setQuality({ mode: rendererMode, samples: 1, material, resolutionScale: 1 });
         // A browser may return from finish() before its rendering backend has
         // completed the draw. Reading pixels demands an actual rendered result.
@@ -241,14 +242,14 @@ async function qualify() {
       return { pass: comparisons.every(item => item.meanAbsoluteError <= 0.05 && item.maxChannelError <= 4), comparisons };
     }));
 
-    for (const mode of [0, 2, 6, 7, 8, 9]) {
+    for (const mode of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]) {
       await check('family-' + mode + '-specialization-equivalence', async () => page.evaluate(mode => {
         const q = qualification;
         q.renderer.setQuality({ mode: 'stable', samples: 1, material: 'luminous' });
         q.renderer.setSpecialization(false); const generic = q.frame(mode, 7.5);
         q.renderer.setSpecialization(true); const specialized = q.frame(mode, 7.5);
         const comparison = q.difference(generic, specialized);
-        q.renderer.setSpecialization(false);
+        q.renderer.setSpecialization(true);
         return { pass: comparison.meanAbsoluteError <= 0.25 && comparison.fractionOver4 <= 0.005, comparison };
       }, mode));
     }
@@ -453,18 +454,21 @@ async function qualify() {
         fixture.pose = { x: 0, y: 0, logZoom: 0 };
         q.renderer.setQuality({ mode: 'reference', material: 'legacy', samples: 1 });
         const reference = q.frame(0, 2);
+        q.renderer.setSpecialization(true);
         q.renderer.setQuality({ mode: 'stable', material: 'legacy', samples: 1 });
         const candidate = q.frame(0, 2);
         return { comparison: q.difference(reference, candidate), configuration: fixture.state.snapshot(), pose: fixture.pose,
-          note: 'Matched scene, 1920×1080 and one sample; zero contours/grain/texture remove intentional material differences. This comparison covers the renderer, not the entire application.' };
+          specializedCandidate: true,
+          note: 'Matched scene, 1920×1080 and one sample; zero contours/grain/texture remove intentional material differences. Candidate uses production family specialization. This comparison covers the renderer, not the entire application.' };
       });
       for (const setup of [
-        { mode: 0, rendererMode: 'reference', material: 'legacy', role: 'matched-reference' },
-        { mode: 0, rendererMode: 'stable', material: 'legacy', role: 'matched-candidate' },
-        { mode: 6, rendererMode: 'stable', material: 'luminous', role: 'new-family' },
-        { mode: 8, rendererMode: 'stable', material: 'luminous', role: 'new-family' }
+        { mode: 0, rendererMode: 'reference', material: 'legacy', role: 'matched-reference', specialized: false },
+        { mode: 0, rendererMode: 'stable', material: 'legacy', role: 'matched-candidate', specialized: true },
+        { mode: 0, rendererMode: 'stable', material: 'legacy', role: 'matched-generic-baseline', specialized: false, frames: Math.min(32, benchmarkFrames) },
+        { mode: 6, rendererMode: 'stable', material: 'luminous', role: 'new-family', specialized: true },
+        { mode: 8, rendererMode: 'stable', material: 'luminous', role: 'new-family', specialized: true }
       ]) {
-        const samples = await page.evaluate(options => qualification.benchmark(options), { ...setup, frames: benchmarkFrames, scheduling: 'serial' });
+        const samples = await page.evaluate(options => qualification.benchmark(options), { ...setup, frames: setup.frames || benchmarkFrames, scheduling: 'serial' });
         report.benchmarks.push({ ...setup, width: 1920, height: 1080, quality: { mode: setup.rendererMode, samples: 1, resolutionScale: 1, material: setup.material },
           completedSubmitAndReadbackMs: percentiles(samples.durations), completedFrameIntervalsMs: percentiles(samples.completedIntervals), ...samples,
           interpretation: 'Completion requires one opaque RGBA pixel readback per draw. Wall time includes CPU submission, finish call and synchronous readback; only gpuDraw can represent GPU timer results. Serial throughput includes event-loop yields and is not RAF or physical display FPS.' });

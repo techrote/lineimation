@@ -74,6 +74,36 @@ test('angular seams and unresolved centers remain finite and continuous', () => 
   }
 });
 
+test('vault harmonic organization changes continuously with Power and stays periodic', () => {
+  const points = [[0.13, 0.47], [-0.72, 0.31], [0.19, -0.8], [-0.8, 0]];
+  for (const power of [2, 3, 4, 5, 6, 7]) for (const point of points) {
+    const a = Reference.sample(6, point, { power: power - 1e-6 }, { time: 37, logZoom: 0.37 });
+    const b = Reference.sample(6, point, { power: power + 1e-6 }, { time: 37, logZoom: 0.37 });
+    assert.ok(distance(a, b) < 0.0001, 'continuous integer-order handoff at Power ' + power);
+  }
+  for (const power of [1.2, 1.6, 2.4, 4.4, 6.5, 7, 12]) {
+    const a = Reference.sample(6, [-0.8, -1e-9], { power }, { moving: false, logZoom: 0.37 });
+    const b = Reference.sample(6, [-0.8, 1e-9], { power }, { moving: false, logZoom: 0.37 });
+    assert.ok(distance(a, b) < 0.001, 'integer harmonic angular seam at Power ' + power);
+    for (const lacunarity of [1.15, 2.7, 4.5]) {
+      const period = Math.log2(lacunarity), params = { power, lacunarity };
+      const a = Reference.sample(6, [0.37, -0.81], params, { time: 19, logZoom: 0.37 * period });
+      const b = Reference.sample(6, [0.37, -0.81], params, { time: 19, logZoom: 7.37 * period });
+      assert.ok(distance(a, b) < 1e-8, 'blended harmonics retain logarithmic period');
+    }
+  }
+  let signalChange = 0, count = 0;
+  for (let y = -8; y <= 8; y++) for (let x = -12; x <= 12; x++) {
+    const point = [x * 0.13 + 0.003, y * 0.13 + 0.007];
+    const a = Reference.sample(6, point, { power: 1.6 }, { moving: false });
+    const b = Reference.sample(6, point, { power: 4.4 }, { moving: false });
+    signalChange += Math.abs(a.smoothIter - b.smoothIter); count++;
+  }
+  // Before harmonic blending, Power changed the rib width but this entire
+  // coffer/orbit signal was identical. It must now reorganize the recurrence.
+  assert.ok(signalChange / count > 1, 'Power changes coffer organization, not only rib width');
+});
+
 test('static masks stay exactly fixed while the interiors really evolve', () => {
   for (const mode of [6, 7, 8, 9]) {
     let movingChange = 0, occupied = 0, unoccupied = 0;

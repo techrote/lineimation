@@ -42,6 +42,10 @@ Every supported parameter is checked against its declared range before WebGL sub
 
 Stable complex powers define `0^p = 0` before computing an angle; all supported powers are positive. This avoids relying on `atan(0,0)`, which the [GLSL ES specification](https://registry.khronos.org/OpenGL/specs/es/3.2/GLSL_ES_Specification_3.20.html#angle-and-trigonometry-functions) leaves undefined. Real-browser fixtures exercise the exact origin for all four escape families at powers 1.2, 2, 2.01 and 12. Reference retains the original expression for comparison.
 
+The source-`e807278cf0d2` Firefox/Mesa run exposed a separate extreme-input defect in recursive bloom: its all-maximum parameter case produced a nonfinite energy, while the other thirteen tested family/corner pairs remained finite. The [retained Firefox artifact](https://github.com/techrote/lineimation/actions/runs/48197750769/artifacts/16234809606) records that failure. Stable now bounds bloom's negative exponential arguments to −80, preserving a tail no larger than approximately 1.81×10⁻³⁵; original Reference expressions remain unchanged.
+
+`python3 scripts/probe-bloom-tail.py` reproduces this case using the complete assembled shader in a native surfaceless GLES context, requiring local Mesa EGL/GLES libraries and development Node. On Mesa 25.0.7 / llvmpipe LLVM 19.1.7, the unbounded recurrence returned the nonfinite diagnostic, bounding its energy exponential cleared it, and bounding only the silhouette exponential did not. Both fixed generic and fixed specialized paths returned finite fields with no GL error. Its JSON retains exact inputs, shader hashes and an unsafe negative control. Native GLES is separate evidence; the unchanged Firefox browser extreme-input test remains the cross-browser gate.
+
 ## Locks and diagnostic views
 
 Static boundary and evolved interior fields remain independent. Camera locking belongs to navigation. Debug outputs allow pixel comparisons:
@@ -62,13 +66,15 @@ One detail texture is reused. Same-size pixel uploads reuse storage. One copy of
 
 Program residency is bounded to four. Temporary shader handles are detached/deleted after linking and on partial failure. Histories are bounded to 600 samples per metric, 32 compilation entries and 16 shader errors. At most six timing queries exist in flight or in the reusable pool. Disposing releases programs, texture, queries and event listeners.
 
-Optional family specialization changes only the family selector from a uniform to a compile-time constant. Geometry, material and sample expressions remain identical. It is disabled by default pending actual pixel/compilation comparisons. Uncached families require a new compilation; the generic path remains available and diagnostics reports whether specialization is active.
+Family specialization changes only the family selector from a uniform to a compile-time constant. Geometry, material and sample expressions remain identical. It is enabled by default following the actual source-`e807278cf0d2` study: all ten tested families produced byte-identical pixels, and completed median draw/readback wall time fell from 247.6 to 137.5 ms (bloom), 189.6 to 100.8 ms (vault), and 189.5 to 100.7 ms (filament) at 640×360 on that hosted Chromium/SwiftShader runner. These are within-run comparisons with unchanged quality; cross-run absolute speed is not comparable. The [source-matched experiment artifact](https://github.com/techrote/lineimation/actions/runs/48197750769/artifacts/16232789761) retains full settings, samples, CPU/GPU timings and source hashes.
+
+Uncached families require a new compilation. Constructor option `{ specializeFamilies: false }` and `setSpecialization(false)` retain the explicit generic path. Reference always uses the original uniform family selector. The main browser harness compares all ten generic/specialized outputs and measures both the production candidate and a separately labelled generic baseline. Program residency remains bounded to four.
 
 Context loss suspends submission. Restoration rebuilds programs lazily and uploads the retained material. Navigation, simulation, profiles and expedition state remain owned by the application and do not reset.
 
 ## Timing semantics
 
-- **Frame intervals / achieved FPS:** timestamps explicitly supplied for rendered frames; not a requested frame cap.
+- **RAF submission cadence:** timestamps explicitly supplied at draw submission. The compatibility field `achievedFPS` describes submitted draws per second; it does not establish GPU completion or physical presentation. The ordinary instrument labels it “RAF draws/s”.
 - **CPU submission wall time:** parameter preparation, driver calls and submission; may include driver blocking. It is not CPU utilization or GPU duration.
 - **GPU draw time:** `EXT_disjoint_timer_query_webgl2` when supported, collected only after availability. Disjoints discard all outstanding queries, including unavailable results. Unsupported timing remains absent.
 - **Submission plus finish-call wall time:** `submitAndFinishCall` records the CPU interval through `gl.finish()`. The first hosted Chromium/SwiftShader run returned implausibly small values without available GPU timer results. This metric is not evidence that the rendering backend completed its work.
@@ -103,7 +109,7 @@ Playwright and browser binaries are development/CI dependencies only. Software b
 ```js
 const renderer = new LineimationRenderer.Renderer(canvas, {
   quality: { mode: 'stable', material: 'luminous', samples: 1, resolutionScale: 1 },
-  specializeFamilies: false,
+  specializeFamilies: true, // Default; false retains the generic comparison path.
   onContextLost() {},
   onContextRestored() {},
   onError(error) {}

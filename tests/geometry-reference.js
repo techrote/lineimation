@@ -52,10 +52,14 @@ function chart(point, p, phases, moving, architecture, logZoom, resolutionY) {
 function vault(point, p, ph, moving, logZoom, resolutionY) {
   const [angle, depth, resolved] = chart(point, p, ph, moving, 1, logZoom, resolutionY);
   const angular = angle + 0.14 * p.parameterOrbit * Math.sin(depth + ph[2]);
-  const ribs = Math.min(Math.abs(Math.sin(4 * angular)), Math.abs(Math.sin(depth * 0.5)));
+  const order = clamp(p.power + 2, 3, 9), lowerOrder = Math.floor(order);
+  const fraction = order - lowerOrder, blend = fraction * fraction * (3 - 2 * fraction);
+  const sine = (1 - blend) * Math.sin(lowerOrder * angular) + blend * Math.sin((lowerOrder + 1) * angular);
+  const cosine = (1 - blend) * Math.cos(2 * lowerOrder * angular) + blend * Math.cos(2 * (lowerOrder + 1) * angular);
+  const ribs = Math.min(Math.abs(sine), Math.abs(Math.sin(depth * 0.5)));
   const rib = ridge(ribs, 0.035 + 0.008 * p.power);
   const buttress = ridge(ribs, 0.22 + 0.014 * p.power);
-  let q = [Math.cos(8 * angular), Math.cos(depth)], tracery = 0, coffers = 0, weight = 0.48, orbit = 0;
+  let q = [cosine, Math.cos(depth)], tracery = 0, coffers = 0, weight = 0.48, orbit = 0;
   for (let i = 0; i < Math.min(p.iterations, 12); i++) {
     q = [Math.abs(q[0]) - 0.48 - 0.035 * Math.sin(ph[1] + i), Math.abs(q[1]) - 0.43];
     q = rot(q, 0.31 + p.fold * 0.17 + 0.045 * Math.sin(ph[2] + i));
@@ -68,7 +72,7 @@ function vault(point, p, ph, moving, logZoom, resolutionY) {
   }
   const score = 0.4 * (1 - resolved) + clamp(0.7 * buttress + 0.72 * coffers + 0.12 * tracery, 0, 1) * resolved;
   const energy = 0.3 * (1 - resolved) + (0.1 + 0.38 * coffers + 0.3 * buttress + 0.3 * tracery + 0.14 * rib) * resolved;
-  const signal = 15 * (1 - resolved) + (10 + 5 * Math.cos(depth) + 5 * orbit + 5 * coffers + 3 * Math.cos(8 * angular)) * resolved;
+  const signal = 15 * (1 - resolved) + (10 + 5 * Math.cos(depth) + 5 * orbit + 5 * coffers + 3 * cosine) * resolved;
   return { shape: mask(score, p), smoothIter: signal, trap: 1 - score, energy };
 }
 function foam(point, p, ph, moving) {

@@ -119,12 +119,21 @@ Field recursiveVault(vec2 p, float moving) {
   vec4 ph = uGeometryPhases * moving;
   float angle = chart.x, depth = chart.y;
   float angular = angle + 0.14 * uParameterOrbit * sin(depth + ph.z);
-  float ribs = min(abs(sin(4.0 * angular)), abs(sin(depth * 0.5)));
+  // Blend only integer angular harmonics. A fractional harmonic would open
+  // the atan branch cut; smoothstep gives C1 handoffs as Power crosses orders.
+  float order = clamp(uPower + 2.0, 3.0, 9.0);
+  float lowerOrder = floor(order);
+  float harmonicBlend = smoothstep(0.0, 1.0, fract(order));
+  vec2 angularBands = mix(
+    vec2(sin(lowerOrder * angular), cos(2.0 * lowerOrder * angular)),
+    vec2(sin((lowerOrder + 1.0) * angular), cos(2.0 * (lowerOrder + 1.0) * angular)),
+    harmonicBlend);
+  float ribs = min(abs(angularBands.x), abs(sin(depth * 0.5)));
   float rib = expeditionRidge(ribs, 0.035 + 0.008 * uPower);
   // A broad structural body and a narrow bevel share the same boundary
   // coordinate. Their combination keeps resolved surfaces between the veins.
   float buttress = expeditionRidge(ribs, 0.22 + 0.014 * uPower);
-  vec2 q = vec2(cos(8.0 * angular), cos(depth));
+  vec2 q = vec2(angularBands.y, cos(depth));
   float tracery = 0.0, coffers = 0.0, weight = 0.48, orbit = 0.0;
   int count = min(uIterations, 12);
   for (int i = 0; i < 12; ++i) {
@@ -143,7 +152,7 @@ Field recursiveVault(vec2 p, float moving) {
   }
   float score = clamp(0.7 * buttress + 0.72 * coffers + 0.12 * tracery, 0.0, 1.0);
   float energy = 0.1 + 0.38 * coffers + 0.3 * buttress + 0.3 * tracery + 0.14 * rib;
-  float signal = 10.0 + 5.0 * cos(depth) + 5.0 * orbit + 5.0 * coffers + 3.0 * cos(8.0 * angular);
+  float signal = 10.0 + 5.0 * cos(depth) + 5.0 * orbit + 5.0 * coffers + 3.0 * angularBands.y;
   score = mix(0.4, score, chart.z);
   energy = mix(0.3, energy, chart.z);
   signal = mix(15.0, signal, chart.z);

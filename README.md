@@ -31,7 +31,7 @@ Every original expert slider has a synchronized exact numeric entry. Enter or bl
 | Inversion foam | Nested planar circle inversion with bounded useful depth. |
 | Crystal fold | A planar box/sphere-fold distance approximation, not an exact three-dimensional surface. |
 
-Stable finite-depth families clamp their rendered depth to ±14 octaves. The stored camera depth remains independent; the live readout explicitly reports when the render limit is reached. The guard does not guarantee distinguishable pixels at every center. Periodic families report their scale period. The original six-family shader is preserved byte-for-byte as an explicit **Reference** mode, including its historical modulo seams and animated grain.
+Stable finite-depth families clamp their rendered depth to ±14 octaves. The stored camera depth remains independent; the live readout explicitly reports when the render limit is reached. The guard does not guarantee distinguishable pixels at every center. Periodic families report their scale period. The original six-family shader literal is retained byte-for-byte. **Reference** uses its expressions with diagnostic outputs and nonfinite-result guards; its historical modulo seams and animated grain remain. Browser qualification separately compiles the unchanged literal and compares representative pixels.
 
 ## Optional expeditions
 

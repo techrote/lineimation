@@ -35,7 +35,7 @@ camera pose. The gallery player does not require network access.
 4. Choose **Long Quiet Flight** and watch small details for at least thirty
    seconds. Its ordinary camera advances at 0.008 octaves per second. At this
    speed, apparent steps or shimmer are more revealing than a fast fly-through.
-5. Visit **Inversion Garden**, **Mineral Cathedral**, **Tricorn Estuary** and
+5. Visit **Inversion Garden**, **Mineral Cathedral**, **Tricorn Feather Coast** and
    **Julia Glasshouse**. Their finite-depth limits are explicit. **FRAME FAMILY**
    is useful after switching from a very long periodic flight; it is a deliberate
    framing action, not an automatic reset.

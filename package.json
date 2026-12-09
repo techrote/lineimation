@@ -8,7 +8,8 @@
     "test": "npm run check && node --test tests/*.test.js",
     "test:browser": "node scripts/browser-renderer.js",
     "capture:navigation": "node scripts/capture-navigation.js",
-    "profiles": "node scripts/export-profiles.js"
+    "profiles": "node scripts/export-profiles.js",
+    "capture:replay": "node scripts/capture-flight-replay.js"
   },
   "engines": {
     "node": ">=18"

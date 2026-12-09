@@ -1,0 +1,444 @@
+{
+  "schema": 1,
+  "decision": "Rejected: keep production Luminous unchanged; retain explicit four spatial samples.",
+  "sourceCommit": "f0f90a0e15fc71092c271de714f98f629fe34e75",
+  "reportSha256": "4a40791f532c1b6424a52fccdeeab889340bf1306a0598f6cc9d0403d84a6b2f",
+  "artifact": {
+    "runId": 48201989719,
+    "artifactId": 16236991902,
+    "zipSha256": "5cdaa05f2765534cdac93edcc7de0f7d59019f81f61d18e435757b35c34e66ac",
+    "reportPath": "experiments/palette-filter-results.json",
+    "url": "https://github.com/techrote/lineimation/actions/runs/48201989719/artifacts/16236991902"
+  },
+  "browser": {
+    "kind": "chromium",
+    "version": "151.0.7922.34",
+    "playwright": "1.62.1",
+    "softwareRequested": true
+  },
+  "device": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "Google Inc. (Google)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "shadingLanguage": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+    "fragmentHighp": 23,
+    "gpuTimer": true
+  },
+  "runtimeSourceHashes": {
+    "src/curves.js": "fa125c475e2505b5278d307422911e43144da9443883fa11930d242b10319859",
+    "src/core.js": "3a557dd7de9d414419f636b06d4df79bd3fd8302e88f36679d79257acc81e01a",
+    "src/geometry.js": "1b0dc3d38ecc4f1517eb195ab0900ad826ad49d19316c8379fca5ab93cd7ebb2",
+    "src/collection.js": "82913b2a197c6d6f1f420969ef2d4953aeee7de35c38856cc3816b58c06a4d2a",
+    "src/explorer-core.js": "0e72cd70f140ff327f50388d18289e1a279e1967307fc168ce562fd851a3de4b",
+    "src/navigation.js": "56fa8c78c6cc7f216f2c0dfcc097431701f55e328ca7ce2217e84b5679c99d87",
+    "src/shaders.js": "3f31597004573c76e2cb37ed00a7cc5fe69611a9f2948ae4ecf888fc82fe2935",
+    "src/render-pipeline.js": "59f7a04c7533863284829370c3e2e7374a005459a3b3a08fdb7d66a2457a7044",
+    "src/session.js": "eb59e059447a48e9b961c11f6370a8835b7dfee96c92cc96674151c5082fd3fa"
+  },
+  "patch": {
+    "anchor": "return a + b * cos(TAU * (c * x + d) + uPaletteTime);",
+    "replacement": "// Gaussian approximation to a pixel box footprint, variance = |gradient|^2/12.\n  // Each cosine harmonic is averaged analytically; resolved bands keep contrast.\n  vec2 paletteGradient = vec2(dFdx(x), dFdy(x));\n  vec3 paletteOmega = TAU * c;\n  vec3 paletteAttenuation = exp(-min(vec3(80.0), paletteOmega * paletteOmega * dot(paletteGradient, paletteGradient) / 24.0));\n  return a + b * paletteAttenuation * cos(TAU * (c * x + d) + uPaletteTime);",
+    "sha256": "9e21ef39effb5b69707f5e555f5832ea3c1d0aeabb4eeb8c7bba3000f5c14b68"
+  },
+  "compatibility": {
+    "pass": true,
+    "cases": [
+      {
+        "mode": "reference",
+        "samples": 1,
+        "unchanged": true
+      },
+      {
+        "mode": "reference",
+        "samples": 2,
+        "unchanged": true
+      },
+      {
+        "mode": "reference",
+        "samples": 4,
+        "unchanged": true
+      },
+      {
+        "mode": "stable",
+        "samples": 1,
+        "unchanged": true
+      },
+      {
+        "mode": "stable",
+        "samples": 2,
+        "unchanged": true
+      },
+      {
+        "mode": "stable",
+        "samples": 4,
+        "unchanged": true
+      }
+    ]
+  },
+  "comparisonUnits": "Mean absolute RGB channel difference on 0-255 encoded output. Alpha excluded. Four-sample output is finite quadrature, not exact integration.",
+  "stills": [
+    {
+      "preset": "mineral-cathedral-v1",
+      "width": 1280,
+      "height": 720,
+      "worldTime": 12,
+      "pose": {
+        "x": 0.1732847772887527,
+        "y": 0.123542238957778,
+        "logZoom": -0.7
+      },
+      "referenceComparison": {
+        "unfiltered1xTo4x": {
+          "meanAbsoluteError": 1.3554372829861112,
+          "maxChannelError": 125,
+          "changedPixels": 254431
+        },
+        "filtered1xTo4x": {
+          "meanAbsoluteError": 1.3484892216435185,
+          "maxChannelError": 114,
+          "changedPixels": 254022
+        },
+        "filteredToUnfiltered1x": {
+          "meanAbsoluteError": 0.08490162037037037,
+          "maxChannelError": 27,
+          "changedPixels": 103170
+        }
+      },
+      "relativeMaeReduction": 0.005126066273819618,
+      "variants": [
+        {
+          "variant": "unfiltered-1x",
+          "quality": {
+            "mode": "stable",
+            "samples": 1,
+            "resolutionScale": 1,
+            "material": "luminous"
+          },
+          "specialized": true,
+          "statistics": {
+            "mean": 43.91735243055555,
+            "variance": 3825.9503901547278,
+            "meanEncodedLuminance": 0.1642939931178172,
+            "meanHorizontalChannelGradient": 2.8929270552804565,
+            "checksum": "800139eb"
+          },
+          "maskDifference": null,
+          "glError": 0,
+          "image": "palette-mineral-cathedral-v1-unfiltered-1x.png"
+        },
+        {
+          "variant": "filtered-1x",
+          "quality": {
+            "mode": "stable",
+            "samples": 1,
+            "resolutionScale": 1,
+            "material": "luminous"
+          },
+          "specialized": true,
+          "statistics": {
+            "mean": 43.91680700231481,
+            "variance": 3816.7809926982845,
+            "meanEncodedLuminance": 0.16429396449751535,
+            "meanHorizontalChannelGradient": 2.8779985810673847,
+            "checksum": "41f7269"
+          },
+          "maskDifference": {
+            "meanAbsoluteError": 0,
+            "maxChannelError": 0,
+            "changedPixels": 0
+          },
+          "glError": 0,
+          "image": "palette-mineral-cathedral-v1-filtered-1x.png"
+        },
+        {
+          "variant": "unfiltered-4x",
+          "quality": {
+            "mode": "stable",
+            "samples": 4,
+            "resolutionScale": 1,
+            "material": "luminous"
+          },
+          "specialized": true,
+          "statistics": {
+            "mean": 43.918548538773145,
+            "variance": 3800.433544695922,
+            "meanEncodedLuminance": 0.1642964246307952,
+            "meanHorizontalChannelGradient": 2.2103676193785655,
+            "checksum": "930eef40"
+          },
+          "maskDifference": null,
+          "glError": 0,
+          "image": "palette-mineral-cathedral-v1-unfiltered-4x.png"
+        }
+      ]
+    },
+    {
+      "preset": "vault-of-tides-v1",
+      "width": 1280,
+      "height": 720,
+      "worldTime": 12,
+      "pose": {
+        "x": 0,
+        "y": 0,
+        "logZoom": 1.2058333333333333
+      },
+      "referenceComparison": {
+        "unfiltered1xTo4x": {
+          "meanAbsoluteError": 3.985075954861111,
+          "maxChannelError": 114,
+          "changedPixels": 760345
+        },
+        "filtered1xTo4x": {
+          "meanAbsoluteError": 3.9849960214120372,
+          "maxChannelError": 114,
+          "changedPixels": 760307
+        },
+        "filteredToUnfiltered1x": {
+          "meanAbsoluteError": 0.015777994791666666,
+          "maxChannelError": 10,
+          "changedPixels": 40891
+        }
+      },
+      "relativeMaeReduction": 2.0058199637684737e-05,
+      "variants": [
+        {
+          "variant": "unfiltered-1x",
+          "quality": {
+            "mode": "stable",
+            "samples": 1,
+            "resolutionScale": 1,
+            "material": "luminous"
+          },
+          "specialized": true,
+          "statistics": {
+            "mean": 70.8434617332176,
+            "variance": 2386.600914246148,
+            "meanEncodedLuminance": 0.26661600971488153,
+            "meanHorizontalChannelGradient": 9.444610951843165,
+            "checksum": "4cd15558"
+          },
+          "maskDifference": null,
+          "glError": 0,
+          "image": "palette-vault-of-tides-v1-unfiltered-1x.png"
+        },
+        {
+          "variant": "filtered-1x",
+          "quality": {
+            "mode": "stable",
+            "samples": 1,
+            "resolutionScale": 1,
+            "material": "luminous"
+          },
+          "specialized": true,
+          "statistics": {
+            "mean": 70.83264105902778,
+            "variance": 2385.2960491445992,
+            "meanEncodedLuminance": 0.2665674999483995,
+            "meanHorizontalChannelGradient": 9.442965424376682,
+            "checksum": "215ae929"
+          },
+          "maskDifference": {
+            "meanAbsoluteError": 0,
+            "maxChannelError": 0,
+            "changedPixels": 0
+          },
+          "glError": 0,
+          "image": "palette-vault-of-tides-v1-filtered-1x.png"
+        },
+        {
+          "variant": "unfiltered-4x",
+          "quality": {
+            "mode": "stable",
+            "samples": 4,
+            "resolutionScale": 1,
+            "material": "luminous"
+          },
+          "specialized": true,
+          "statistics": {
+            "mean": 70.84327582465278,
+            "variance": 2298.8286041271904,
+            "meanEncodedLuminance": 0.2666199998055083,
+            "meanHorizontalChannelGradient": 7.889513291634089,
+            "checksum": "b4445294"
+          },
+          "maskDifference": null,
+          "glError": 0,
+          "image": "palette-vault-of-tides-v1-unfiltered-4x.png"
+        }
+      ]
+    },
+    {
+      "preset": "filament-canopy-v1",
+      "width": 1280,
+      "height": 720,
+      "worldTime": 12,
+      "pose": {
+        "x": 0.0611813742234494,
+        "y": 0.0713218322425656,
+        "logZoom": 0.9691666666666667
+      },
+      "referenceComparison": {
+        "unfiltered1xTo4x": {
+          "meanAbsoluteError": 0.5292151331018519,
+          "maxChannelError": 118,
+          "changedPixels": 313436
+        },
+        "filtered1xTo4x": {
+          "meanAbsoluteError": 0.5286089409722222,
+          "maxChannelError": 118,
+          "changedPixels": 312435
+        },
+        "filteredToUnfiltered1x": {
+          "meanAbsoluteError": 0.006029369212962963,
+          "maxChannelError": 8,
+          "changedPixels": 14556
+        }
+      },
+      "relativeMaeReduction": 0.0011454550176533962,
+      "variants": [
+        {
+          "variant": "unfiltered-1x",
+          "quality": {
+            "mode": "stable",
+            "samples": 1,
+            "resolutionScale": 1,
+            "material": "luminous"
+          },
+          "specialized": true,
+          "statistics": {
+            "mean": 39.41213179976852,
+            "variance": 1563.6568936180458,
+            "meanEncodedLuminance": 0.1296216025321765,
+            "meanHorizontalChannelGradient": 3.9295308111082154,
+            "checksum": "60beb4bb"
+          },
+          "maskDifference": null,
+          "glError": 0,
+          "image": "palette-filament-canopy-v1-unfiltered-1x.png"
+        },
+        {
+          "variant": "filtered-1x",
+          "quality": {
+            "mode": "stable",
+            "samples": 1,
+            "resolutionScale": 1,
+            "material": "luminous"
+          },
+          "specialized": true,
+          "statistics": {
+            "mean": 39.416153790509256,
+            "variance": 1563.4413545064415,
+            "meanEncodedLuminance": 0.12964371069019687,
+            "meanHorizontalChannelGradient": 3.92911852431008,
+            "checksum": "a01bb0ed"
+          },
+          "maskDifference": {
+            "meanAbsoluteError": 0,
+            "maxChannelError": 0,
+            "changedPixels": 0
+          },
+          "glError": 0,
+          "image": "palette-filament-canopy-v1-filtered-1x.png"
+        },
+        {
+          "variant": "unfiltered-4x",
+          "quality": {
+            "mode": "stable",
+            "samples": 4,
+            "resolutionScale": 1,
+            "material": "luminous"
+          },
+          "specialized": true,
+          "statistics": {
+            "mean": 39.410376157407406,
+            "variance": 1547.676188486978,
+            "meanEncodedLuminance": 0.12961808979557926,
+            "meanHorizontalChannelGradient": 3.7320559320070656,
+            "checksum": "2793367d"
+          },
+          "maskDifference": null,
+          "glError": 0,
+          "image": "palette-filament-canopy-v1-unfiltered-4x.png"
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    {
+      "preset": "mineral-cathedral-v1",
+      "variant": "unfiltered-1x",
+      "width": 640,
+      "height": 360,
+      "motion": "Camera-only inward travel at 0.012 octaves/second; world held at 12 seconds.",
+      "frameCount": 24,
+      "adjacentImageError": {
+        "count": 23,
+        "p50": 0.6832045717592593,
+        "p95": 0.6868272569444445,
+        "p99": 0.6885243055555555,
+        "min": 0.6749016203703704,
+        "max": 0.6928370949074074,
+        "mean": 0.6828277224235105
+      },
+      "completedFullReadbackMs": {
+        "count": 24,
+        "p50": 62.300000000046566,
+        "p95": 64.09999999997672,
+        "p99": 64.29999999993015,
+        "min": 60.5,
+        "max": 140,
+        "mean": 65.42916666666376
+      },
+      "glErrors": [],
+      "savedImages": [
+        "palette-motion-unfiltered-1x-00.png",
+        "palette-motion-unfiltered-1x-06.png",
+        "palette-motion-unfiltered-1x-12.png",
+        "palette-motion-unfiltered-1x-18.png",
+        "palette-motion-unfiltered-1x-23.png"
+      ]
+    },
+    {
+      "preset": "mineral-cathedral-v1",
+      "variant": "filtered-1x",
+      "width": 640,
+      "height": 360,
+      "motion": "Camera-only inward travel at 0.012 octaves/second; world held at 12 seconds.",
+      "frameCount": 24,
+      "adjacentImageError": {
+        "count": 23,
+        "p50": 0.6873871527777777,
+        "p95": 0.6914091435185186,
+        "p99": 0.6924059606481482,
+        "min": 0.6790393518518518,
+        "max": 0.6973828125,
+        "mean": 0.686842101952496
+      },
+      "completedFullReadbackMs": {
+        "count": 24,
+        "p50": 62.29999999993015,
+        "p95": 64.40000000002328,
+        "p99": 65.20000000006985,
+        "min": 61.40000000002328,
+        "max": 141.89999999990687,
+        "mean": 65.92083333333237
+      },
+      "glErrors": [],
+      "savedImages": [
+        "palette-motion-filtered-1x-00.png",
+        "palette-motion-filtered-1x-06.png",
+        "palette-motion-filtered-1x-12.png",
+        "palette-motion-filtered-1x-18.png",
+        "palette-motion-filtered-1x-23.png"
+      ]
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "caveats": [
+    "Adjacent-frame image difference is change, not error against a temporal ground truth.",
+    "Timing includes full-frame readback and first-frame work; it is not display FPS or pure GPU time.",
+    "Only one-sample variants were sequenced in this source. The following harness revision adds an unchanged four-sample sequence.",
+    "Hosted software browser measurements do not qualify physical owner GPU performance."
+  ]
+}

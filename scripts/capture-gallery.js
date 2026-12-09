@@ -46,15 +46,20 @@ function sourceManifest(root) {
 }
 
 function imageCard(frame, options = {}) {
-  const title = options.sequence ? 't = ' + frame.time + ' s' : frame.name;
+  const title = options.quality ? frame.quality.samples + ' spatial samples' : options.sequence ? 't = ' + frame.time + ' s' : frame.name;
   return `<article class="card"><a class="image-link" href="${escaped(frame.image)}"><img src="${escaped(frame.image)}" width="${frame.width}" height="${frame.height}" alt="${escaped(frame.name)} at simulation time ${frame.time} seconds" loading="lazy"></a>
 <div class="caption"><h3>${escaped(title)}</h3><p>${escaped(options.sequence ? frame.name : frame.description)}</p>
-<p class="meta">${escaped(frame.family.label)} · ${escaped(frame.scale.policy)} · ${frame.width} × ${frame.height}${options.sequence ? '' : ' · t = ' + frame.time + ' s'}</p>
+<p class="meta">${escaped(frame.family.label)} · ${escaped(frame.scale.policy)} · ${frame.width} × ${frame.height} · ${frame.quality.samples} sample${frame.quality.samples === 1 ? '' : 's'}${options.sequence ? '' : ' · t = ' + frame.time + ' s'}</p>
 <div class="links"><a href="${escaped(frame.image)}">Full PNG</a><a href="${escaped(frame.profile)}" download>Loadable profile</a><a href="${escaped(frame.metadata)}">Capture record</a></div></div></article>`;
 }
 
 function galleryHtml(report) {
   const primary = report.frames.filter(frame => frame.role === 'collection');
+  const qualityFrame = report.frames.find(frame => frame.role === 'quality');
+  const qualityBaseline = qualityFrame && primary.find(frame => frame.presetId === qualityFrame.presetId);
+  const qualityComparison = qualityFrame && qualityBaseline
+    ? `<section><h2>Crystal detail and sampling</h2><p class="section-copy">The same Mineral Cathedral state, camera pose and world time with one and four spatial samples. Four samples reduce fine speckling and require more rendering work. Both use the unchanged Luminous material; neither experimental material filter was adopted. Import either profile to judge the explicit quality choice on your own device.</p><div class="comparison">${[qualityBaseline, qualityFrame].map(frame => imageCard(frame, { quality: true })).join('\n')}</div></section>`
+    : '';
   const sequences = SHOWCASES.map(id => {
     const frames = report.frames.filter(frame => frame.role === 'sequence' && frame.presetId === id);
     if (!frames.length) return '';
@@ -72,14 +77,14 @@ function galleryHtml(report) {
 header{max-width:960px;margin-bottom:2.5rem}.eyebrow{letter-spacing:.2em;color:#88c7ce;font-size:.8rem}
 h1{font-size:clamp(2rem,4vw,3.6rem);line-height:1.08;letter-spacing:-.035em;margin:.8rem 0 1.2rem}h2{font-size:1.6rem;margin:0 0 .5rem}h3{font-size:1.15rem;margin:0 0 .5rem}
 p{margin:.5rem 0;color:#b6c6d1}a{color:#9cd9df;text-underline-offset:.18em}section{margin-top:3rem}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
-.card{overflow:hidden;background:#0e1823;border:1px solid #223444;border-radius:8px}.image-link{display:block;background:#02060a}.card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}.caption{padding:1.15rem}.meta{font-size:.8rem;color:#8fa8b8}.links{display:flex;gap:1rem;flex-wrap:wrap;font-size:.8rem;margin-top:.9rem}.sequence{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}.section-copy{max-width:850px;margin-bottom:1.2rem}
+.card{overflow:hidden;background:#0e1823;border:1px solid #223444;border-radius:8px}.image-link{display:block;background:#02060a}.card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}.caption{padding:1.15rem}.meta{font-size:.8rem;color:#8fa8b8}.links{display:flex;gap:1rem;flex-wrap:wrap;font-size:.8rem;margin-top:.9rem}.sequence{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}.comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}.section-copy{max-width:850px;margin-bottom:1.2rem}
 .guide{background:#101d29;border-left:3px solid #78b9c2;padding:1rem 1.3rem;margin:1.8rem 0}.guide p{margin:.3rem 0}.failure{border:1px solid #c48d61;padding:1rem;margin:1.5rem 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}footer{margin-top:3rem;border-top:1px solid #223444;padding-top:1.3rem;font-size:.85rem}code{font-size:.85em;overflow-wrap:anywhere}
-@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){main{padding-top:2rem}.grid,.sequence{grid-template-columns:1fr}}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){main{padding-top:2rem}.grid,.sequence,.comparison{grid-template-columns:1fr}}
 </style></head><body><main><header><div class="eyebrow">LINEIMATION / EXPEDITION 001</div><h1>Mathematical worlds, captured in flight.</h1>
 <p>Twelve authored exploration states, rendered by the actual dependency-free WebGL2 application. Each full-size PNG has a complete, loadable profile and an exact capture record.</p>
 <div class="guide"><p><strong>Reproduce a view:</strong> open the evaluator's index.html, choose IMPORT JSON, and select the linked JSON file. Profiles restore paused at the recorded camera pose and simulation time; press RESUME to continue.</p><p>These captures use ordinary preset camera behavior. Optional expedition routes were not started automatically. The gallery itself makes no network requests.</p></div>
-<p class="meta">${primary.length} of 12 collection views · ${report.width} × ${report.height} · Stable / Luminous / 1 sample / resolution scale 1</p></header>
-${failures}<section><h2>The collection</h2><div class="grid">${primary.map(frame => imageCard(frame)).join('\n')}</div></section>${sequences}
+<p class="meta">${primary.length} of 12 collection views · ${report.width} × ${report.height} · Stable / Luminous / 1 sample / resolution scale 1. The labelled sampling comparison also includes 4 samples.</p></header>
+${failures}<section><h2>The collection</h2><div class="grid">${primary.map(frame => imageCard(frame)).join('\n')}</div></section>${sequences}${qualityComparison}
 <footer><p>Source commit: <code>${escaped(report.source.commit || 'unavailable; use the file hashes')}</code>. <a href="manifest.json">Complete manifest and source hashes</a>.</p>
 <p>Browser: ${escaped(report.browser?.kind || 'unavailable')} ${escaped(report.browser?.version || '')}. Renderer: ${escaped(device?.renderer || 'unavailable')}. ${report.browser?.softwareRequested ? 'Software rendering was requested. These images do not qualify TITAN RTX performance.' : 'Device performance acceptance is separate from the gallery.'}</p>
 <p>All additions are planar fractal or pseudo-fractal fields. Periodic logarithmic families revisit a repeating scale chart; bounded families retain explicit finite-precision limits. Artistic acceptance remains Experimental / Draft / HOLD.</p></footer></main></body></html>`;
@@ -135,7 +140,7 @@ async function captureGallery(browser, browserMetadata = {}, options = {}) {
     if (presets.length !== 12) throw new Error('Expected twelve curated presets, found ' + presets.length + '.');
     for (const id of SHOWCASES) if (!presets.some(preset => preset.id === id)) throw new Error('Missing showcase preset: ' + id);
 
-    async function capture(preset, time, role) {
+    async function capture(preset, time, role, quality = QUALITY) {
       console.log('gallery:', preset.id, 't=' + time, role);
       const result = await page.evaluate(({ index, time, width, height, quality }) => {
         const api = window.LineimationTest;
@@ -167,7 +172,7 @@ async function captureGallery(browser, browserMetadata = {}, options = {}) {
           pixels: { min, max, mean, variance: squares / count - mean * mean, uniqueColoursUpTo4096: colours.size },
           dataUrl: document.getElementById('canvas').toDataURL('image/png')
         };
-      }, { index: preset.index, time, width, height, quality: QUALITY });
+      }, { index: preset.index, time, width, height, quality });
       if (result.simTime !== time) throw new Error('Simulation time did not match the authored capture time.');
       if (result.pixels.max === result.pixels.min || result.pixels.uniqueColoursUpTo4096 < 2) {
         throw new Error('The rendered view is constant; retain the error rather than substituting an image.');
@@ -175,7 +180,7 @@ async function captureGallery(browser, browserMetadata = {}, options = {}) {
       if (!result.dataUrl.startsWith('data:image/png;base64,')) throw new Error('Canvas did not return a PNG.');
       const png = Buffer.from(result.dataUrl.slice('data:image/png;base64,'.length), 'base64');
       if (png.readUInt32BE(16) !== width || png.readUInt32BE(20) !== height) throw new Error('PNG dimensions do not match its capture record.');
-      const stem = preset.id.replace(/[^a-z0-9-]/gi, '-') + '-t' + String(time).padStart(3, '0');
+      const stem = preset.id.replace(/[^a-z0-9-]/gi, '-') + '-t' + String(time).padStart(3, '0') + (role === 'quality' ? '-s' + quality.samples : '');
       const image = 'images/' + stem + '.png', profileFile = 'profiles/' + stem + '.json', metadata = 'captures/' + stem + '.json';
       const profileText = JSON.stringify(result.profile, null, 2) + '\n';
       fs.writeFileSync(path.join(output, image), png);
@@ -197,6 +202,12 @@ async function captureGallery(browser, browserMetadata = {}, options = {}) {
     for (const id of SHOWCASES) {
       const preset = presets.find(item => item.id === id);
       for (const time of report.sequenceTimes) await capture(preset, time, 'sequence');
+    }
+    await capture(presets.find(preset => preset.id === 'mineral-cathedral-v1'), 12, 'quality', { ...QUALITY, samples: 4 });
+    const samplingPair = report.frames.filter(frame => frame.presetId === 'mineral-cathedral-v1');
+    if (samplingPair.length !== 2 || JSON.stringify(samplingPair[0].pose) !== JSON.stringify(samplingPair[1].pose)
+      || samplingPair[0].simTime !== samplingPair[1].simTime) {
+      throw new Error('Sampling comparison did not retain the same camera pose and world time.');
     }
     const stationary = report.frames.filter(frame => frame.presetId === SHOWCASES[0]);
     if (!stationary.every(frame => JSON.stringify(frame.pose) === JSON.stringify(stationary[0].pose))) {

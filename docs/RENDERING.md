@@ -104,6 +104,8 @@ node scripts/browser-renderer.js
 
 Playwright and browser binaries are development/CI dependencies only. Software browser evidence remains separate from physical Firefox/TITAN RTX owner evaluation. A separate application harness exercises the complete offline UI and saved profiles.
 
+[RENDERING-EXPERIMENTS.md](RENDERING-EXPERIMENTS.md) records the measured generic-shader regression, the pixel-matched specialization decision and both rejected material-filter experiments. The existing four-sample quality option remains explicit; the rejected filters do not enter production shader assembly.
+
 ## Integration API
 
 ```js

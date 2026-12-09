@@ -21,7 +21,7 @@ selected while you edit, steer, pause or run an optional route.
 | Pearl Engine | Inversion foam | Breathing observer | An oscillating viewpoint and nested cells; vary the boundary lock to distinguish silhouette and interior motion. |
 | Mineral Cathedral | Crystal fold | Lissajous | A bounded planar box/sphere-fold approximation; examine its central structure and outer boundary. |
 | Amber Circuit | Crystal fold | Orbit | A closer crystal-fold composition with a separate palette and fold regime. |
-| Tricorn Estuary | Tricorn | Lissajous | The original conjugated recurrence with a slower composed camera and material state. |
+| Tricorn Feather Coast | Tricorn | Lissajous | An off-axis close view of the original conjugated recurrence, with feathered escape bands, a fully locked boundary and very slow drift. |
 | Julia Glasshouse | Julia flow | Orbit | A fully locked static boundary with internal recurrence motion. |
 | Stillwater Observatory | Filament atlas | Manual / stationary | A fixed viewpoint and fully locked boundary while the interior evolves. |
 | Long Quiet Flight | Recursive vault | Very slow inward | A camera rate of 0.008 octaves per second: 125 seconds per factor of two in scale. |
@@ -114,10 +114,16 @@ recovered material and clearly reports when an external image was omitted.
 ## Quality and comfort
 
 Stable and Reference modes are explicit. Reference supports the original six
-families with the exact original shader. Stable provides the additional
+families with the original shader expressions and diagnostic guards. The unchanged
+original literal is retained and compared separately. Stable provides the additional
 families, finite guards, stable material and selectable 1/2/4 samples. Resolution
 scale is a separate, visible control. No quality setting is changed silently
 to support a performance claim.
+
+For fine crystal-fold detail, compare one and four spatial samples. Four samples
+reduce speckling at additional rendering cost; the gallery includes a matched
+Mineral Cathedral pair with loadable profiles. The quality choice is explicit
+and remains independent of the preset's mathematical controls.
 
 **APPLY CALM MOTION** lowers visible camera and evolution rates, slows an active
 route, stops palette cycling, and removes grain and chromatic accents. It keeps

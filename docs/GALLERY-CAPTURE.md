@@ -28,6 +28,12 @@ the slow-flight showcase must show monotonically increasing logarithmic depth.
 These sparse samples are a composition gallery, not a replacement for the denser
 motion sequences and timing qualification.
 
+A nineteenth capture repeats Mineral Cathedral at the same pose and time with
+four spatial samples. The HTML presents the one/four-sample pair together and
+each loadable profile retains its explicit sampling choice. This comparison
+changes sampling cost, not the geometry, material or camera. The experimental
+palette and orbit filters were rejected; they are not used to produce this pair.
+
 Each PNG has a full, loadable profile and a JSON capture record. Profiles restore
 paused at the exact recorded simulation time and pose. Open the evaluator, choose
 IMPORT JSON, select the JSON file and press RESUME to continue. Macro baselines,

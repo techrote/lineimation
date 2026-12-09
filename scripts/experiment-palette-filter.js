@@ -139,12 +139,13 @@ async function experiment() {
     }
 
     await page.evaluate(() => { paletteStudy.stillPixels = {}; paletteStudy.mask = null; paletteStudy.canvas.width = 640; paletteStudy.canvas.height = 360; });
-    for (const variant of variants.slice(0, 2)) {
+    for (const variant of variants) {
       await page.evaluate(variant => {
         const q = paletteStudy; q.sequenceFixture = q.fixture('mineral-cathedral-v1');
         q.renderer = q.create(variant); q.renderer.gl.viewport(0, 0, 640, 360); q.previous = null;
       }, variant);
       const entry = { variant: variant.id, preset: 'mineral-cathedral-v1', width: 640, height: 360,
+        quality: { mode: 'stable', material: 'luminous', samples: variant.samples, resolutionScale: 1 },
         motion: 'Camera-only inward travel at 0.012 octaves/second; world held at 12 seconds.', frames: [] };
       for (let index = 0; index < 24; index += 1) {
         const frame = await page.evaluate(index => {
@@ -166,7 +167,7 @@ async function experiment() {
       entry.diagnostics = await page.evaluate(() => { const q = paletteStudy, d = q.renderer.diagnostics(); q.renderer.dispose(); q.previous = null; return d; });
       report.sequences.push(entry); save();
     }
-    report.interpretation = 'Four spatial samples are a limited supersampled comparison, not exact integration. Lower temporal error alone cannot justify blurring: review retained resolved structures, color variation and unchanged masks before adoption. Timing is explicitly full-frame readback wall time, not FPS.';
+    report.interpretation = 'Four spatial samples are an explicitly more expensive quality option and a limited supersampled comparison, not exact integration. All three variants follow the same 24-frame camera trajectory and world time. Lower temporal error alone cannot justify blurring: review retained resolved structures, color variation and unchanged masks before adoption. Timing includes full-frame readback and first-frame work; it is not FPS or pure GPU time.';
     report.complete = true; await context.close();
   });
 }

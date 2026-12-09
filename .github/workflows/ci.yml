@@ -72,6 +72,11 @@ jobs:
           LINEIMATION_CAPTURE_WIDTH: 640
           LINEIMATION_CAPTURE_HEIGHT: 360
         run: node scripts/capture-navigation.js artifacts/navigation
+      - name: Dense four-minute offline flight replay
+        if: always()
+        run: |
+          command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          node scripts/capture-flight-replay.js
       - name: Exact-source offline evaluator with gallery
         if: always()
         run: python3 scripts/package-evaluator.py

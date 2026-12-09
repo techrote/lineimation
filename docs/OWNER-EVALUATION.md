@@ -40,6 +40,12 @@ camera pose. The gallery player does not require network access.
    is useful after switching from a very long periodic flight; it is a deliberate
    framing action, not an automatic reset.
 
+For a bounded inward inspection, let Mineral Cathedral run for five minutes.
+Its 0.012-octave/second rate moves from the complete form into a rosette and
+finer star-like structures. The gallery retains the actual 0-, 180- and
+300-second views. One sample retains fine colour speckling; compare four samples
+using the explicit quality control. This is a finite planar field, not a 3D cavern.
+
 Power reorganizes the recursive vault's angular ribs through a continuous blend
 of integer harmonics. Fold, lacunarity and internal motion provide separate
 structural changes. The crystal fold is a planar approximation and the apparent

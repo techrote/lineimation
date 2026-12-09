@@ -48,7 +48,17 @@ The 24-frame Mineral Cathedral sequence held world evolution at 12 seconds and m
 
 The filter is rejected. Its sub-percent spatial improvement was too small, it did not improve this temporal measure, and inspection still showed the fine mineral ornament that motivated the experiment. Production Luminous is unchanged. The [full browser experiment artifact](https://github.com/techrote/lineimation/actions/runs/48201989719/artifacts/16236991902) contains actual PNGs, all configurations, frame statistics and runtime source hashes. A compact durable copy of the measurements is retained in [palette-filter-f0f90a0.json](../evidence/palette-filter-f0f90a0.json).
 
-The next version of `scripts/experiment-palette-filter.js` also runs the unchanged four-sample variant through the identical 24-frame trajectory. This adds explicit quality-versus-cost evidence; it does not adopt the rejected filter. Timing includes synchronous full-frame readback and first-frame work, so it is neither a pure GPU timer nor achieved display FPS.
+The following source-`b670eaaddafa` browser run added the unchanged four-sample variant to that identical 24-frame trajectory. Every corresponding pose, camera time and world time matches across the three variants. All 72 draws completed without GL errors.
+
+| Quality | Adjacent RGB difference p50 / p95 | Full-readback wall p50 / p95 | First draw |
+| --- | ---: | ---: | ---: |
+| Existing 1× | 0.683205 / 0.686827 | 61.4 / 62.5 ms | 138.4 ms |
+| Experimental filtered 1× | 0.687387 / 0.691409 | 61.7 / 63.2 ms | 138.2 ms |
+| Existing 4× | 0.416279 / 0.418798 | 225.8 / 241.6 ms | 497.4 ms |
+
+The four-sample result reduces median adjacent-image change by 39.1%, while median completed wall cost increases by 3.68×. Inspection of the actual 1280×720 one/four-sample gallery pair shows reduced fine blue pixel texture with the central rosette and outer ornament retained. Together with the independent 16-sample comparison below, this supports offering explicit sampling quality. It does not justify adopting either rejected analytical filter or hiding the extra rendering cost.
+
+This is a short controlled study: 24 frames cover 23/60 seconds of camera time with world evolution fixed. Adjacent-image change is not temporal ground-truth error. Timing includes synchronous full-frame readback and first-frame work, so it is neither a pure GPU timer nor achieved display FPS. The [source-matched artifact](https://github.com/techrote/lineimation/actions/runs/48206613877/artifacts/16239271337) retains the frames; [palette-motion-b670eaad.json](../evidence/palette-motion-b670eaad.json) preserves the compact measurements and source hashes.
 
 ## Native crystal orbit-footprint experiment: rejected
 

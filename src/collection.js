@@ -320,11 +320,11 @@ const presets=[
     "fractalMode": 9,
     "cameraMode": 4,
     "recoveredScene": 23,
-    "description": "A planar box/sphere-fold estimator reveals faceted recesses and mineral-like structures; it is not a 3D scene.",
+    "description": "A slow inward Lissajous survey enters a bounded planar crystal fold, moving from the complete mineral form into blue rosettes and fine star-like structure.",
     "expeditionId": "slow-observatory-v2",
     "collection": "Infinite Fractal Expedition 001",
     "params": {
-      "zoomRate": 0,
+      "zoomRate": 0.012,
       "zoomBase": -0.7,
       "centerX": 0,
       "centerY": 0,

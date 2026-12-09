@@ -9,7 +9,7 @@ const { execFileSync } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
 
 const COLLECTION = 'Infinite Fractal Expedition 001';
-const SHOWCASES = Object.freeze(['stillwater-observatory-v1', 'long-quiet-flight-v1']);
+const SHOWCASES = Object.freeze(['stillwater-observatory-v1', 'long-quiet-flight-v1', 'mineral-cathedral-v1']);
 const QUALITY = Object.freeze({ mode: 'stable', samples: 1, material: 'luminous', resolutionScale: 1 });
 const sha256 = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 const escaped = value => String(value ?? '').replace(/[&<>"']/g, character => ({
@@ -65,7 +65,9 @@ function galleryHtml(report) {
     if (!frames.length) return '';
     return `<section><h2>${escaped(frames[0].name)} across time</h2><p class="section-copy">${id === SHOWCASES[0]
       ? 'The camera and static boundary stay fixed while the interior evolves.'
-      : 'The camera advances slowly through the logarithmic chart. These widely spaced samples show its accumulated travel; they are not a frame-rate measurement.'}</p><div class="sequence">${frames.map(frame => imageCard(frame, { sequence: true })).join('\n')}</div></section>`;
+      : id === SHOWCASES[1]
+        ? 'The camera advances slowly through the logarithmic chart. These widely spaced samples show its accumulated travel; they are not a frame-rate measurement.'
+        : 'A bounded five-minute inspection moves from the complete crystal form into its rosette and star-like interior. These sparse views establish composition at the recorded times, not between-frame cadence.'}</p><div class="sequence">${frames.map(frame => imageCard(frame, { sequence: true })).join('\n')}</div></section>`;
   }).join('\n');
   const device = report.frames[0]?.renderer?.device;
   const failures = report.errors.length ? `<aside class="failure"><h2>Capture incomplete</h2><pre>${escaped(report.errors.join('\n'))}</pre></aside>` : '';
@@ -103,7 +105,7 @@ async function captureGallery(browser, browserMetadata = {}, options = {}) {
     schema: 1, purpose: 'Actual offline WebGL2 canvas captures; no CPU synthesis or image postprocessing.',
     startedAt: new Date().toISOString(), complete: false, width, height,
     quality: { ...QUALITY }, browser: browserMetadata, source: sourceManifest(root),
-    collection: COLLECTION, primaryTime: 12, sequenceTimes: [0, 30, 90],
+    collection: COLLECTION, primaryTime: 12, sequenceTimes: [0, 30, 90], entrySequenceTimes: [0, 180, 300],
     frames: [], errors: [], console: [], externalRequestsBlocked: []
   };
   const save = () => {
@@ -201,10 +203,11 @@ async function captureGallery(browser, browserMetadata = {}, options = {}) {
     for (const preset of presets) await capture(preset, 12, 'collection');
     for (const id of SHOWCASES) {
       const preset = presets.find(item => item.id === id);
-      for (const time of report.sequenceTimes) await capture(preset, time, 'sequence');
+      const times = id === SHOWCASES[2] ? report.entrySequenceTimes : report.sequenceTimes;
+      for (const time of times) await capture(preset, time, 'sequence');
     }
     await capture(presets.find(preset => preset.id === 'mineral-cathedral-v1'), 12, 'quality', { ...QUALITY, samples: 4 });
-    const samplingPair = report.frames.filter(frame => frame.presetId === 'mineral-cathedral-v1');
+    const samplingPair = report.frames.filter(frame => frame.presetId === 'mineral-cathedral-v1' && frame.time === 12);
     if (samplingPair.length !== 2 || JSON.stringify(samplingPair[0].pose) !== JSON.stringify(samplingPair[1].pose)
       || samplingPair[0].simTime !== samplingPair[1].simTime) {
       throw new Error('Sampling comparison did not retain the same camera pose and world time.');
@@ -217,6 +220,10 @@ async function captureGallery(browser, browserMetadata = {}, options = {}) {
     const slow = report.frames.filter(frame => frame.role === 'sequence' && frame.presetId === SHOWCASES[1]);
     if (!(slow[0].pose.logZoom < slow[1].pose.logZoom && slow[1].pose.logZoom < slow[2].pose.logZoom)) {
       throw new Error('Slow-flight showcase did not advance continuously inward.');
+    }
+    const entry = report.frames.filter(frame => frame.role === 'sequence' && frame.presetId === SHOWCASES[2]);
+    if (!(entry[0].pose.logZoom < entry[1].pose.logZoom && entry[1].pose.logZoom < entry[2].pose.logZoom)) {
+      throw new Error('Bounded crystal entry did not advance inward at its authored rate.');
     }
     if (report.externalRequestsBlocked.length) throw new Error('The offline application attempted an external network request.');
     const after = sourceManifest(root);

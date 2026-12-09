@@ -20,7 +20,8 @@ resolution scale 1. Explicit width/height overrides are recorded in every captur
 and never concealed as a performance improvement.
 
 There are twelve collection stills at simulation time 12 seconds, plus 0-, 30-
-and 90-second views of Stillwater Observatory and Long Quiet Flight. Each capture
+and 90-second views of Stillwater Observatory and Long Quiet Flight. Mineral
+Cathedral adds 0-, 180- and 300-second views of its slow inward inspection. Each capture
 starts afresh from its selected preset and advances the analytical camera/world
 state to the requested time. Optional expedition routes are not started. The
 stationary showcase must retain the same pose while producing different images;
@@ -28,7 +29,7 @@ the slow-flight showcase must show monotonically increasing logarithmic depth.
 These sparse samples are a composition gallery, not a replacement for the denser
 motion sequences and timing qualification.
 
-A nineteenth capture repeats Mineral Cathedral at the same pose and time with
+A twenty-second capture repeats Mineral Cathedral at the same pose and time with
 four spatial samples. The HTML presents the one/four-sample pair together and
 each loadable profile retains its explicit sampling choice. This comparison
 changes sampling cost, not the geometry, material or camera. The experimental

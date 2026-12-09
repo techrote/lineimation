@@ -19,7 +19,7 @@ selected while you edit, steer, pause or run an optional route.
 | Pelagic Membrane | Filament atlas | Continuous outward | Broad structures emerging during ascent; reverse the camera direction independently of recurrence evolution. |
 | Inversion Garden | Inversion foam | Lissajous | A bounded cellular landscape; use lateral steering to inspect the circle-inversion cells. |
 | Pearl Engine | Inversion foam | Breathing observer | An oscillating viewpoint and nested cells; vary the boundary lock to distinguish silhouette and interior motion. |
-| Mineral Cathedral | Crystal fold | Lissajous | A bounded planar box/sphere-fold approximation; examine its central structure and outer boundary. |
+| Mineral Cathedral | Crystal fold | Slow inward Lissajous | At 0.012 octaves per second, enter from the complete bounded mineral form into its blue rosettes and star-like interior. |
 | Amber Circuit | Crystal fold | Orbit | A closer crystal-fold composition with a separate palette and fold regime. |
 | Tricorn Feather Coast | Tricorn | Lissajous | An off-axis close view of the original conjugated recurrence, with feathered escape bands, a fully locked boundary and very slow drift. |
 | Julia Glasshouse | Julia flow | Orbit | A fully locked static boundary with internal recurrence motion. |

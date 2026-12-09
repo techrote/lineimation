@@ -59,6 +59,13 @@ jobs:
           LINEIMATION_CAPTURE_WIDTH: 384
           LINEIMATION_BENCH_FRAMES: 120
         run: node scripts/browser-renderer.js
+      - name: Retain renderer results before long sequences
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lineimation-renderer-${{ github.event.pull_request.head.sha || github.sha }}
+          path: artifacts/renderer/
+          retention-days: 30
       - name: Deterministic camera and expedition sequences
         if: always()
         env:
